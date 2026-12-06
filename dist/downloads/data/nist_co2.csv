@@ -1,0 +1,5 @@
+"# NIST Chemistry WebBook: carbon dioxide, phase-change data",https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Mask=4
+Quantity,Published value
+Critical temperature,"304.18 ± 0.04 K (Suehiro et al., 1996); 304.200 ± 0.02 K (Morrison, 1981)"
+Critical pressure,"73.825 ± 0.005 bar (Angus et al., 1976)"
+Critical volume,"0.0919 ± 0.001 L/mol (Li and Kiran, 1988)"

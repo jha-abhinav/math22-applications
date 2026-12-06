@@ -1,0 +1,4 @@
+# NASA Glenn Research Center: Earth Atmosphere Model (metric units),https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html
+Quantity,Published value
+"Troposphere (h below 11,000 m): temperature",T = 15.04 − .00649 h
+Troposphere: pressure,p = 101.29 [(T + 273.1)/288.08]^5.256

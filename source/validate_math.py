@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Independent SymPy derivation of every checked answer.
+
+Each derivation starts from the model in the problem (not from the expected string) and is
+compared with the expected string as the site's answer checker would read it. Sanity checks
+(model values against published values) are asserted too.
+"""
+import sys, re
+from pathlib import Path
+from sympy import (symbols, sqrt, pi, exp, log, sin, cos, tan, asin, acos, atan, Rational as Q, Matrix,
+                   diff, integrate, solve, oo, N, simplify, sympify, nsimplify)
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "content"))
+from importlib import import_module
+
+x, y, z, r, th, s, t = symbols("x y z r theta s t", real=True)
+deg = pi / 180
+D = {}  # id -> derived value (number, list, or choice index)
+
+# ---------------------------------------------------------------- Week 2
+L, Hc = 1740, 744
+d = Matrix([sqrt(L**2 - Hc**2), Hc]); i_ = Matrix([1, 0])
+D["w02-p1-a"] = acos(d.dot(i_) / d.norm()) / deg
+m = 136 * 75; g = Q(981, 100); W = Matrix([0, -m * g]); u = Matrix([1, Q(11, 10)]); u = u / u.norm()
+D["w02-p1-b"] = W.dot(-u) / 1000
+D["w02-p1-c"] = W.dot(d) / 10**6
+assert abs(N(atan(Q(11, 10)) / deg) - 47.73) < 0.01  # published 47.73 degrees
+Pp, Qp, Rp = Matrix([0, 0, 2]), Matrix([Q(16, 10), 0, 2]), Matrix([0, -Q(9, 10), Q(16, 10)])
+Nn = (Rp - Pp).cross(Qp - Pp)
+assert Nn[2] > 0
+D["w02-p2-a"] = Nn.norm()
+alpha = (90 - Q(369583, 10000) + Q(2344, 100)) * deg
+sv = Matrix([0, -cos(alpha), sin(alpha)])
+D["w02-p2-b"] = acos(Nn.dot(sv) / Nn.norm()) / deg
+D["w02-p2-c"] = 1000 * Nn.dot(sv)
+assert abs(N(D["w02-p2-a"]) - N(Q(16, 10) * sqrt(Q(97, 100)))) < 1e-12  # rectangle check
+inc = Q(516, 10) * deg; Re = 6371; nrm = Matrix([0, -sin(inc), cos(inc)])
+def place(phi, lam): return Re * Matrix([cos(phi) * cos(lam), cos(phi) * sin(lam), sin(phi)])
+D["w02-p3-a"] = abs(place(Q(456, 10) * deg, 0).dot(nrm))
+lam = symbols("lam")
+sol = [v for v in solve(place(Q(456, 10) * deg, lam).dot(nrm), lam) if 0 < N(v) < N(pi / 2)]
+D["w02-p3-b"] = sol[0] / deg
+f60 = place(pi / 3, lam).dot(nrm)
+crit = solve(diff(f60, lam), lam)
+D["w02-p3-c"] = min(abs(N(f60.subs(lam, c))) for c in crit + [0, pi / 2])
+assert abs(N(D["w02-p3-c"]) - N(Re * sin(pi / 3 - inc))) < 1e-9
+
+# ---------------------------------------------------------------- Week 3
+h, w = symbols("h w", positive=True); B = w / h**2
+D["w03-p1-a"] = B.subs({h: Q(175, 100), w: 70})
+D["w03-p1-b"] = solve(B.subs(h, Q(18, 10)) - 25, w)[0]
+D["w03-p1-c"] = solve(B.subs(h, Q(16, 10)) - 25, w)[0] - solve(B.subs(h, Q(16, 10)) - Q(185, 10), w)[0]
+fuji = 3776 * exp(-r / 7)
+rad = lambda c: solve(fuji - c, r)[0]
+D["w03-p2-a"] = rad(2400)
+D["w03-p2-b"] = rad(2000) - rad(3000)
+D["w03-p2-c"] = (3776 - 2305) / rad(2305)
+assert N(rad(1440)) < 10.5 and N(rad(2400)) < 4.3 and N(rad(2305)) < 6.8  # horizontal < trail length
+R_, N_ = symbols("R N", nonnegative=True); ndvi = (N_ - R_) / (N_ + R_)
+D["w03-p3-a"] = ndvi.subs({N_: Q(45, 100), R_: Q(5, 100)})
+k = symbols("k"); D["w03-p3-b"] = solve(ndvi.subs(N_, k * R_) - Q(6, 10), k)[0]
+paths = {simplify(ndvi.subs(N_, kk * R_)) for kk in (0, 1, 4)}
+D["w03-p3-c"] = 3 if len(paths) > 1 else None
+
+# ---------------------------------------------------------------- Week 4
+T, V = symbols("T V", positive=True)
+WC = Q(1312, 100) + Q(6215, 10000) * T - Q(1137, 100) * V**Q(16, 100) + Q(3965, 10000) * T * V**Q(16, 100)
+st = {T: -20, V: 30}
+D["w04-p1-a"] = diff(WC, T).subs(st)
+D["w04-p1-b"] = diff(WC, V).subs(st)
+chart = {20: -30, 30: -33, 40: -34}
+for vv, val in chart.items():
+    assert round(N(WC.subs({T: -20, V: vv}))) == val, (vv, val)  # formula reproduces the published chart
+D["w04-p1-c"] = Q(chart[40] - chart[20], 20)
+Tm, Sm, Dm = symbols("T S D")
+c = (Q(144896, 100) + Q(4591, 1000) * Tm - Q(5304, 10**5) * Tm**2 + Q(2374, 10**7) * Tm**3 + Q(134, 100) * (Sm - 35)
+     + Q(163, 10**4) * Dm + Q(1675, 10**10) * Dm**2 - Q(1025, 10**5) * Tm * (Sm - 35) - Q(7139, 10**16) * Tm * Dm**3)
+st = {Tm: 10, Sm: 35, Dm: 1000}
+D["w04-p2-a"] = diff(c, Tm).subs(st); D["w04-p2-b"] = diff(c, Dm).subs(st); D["w04-p2-c"] = diff(c, Tm, 2).subs(st)
+assert diff(c, Tm, Sm) == diff(c, Sm, Tm)
+Rg = Q(8314462618, 10**9) / Q(101325, 1000); a_ = Q(3592, 1000); b_ = Q(4267, 100000)
+Vv, Tv = symbols("Vv Tv", positive=True)
+Pv = Rg * Tv / (Vv - b_) - a_ / Vv**2
+st = {Vv: Q(2, 10), Tv: Q(34315, 100)}
+D["w04-p3-a"] = diff(Pv, Tv).subs(st); D["w04-p3-b"] = diff(Pv, Vv).subs(st)
+cs = solve([diff(Pv, Vv), diff(Pv, Vv, 2)], [Vv, Tv], dict=True)
+cs = [q for q in cs if N(q[Vv]) > N(b_)]
+D["w04-p3-c"] = cs[0][Tv]
+assert abs(N(cs[0][Vv] - 3 * b_)) < 1e-12 and abs(N(D["w04-p3-c"]) - 304.18) < 1  # vs NIST 304.18 K
+assert simplify(diff(Pv, Tv, Vv) - diff(Pv, Vv, Tv)) == 0
+
+# ---------------------------------------------------------------- Week 5
+dd, hh = symbols("d h", positive=True); V0 = Q(14866, 10); d0, h0 = Q(111, 10), Q(838, 10)
+F = V0 / (pi / 4 * d0**2 * h0); Vol = F * pi / 4 * dd**2 * hh
+Lin = V0 + diff(Vol, dd).subs({dd: d0, hh: h0}) * (11 - d0) + diff(Vol, hh).subs({dd: d0, hh: h0}) * (85 - h0)
+D["w05-p1-a"] = Lin
+D["w05-p1-b"] = diff(Vol, dd).subs({dd: d0, hh: h0}) * Q(1, 100) * d0 + diff(Vol, hh).subs({dd: d0, hh: h0}) * Q(1, 100) * h0
+oak = pi * Q(15, 10)**2 * 60 * Q(3048, 10000)**3
+D["w05-p1-c"] = 100 * oak / diff(Vol, dd).subs({dd: d0, hh: h0})
+Lp, Tp = symbols("L T_p", positive=True); gL = 4 * pi**2 * Lp / Tp**2
+D["w05-p2-a"] = gL.subs({Lp: 67, Tp: Q(165, 10)})
+D["w05-p2-b"] = gL.subs({Lp: 67, Tp: Q(165, 10)}) + diff(gL, Tp).subs({Lp: 67, Tp: Q(165, 10)}) * Q(-8, 100)
+D["w05-p2-c"] = 100 * (abs(diff(gL, Lp) / gL).subs({Lp: 67, Tp: Q(165, 10)}) * Q(5, 10)
+                       + abs(diff(gL, Tp) / gL).subs({Lp: 67, Tp: Q(165, 10)}) * Q(5, 100))
+hgt = symbols("hgt"); tmin = symbols("tmin")
+Tair = Q(1504, 100) - Q(649, 100000) * hgt
+pair = Q(10129, 100) * ((Tair + Q(2731, 10)) / Q(28808, 100))**Q(5256, 1000)
+H_of_t = 300 * tmin
+D["w05-p3-a"] = diff(Tair.subs(hgt, H_of_t), tmin)
+D["w05-p3-b"] = diff(pair.subs(hgt, H_of_t), tmin).subs(tmin, 0)
+Vb0 = pi / 6 * Q(15, 10)**3
+Vbal = Vb0 * (Tair + Q(2731, 10)) / (Q(1504, 100) + Q(2731, 10)) * pair.subs(hgt, 0) / pair
+D["w05-p3-c"] = diff(Vbal.subs(hgt, H_of_t), tmin).subs(tmin, 0)
+
+# ---------------------------------------------------------------- Week 6
+hT = 400 + 2118 * exp(-(x**2 + y**2) / 8)
+gT = [diff(hT, x).subs({x: 1, y: 2}), diff(hT, y).subs({x: 1, y: 2})]
+D["w06-p1-a"] = gT
+D["w06-p1-b"] = Matrix(gT).dot(Matrix([-1, 0]))
+D["w06-p1-c"] = atan(Matrix(gT).norm() / 1000) / deg
+pT = 1010 - 140 * exp(-(x**2 + y**2) / 2500)
+gp = [diff(pT, x).subs({x: 40, y: 30}), diff(pT, y).subs({x: 40, y: 30})]
+D["w06-p2-a"] = gp; D["w06-p2-b"] = Matrix(gp).dot(Matrix([-1, 0]))
+D["w06-p2-c"] = Matrix(gp).norm() * Q(1, 10) / Q(115, 100)  # hPa/km -> Pa/m, then / rho
+assert pT.subs({x: 0, y: 0}) == 870  # published central pressure
+Tc_ = 27 + 2 * x + Q(3, 10) * y**2
+gE = [diff(Tc_, x).subs({x: Q(3, 2), y: 1}), diff(Tc_, y).subs({x: Q(3, 2), y: 1})]
+D["w06-p3-a"] = gE
+vel = Q(3, 100) * Matrix([cos(pi / 3), sin(pi / 3)])
+D["w06-p3-b"] = Matrix(gE).dot(vel)
+D["w06-p3-c"] = Q(3, 100) * Matrix(gE).norm()
+assert abs(N(D["w06-p3-c"]) - 0.06) < 0.005  # published "at most 0.06 C/s"
+
+# ---------------------------------------------------------------- Week 7
+ts = [0, 5, 10, 15, 20]; Cs = [Q(36896, 100), Q(37898, 100), Q(38876, 100), Q(39965, 100), Q(41244, 100)]
+mm, bb = symbols("m b"); E = sum((mm * ti + bb - ci)**2 for ti, ci in zip(ts, Cs))
+so = solve([diff(E, mm), diff(E, bb)], [mm, bb])
+assert diff(E, mm, 2) * diff(E, bb, 2) - diff(E, mm, bb)**2 > 0 and diff(E, mm, 2) > 0
+D["w07-p1-a"] = so[mm]; D["w07-p1-b"] = so[bb]; D["w07-p1-c"] = so[mm] * 25 + so[bb]
+fS = Q(2021, 1000) + Q(2186, 1000) * (2 * x**2 - x**4) - Q(3, 2) * y**2
+crS = solve([diff(fS, x), diff(fS, y)], [x, y], dict=True)
+assert sorted(float(q[x]) for q in crS) == [-1.0, 0.0, 1.0]
+DD = diff(fS, x, 2) * diff(fS, y, 2) - diff(fS, x, y)**2
+D["w07-p2-a"] = DD.subs({x: 0, y: 0}); D["w07-p2-b"] = DD.subs({x: 1, y: 0})
+assert D["w07-p2-a"] < 0 and D["w07-p2-b"] > 0 and diff(fS, x, 2).subs(x, 1) < 0
+xi = [q for q in solve(diff(fS, x, 2), x) if 0 < N(q) < 1][0]
+D["w07-p2-c"] = diff(fS, x).subs({x: xi, y: 0}) * 1000 / 20
+assert fS.subs({x: 1, y: 0}) == Q(4207, 1000) and fS.subs({x: 0, y: 0}) == Q(2021, 1000)
+yy, ms = symbols("yy ms", positive=True); A = (40 + 2 * 30) * 30
+Pw = A / yy - ms * yy + 2 * yy * sqrt(1 + ms**2)
+cr = solve([diff(Pw, ms), diff(Pw, yy)], [ms, yy], dict=True)[0]
+D["w07-p3-a"] = Pw.subs(cr)
+# closed region [25,35] x [2, 12/5]: no interior critical point; check all four edges
+assert not (2 <= N(cr[ms]) <= 2.4)
+cands = []
+for mv in (2, Q(12, 5)):
+    e = Pw.subs(ms, mv); cands += [e.subs(yy, 25), e.subs(yy, 35)]
+    cands += [e.subs(yy, q) for q in solve(diff(e, yy), yy) if 25 <= N(q) <= 35]
+for yv in (25, 35):
+    e = Pw.subs(yy, yv); cands += [e.subs(ms, q) for q in solve(diff(e, ms), ms) if 2 <= N(q) <= 2.4]
+vals = sorted(cands, key=lambda q: N(q))
+D["w07-p3-b"] = vals[0]; D["w07-p3-c"] = vals[-1]
+for yv in (25, 35):
+    for mv in (2, Q(12, 5)):
+        assert A / yv - mv * yv > 0  # bottom width stays positive on R
+
+# ---------------------------------------------------------------- Week 8
+Lb, Wb, Hb, lm = symbols("Lb Wb Hb lm", positive=True)
+so = solve([Wb * Hb - lm, Lb * Hb - 2 * lm, Lb * Wb - 2 * lm, Lb + 2 * Wb + 2 * Hb - 108], [Lb, Wb, Hb, lm], dict=True)[0]
+D["w08-p1-a"] = (Lb * Wb * Hb).subs(so); D["w08-p1-b"] = so[lm]
+cc = symbols("cc", positive=True); Mc = (cc / 3) * (cc / 6)**2
+assert diff(Mc, cc).subs(cc, 108) == so[lm]  # lambda = dM/dc
+dt_, Lt, lt = symbols("dt Lt lt", positive=True)
+so = solve([pi / 2 * dt_ * Lt - lt * pi, pi / 4 * dt_**2 - lt, Lt + pi * dt_ - 108], [dt_, Lt, lt], dict=True)[0]
+D["w08-p1-c"] = (pi / 4 * dt_**2 * Lt).subs(so)
+a_e, b_e = Q(6378137, 1000), Q(6356752, 1000)
+xs, zs, lg = symbols("xs zs lg", real=True)
+cph, sph = symbols("cph sph", positive=True)
+_lag = solve([cph - lg * 2 * xs / a_e**2, sph - lg * 2 * zs / b_e**2, xs**2 / a_e**2 + zs**2 / b_e**2 - 1], [xs, zs, lg], dict=True)
+_best = [q for q in _lag if (q[lg].subs({cph: 1, sph: 0}) > 0)][0]  # the maximum of f (outward normal)
+def summit(phi_deg, elev):
+    ph = phi_deg * deg
+    sub = {cph: cos(ph), sph: sin(ph)}
+    X, Z = _best[xs].subs(sub) + elev * cos(ph), _best[zs].subs(sub) + elev * sin(ph)
+    return sqrt(X**2 + Z**2)
+D["w08-p2-a"] = summit(Q(1464, 1000), 0)
+D["w08-p2-b"] = summit(Q(1464, 1000), Q(6268, 1000))
+D["w08-p2-c"] = 1000 * (D["w08-p2-b"] - summit(27 + Q(59, 60), Q(8849, 1000)))
+assert N(D["w08-p2-c"]) > 2072  # NOAA: "over 2,072 meters"
+rc, hc_, lc = symbols("rc hc lc", positive=True)
+so = solve([4 * pi * rc + 2 * pi * hc_ - lc * 2 * pi * rc * hc_, 2 * pi * rc - lc * pi * rc**2, pi * rc**2 * hc_ - 330], [rc, hc_, lc], dict=True)[0]
+D["w08-p3-a"] = 2 * so[rc]; D["w08-p3-b"] = (2 * pi * rc**2 + 2 * pi * rc * hc_).subs(so)
+kk = symbols("kk", positive=True)
+so_k = solve([4 * kk * pi * rc + 2 * pi * hc_ - lc * 2 * pi * rc * hc_, 2 * pi * rc - lc * pi * rc**2], [hc_, lc], dict=True)[0]
+D["w08-p3-c"] = solve(so_k[hc_] / (2 * rc) - Q(1152, 660), kk)[0]
+
+# ---------------------------------------------------------------- Week 9
+rho = 3800 + 120 * x + 96 * y * (5 - y)
+D["w09-p1-a"] = integrate(rho, (y, 0, 5), (x, 0, 10))
+assert integrate(rho, (x, 0, 10), (y, 0, 5)) == D["w09-p1-a"] == 240000  # Fubini; census total
+D["w09-p1-b"] = integrate(rho, (y, 0, 5), (x, 5, 10)) / 25
+D["w09-p1-c"] = 25 * (rho.subs({x: Q(5, 2), y: Q(5, 2)}) + rho.subs({x: Q(15, 2), y: Q(5, 2)}))
+Ad = integrate(integrate(1, (x, -Q(3, 4) * y, Q(3, 4) * y)), (y, 0, 160))
+assert Ad == 2 * integrate(160 - Q(4, 3) * x, (x, 0, 120))
+D["w09-p2-a"] = Ad
+near = integrate(integrate(1, (x, -Q(3, 4) * y, Q(3, 4) * y)), (y, 140, 160))
+assert near == 2 * (integrate(20, (x, 0, 105)) + integrate(160 - Q(4, 3) * x, (x, 105, 120)))
+D["w09-p2-b"] = near
+D["w09-p2-c"] = integrate(integrate(160 - y, (x, -Q(3, 4) * y, Q(3, 4) * y)), (y, 0, 160)) / Ad
+Rl = sqrt(54 / pi); Dl = Q(592, 1000)
+D["w09-p3-a"] = integrate(integrate(Dl * (1 - r**2 / Rl**2) * r, (r, 0, Rl)), (th, 0, 2 * pi))
+D["w09-p3-b"] = 1000 * D["w09-p3-a"] / 54
+D["w09-p3-c"] = integrate(integrate(Dl * (1 - r**3 / Rl**3) * r, (r, 0, Rl)), (th, 0, 2 * pi))
+assert abs(N(D["w09-p3-c"]) - 18.6) / 18.6 < 0.05 and abs(N(D["w09-p3-a"]) - 18.6) / 18.6 > 0.1
+
+# ---------------------------------------------------------------- Week 10
+Rs = 300; fz = Rs - sqrt(Rs**2 - x**2 - y**2)
+integrand = sqrt(1 + diff(fz, x)**2 + diff(fz, y)**2)
+pol = simplify(integrand.subs({x: r * cos(th), y: r * sin(th)}))
+for rv, tv in ((50, 0.3), (120, 1.7), (249, 4.0)):
+    assert abs(N(pol.subs({r: rv, th: tv})) - N(Rs / sqrt(Rs**2 - rv**2))) < 1e-12
+cap = lambda c_: integrate(integrate(Rs / sqrt(Rs**2 - r**2) * r, (r, 0, c_)), (th, 0, 2 * pi))
+D["w10-p1-a"] = cap(250); D["w10-p1-b"] = cap(150); D["w10-p1-c"] = cap(250) / 4500
+assert abs(N(pi * 150**2) - 7e4) / 7e4 < 0.02  # paper: illuminated area ~7e4 m^2
+d0a, Ha, Ra = Q(1217, 1000), 8500, 6371000
+rr, ph = symbols("rr ph", positive=True)
+D["w10-p2-a"] = integrate(d0a * exp(-s / Ha), (s, 0, oo))
+assert abs(N(D["w10-p2-a"] * Q(982, 100) / 100) - 1014) < 5  # column weight vs published surface pressure (hPa)
+Mtot = integrate(integrate(integrate(d0a * exp(-(rr - Ra) / Ha) * rr**2 * sin(ph), (rr, Ra, oo)), (ph, 0, pi)), (th, 0, 2 * pi))
+D["w10-p2-b"] = Mtot / 10**18
+M11 = integrate(integrate(integrate(d0a * exp(-(rr - Ra) / Ha) * rr**2 * sin(ph), (rr, Ra, Ra + 11000)), (ph, 0, pi)), (th, 0, 2 * pi))
+D["w10-p2-c"] = M11 / Mtot
+ae, be, ai, bi = Q(189, 2), 78, Q(87, 2), Q(55, 2)
+def ell(a, b, f):
+    J = Matrix([[a * cos(th), -a * r * sin(th)], [b * sin(th), b * r * cos(th)]]).det()
+    return integrate(integrate(f(a * r * cos(th), b * r * sin(th)) * simplify(J), (r, 0, 1)), (th, 0, 2 * pi))
+Aout = ell(ae, be, lambda X, Y: 1); Ain = ell(ai, bi, lambda X, Y: 1)
+D["w10-p3-a"] = Aout; D["w10-p3-b"] = Aout - Ain
+D["w10-p3-c"] = sqrt((ell(ae, be, lambda X, Y: X**2 + Y**2) - ell(ai, bi, lambda X, Y: X**2 + Y**2)) / (Aout - Ain))
+
+# ---------------------------------------------------------------- compare with the workbook
+def as_number(expr):
+    e = str(expr).replace("^", "**")
+    return N(sympify(e, locals={"log": log, "ln": log, "pi": pi, "e": exp(1), "sqrt": sqrt, "exp": exp,
+                                "asin": asin, "acos": acos, "atan": atan}), 15)
+
+def main():
+    checked = 0
+    for n in range(2, 11):
+        wk = import_module(f"week_{n:02d}").WEEK
+        for pi_, p in enumerate(wk["problems"], 1):
+            for label, q in zip("abc", p["questions"]):
+                qid = f"w{n:02d}-p{pi_}-{label}"
+                assert qid in D, ("no derivation", qid)
+                dv = D[qid]
+                if q["kind"] == "choice":
+                    assert str(dv) == str(q["expected"]), (qid, dv, q["expected"])
+                elif q["kind"] == "vector":
+                    for a_, b_ in zip(dv, q["expected"]):
+                        assert abs(N(a_, 15) - as_number(b_)) <= 1e-9 * max(1, abs(N(a_))), (qid, N(a_), b_)
+                else:
+                    ev = as_number(q["expected"])
+                    assert abs(N(dv, 15) - ev) <= 1e-9 * max(1, abs(ev)), (qid, N(dv, 12), ev)
+                checked += 1
+    assert checked == len(D) == 81, (checked, len(D))
+    print(f"PASS: {checked} checked answers re-derived independently in SymPy and matched to the workbook.")
+
+if __name__ == "__main__":
+    main()

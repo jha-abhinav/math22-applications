@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+source/pdf_build_error.log
+dist/browser-qa*.html

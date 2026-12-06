@@ -1,0 +1,4 @@
+# USGS: Landsat Normalized Difference Vegetation Index,https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index
+Quantity,Published value
+Definition,NDVI = (NIR − R) / (NIR + R)
+Landsat 8–9,NDVI = (Band 5 − Band 4) / (Band 5 + Band 4)

@@ -1,0 +1,5 @@
+"# Nelson et al., Review of the federal interagency process used to select the new Wind Chill Temperature (WCT) index",https://studio.m-anage.com/ams/pdfpapers/26911.pdf
+Quantity,Published value
+Metric formula,WCT = 13.12 + 0.6215T − 11.37V^0.16 + 0.3965TV^0.16
+T,air temperature in °C
+V,observed wind speed at 10 m elevation in km/hr
