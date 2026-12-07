@@ -30,7 +30,7 @@ def workbook():
             for label, q in zip("abc", p["questions"]):
                 q = dict(q); q["id"] = f"{p['id']}-{label}"; q["label"] = label; qs.append(q)
             p["questions"] = qs; probs.append(p)
-        weeks.append({k: w[k] for k in ("week", "title", "subtitle", "skills", "formulas", "theory", "sources")} | {"problems": probs})
+        weeks.append({k: w[k] for k in ("week", "title", "subtitle", "overview", "skills", "formulas", "theory", "sources")} | {"problems": probs})
     used = {k for w in weeks for p in w["problems"] for k in p["sources"]} | {k for w in weeks for k in w["sources"]}
     assert used == set(SOURCES), ("unused or missing sources", used ^ set(SOURCES))
     return {"title": TITLE, "course": COURSE, "version": 1, "accessed": ACCESSED,
@@ -154,7 +154,7 @@ def source_card(key, tag="article"):
 ANSWER_HELP = ('<details class="answer-help"><summary>Entering answers</summary><ul class="format-list">'
     '<li>Type numbers or formulas: fractions, decimals, pi, e, sqrt(...), sin(...), cos(...), exp(...), log(...) (natural log). Use ^ for powers and radians inside trig functions; separate vector components with commas.</li>'
     '<li>Any equivalent form is accepted: 3/2, 1.5, and 6/4 are all the same answer.</li>'
-    '<li>Decimals must be correct to two decimal places (answers smaller than 0.1 need two significant digits). Exact forms such as 46656/pi are always fine.</li>'
+    '<li>Decimals must be correct to two decimal places (answers smaller than 0.1 need two significant digits), unless the answer box names another precision, such as the nearest whole number for large answers. Exact forms such as 46656/pi are always fine.</li>'
     '<li>LaTeX such as \\frac{1}{2}, \\sqrt{2}, and \\pi also works. Units are shown beside each box; leave them out of your answer.</li></ul>'
     '<p>Hints and solutions are built into the page, and nothing you type is sent anywhere: your answers and notes stay in this browser. This is an ungraded practice site.</p></details>')
 
@@ -221,8 +221,9 @@ def week_page(w, prev_n, next_n):
           f'<a class="button secondary" href="downloads/application_worksheet_week_{n:02d}_solutions.pdf" download>Solutions PDF ↓</a>'
           f'<button class="quiet-button" type="button" data-reset-week="{n}">Reset this week</button></div>'
           f'<div class="week-progress"><span data-week-progress="{n}">0 of {nq} checked</span><progress value="0" max="{nq}" data-progress-bar="{n}" aria-label="Correct answers in week {n}"></progress></div>'
-          f'<section class="weekly-reference" aria-label="Skills and formulas for this week"><div class="ref-grid"><div><h2 class="ref-heading">Skills this week</h2><ul>'
-          + "".join(f"<li>{rich(s)}</li>" for s in w["skills"]) + '</ul></div><div><h2 class="ref-heading">Formulas</h2><div class="formula-list">'
+          f'<section class="week-idea" aria-labelledby="idea-{n}"><h2 class="ref-heading" id="idea-{n}">The idea this week</h2><p>{rich(w["overview"])}</p></section>'
+          f'<section class="weekly-reference" aria-label="Skills and key facts for this week"><div class="ref-grid"><div><h2 class="ref-heading">Skills this week</h2><ul>'
+          + "".join(f"<li>{rich(s)}</li>" for s in w["skills"]) + '</ul></div><div><h2 class="ref-heading">Key facts</h2><div class="formula-list">'
           + "".join(f"<p>{rich(f)}</p>" for f in w["formulas"]) + f'</div></div></div>{theory}</section>{ANSWER_HELP}</section>')
     h += "".join(problem_html(p, i) for i, p in enumerate(w["problems"], 1))
     h += ('<section class="week-sources"><p class="eyebrow">Field notes</p><h2>Where the numbers come from</h2><p>Each card lists the published values this week’s problems use, '
@@ -250,7 +251,7 @@ def index_page():
           f'<section class="collection-section" id="collection"><div class="section-heading"><div><p class="eyebrow">The collection</p><h2>One topic a week, three problems each.</h2></div>'
           f'<p>Every problem is core. Work on paper first, then check your final answers, ask for a hint, or open the full solution.</p></div><div class="week-grid">{cards}</div></section>'
           f'<section class="collection-section" id="theory"><h2>Read the theory</h2><p>Explore the free textbooks <a href="https://openstax.org/details/books/calculus-volume-3">OpenStax <cite>Calculus Volume 3</cite></a> '
-          f'(chapters 2, 4, and 5) and <a href="https://scholarworks.gvsu.edu/books/19/"><cite>Active Calculus Multivariable</cite></a>. Each worksheet links to its own readings beside the formulas.</p></section>'
+          f'(chapters 2, 4, and 5) and <a href="https://scholarworks.gvsu.edu/books/19/"><cite>Active Calculus Multivariable</cite></a>. Each worksheet links to its own readings beside its key facts.</p></section>'
           f'<section class="how-strip"><div><span>01</span><h3>Read the field notes</h3><p>Each problem separates the published numbers from the simplifications the model makes.</p></div>'
           f'<div><span>02</span><h3>Build the mathematics</h3><p>Sketch, predict, and set up the derivative, the constraint, or the integral on paper or a shared whiteboard.</p></div>'
           f'<div><span>03</span><h3>Check and reflect</h3><p>Check each final answer, compare with the worked solution, and discuss what the model leaves out.</p></div></section></main>')
@@ -268,7 +269,7 @@ def sources_page():
           '<p>Problems use local Cartesian coordinates in the stated units. The answer checker grades the stated model, not a real-world forecast.</p></div>')
     h += "".join(source_card(k) for k in sorted(SOURCES, key=lambda k: SOURCES[k]["title"].lower()))
     h += ('<section class="source-card"><h2>How the tools work</h2><p>The answer checker evaluates expressions numerically in the browser (no network requests): equivalent forms such as 3/2 and 1.5 pass, '
-          'decimals are checked to two decimal places, and vector components are checked one by one. Hints are written by hand, not generated. Progress is stored only in this browser’s local storage.</p></section></main>')
+          'decimals are checked to two decimal places unless a part names another precision, and vector components are checked one by one. Hints are written by hand, not generated. Progress is stored only in this browser’s local storage.</p></section></main>')
     return h + FOOT
 
 ACK_WRITING = [

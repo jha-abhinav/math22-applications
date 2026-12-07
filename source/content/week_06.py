@@ -4,6 +4,7 @@ WEEK = {
  "week": 6,
  "title": "Mountains, storms, and swimming bacteria",
  "subtitle": "Gradient Expectations",
+ "overview": r"""The gradient $\nabla f=\langle f_x,f_y\rangle$ packs both partial derivatives into one vector, and the dot product unpacks it in any direction you choose: the rate of change of $f$ in the direction of a unit vector $\mathbf u$ is $D_{\mathbf u}f=\nabla f\cdot\mathbf u=|\nabla f|\cos\theta$. Three facts follow at once. The rate is largest, equal to $|\nabla f|$, when $\mathbf u$ points along $\nabla f$. It is zero when $\mathbf u$ is perpendicular to $\nabla f$; since $f$ does not change along a level curve, the gradient is perpendicular to the level curves. And it is most negative in the direction $-\nabla f$. On a mountain the gradient of elevation points straight uphill. In a storm the gradient of pressure points away from the low, and the air is pushed the opposite way. A bacterium swimming with velocity $\mathbf v$ feels its temperature change at the rate $\nabla T\cdot\mathbf v$, so it learns only the part of the gradient along its own path.""",
  "skills": [
   "Compute the gradient of a function of two variables and interpret its direction and length",
   "Find the directional derivative in the direction of a unit vector, with units",
@@ -11,9 +12,9 @@ WEEK = {
   "Find the rate of change felt by a moving observer, $\\dfrac{d}{dt}f(\\mathbf r(t))=\\nabla f\\cdot\\mathbf r'(t)$",
  ],
  "formulas": [
-  r"$\nabla f=\langle f_x,f_y\rangle$; directional derivative in the unit direction $\mathbf u$: $D_{\mathbf u}f=\nabla f\cdot\mathbf u$",
-  r"$D_{\mathbf u}f=|\nabla f|\cos\theta$: largest, $|\nabla f|$, when $\mathbf u$ points along $\nabla f$; zero when $\mathbf u\perp\nabla f$",
-  r"$\nabla f(a,b)$ is perpendicular to the level curve of $f$ through $(a,b)$",
+  r"$\nabla f=\langle f_x,f_y\rangle$; for differentiable $f$ and a unit vector $\mathbf u$, the directional derivative is $D_{\mathbf u}f=\nabla f\cdot\mathbf u$",
+  r"$D_{\mathbf u}f=|\nabla f|\cos\theta$: largest, $|\nabla f|$, when $\mathbf u$ points along $\nabla f$; zero when $\mathbf u\perp\nabla f$; smallest, $-|\nabla f|$, along $-\nabla f$",
+  r"If $\nabla f(a,b)\neq\mathbf 0$, it is perpendicular to the level curve of $f$ through $(a,b)$",
   r"Along a path $\mathbf r(t)$: $\dfrac{d}{dt}f(\mathbf r(t))=\nabla f(\mathbf r(t))\cdot\mathbf r'(t)$",
  ],
  "theory": [("Directional derivatives and the gradient", OPENSTAX + "4-6-directional-derivatives-and-the-gradient")],

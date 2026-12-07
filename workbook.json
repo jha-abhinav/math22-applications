@@ -1198,6 +1198,7 @@
    "week": 2,
    "title": "Slopes, sunlight, and orbits",
    "subtitle": "Of Dots and Crosses",
+   "overview": "Two products do most of the geometric work this week. The dot product $\\mathbf a\\cdot\\mathbf b=|\\mathbf a|\\,|\\mathbf b|\\cos\\theta$ measures how far two vectors point the same way: it turns two directions into an angle, a force into the part of it that acts along a track, and a force and a displacement into work. The cross product works the other way round: from two vectors lying in a surface it builds a third, perpendicular to both, whose length is the area of the parallelogram they span. Together they describe planes. A plane is the set of points $\\mathbf r$ with $\\mathbf n\\cdot(\\mathbf r-\\mathbf r_0)=0$, so one normal vector and one dot product decide which side of the plane a point is on and how far away it is. The funicular uses the dot product on a slope, the solar panel uses both products on a tilted roof, and the space station’s orbit is a plane through Earth’s center.",
    "skills": [
     "Represent displacements and forces as vectors in the plane and in space; find lengths and unit vectors",
     "Use the dot product to find angles, scalar projections (components), and the work done by a constant force",
@@ -1536,6 +1537,7 @@
    "week": 3,
    "title": "Charts, contours, and greenness",
    "subtitle": "Far from the Madding Contour",
+   "overview": "A function of two variables assigns one number to each point of a plane: a BMI to each (height, weight) pair, an elevation to each point of a map, a greenness index to each pair of reflectances. Its graph is a surface, but the most useful picture is usually flat. The level curves $f(x,y)=c$, drawn for equally spaced values of $c$, form a contour map: where the contours crowd together $f$ changes quickly, and where they spread apart it changes slowly. Contours also reveal trouble. Every level curve of NDVI is a ray from the origin, so arbitrarily close to the origin the function takes every value from $-1$ to $1$, and no limit can exist there. In two variables a point can be approached along infinitely many paths, and a limit must give the same value along all of them. Two paths with different values prove that a limit does not exist; agreement along a few paths never proves that it does.",
    "skills": [
     "Evaluate and interpret functions of two variables, with units, and describe their domains",
     "Draw and read level curves and contour maps, and relate the spacing of contours to steepness",
@@ -1543,9 +1545,9 @@
     "Show that a limit does not exist by approaching a point along different paths, and say where a function is continuous"
    ],
    "formulas": [
-    "Level curve of $f$ at height $c$: the set of points $(x,y)$ with $f(x,y)=c$",
+    "Level curve of $f$ at height $c$: the set of points $(x,y)$ with $f(x,y)=c$. For equally spaced values of $c$, closely spaced level curves mean $f$ changes quickly",
     "Trace of $z=f(x,y)$ in the plane $x=a$: the curve $z=f(a,y)$",
-    "If $f\\to L_1$ along one path to $(a,b)$ and $f\\to L_2\\neq L_1$ along another, then $\\displaystyle\\lim_{(x,y)\\to(a,b)}f(x,y)$ does not exist",
+    "If $f\\to L_1$ along one path to $(a,b)$ and $f\\to L_2\\neq L_1$ along another, then $\\displaystyle\\lim_{(x,y)\\to(a,b)}f(x,y)$ does not exist. Agreement along several paths does not prove that the limit exists",
     "Polynomials are continuous everywhere; a quotient of continuous functions is continuous wherever its denominator is not 0"
    ],
    "theory": [
@@ -1857,6 +1859,7 @@
    "week": 4,
    "title": "Wind, sound, and supercritical coffee",
    "subtitle": "Sense and Sensitivity",
+   "overview": "A partial derivative asks what happens when one input changes while the others are held still: how much colder the wind chill gets per degree of air temperature at a fixed wind, or how much faster sound travels per metre of depth at a fixed temperature. It is an ordinary derivative of a one-variable trace, so every single-variable rule applies, and it carries units: units of the output per unit of the input. Comparing partial derivatives compares sensitivities, and their ratio says how much of one input trades for how much of another. Second partial derivatives say how those sensitivities change in turn: $f_{xx}<0$ means the effect of $x$ weakens as $x$ grows, and the mixed partial $f_{xy}$ says how the effect of $x$ depends on $y$. When the second partials are continuous, Clairaut’s theorem guarantees $f_{xy}=f_{yx}$, a free check on any calculation. When only a table of values is available, difference quotients estimate the same rates.",
    "skills": [
     "Compute first partial derivatives with the rules of single-variable calculus, holding the other variables fixed",
     "Interpret a partial derivative as a rate of change with units and sign, and use it to compare sensitivities",
@@ -1864,10 +1867,10 @@
     "Compute second partial derivatives, interpret their signs, and check that mixed partials agree (Clairaut’s theorem)"
    ],
    "formulas": [
-    "$f_x(a,b)=\\displaystyle\\lim_{h\\to0}\\frac{f(a+h,b)-f(a,b)}{h}$: differentiate in $x$ with $y$ held at $b$",
+    "$f_x(a,b)=\\displaystyle\\lim_{h\\to0}\\frac{f(a+h,b)-f(a,b)}{h}$: differentiate in $x$ with $y$ held at $b$. Units of $f_x$: units of $f$ per unit of $x$",
     "Central difference from a table: $f_x(a,b)\\approx\\dfrac{f(a+h,b)-f(a-h,b)}{2h}$",
-    "$f_{xx}=\\dfrac{\\partial}{\\partial x}\\Big(\\dfrac{\\partial f}{\\partial x}\\Big)$; $f_{xx}>0$ means $f$ is concave up in $x$",
-    "Clairaut: if $f_{xy}$ and $f_{yx}$ are continuous near a point, then $f_{xy}=f_{yx}$ there"
+    "$f_{xx}=\\dfrac{\\partial}{\\partial x}\\Big(\\dfrac{\\partial f}{\\partial x}\\Big)$; $f_{xx}>0$ means $f$ is concave up in $x$, so the rate $f_x$ grows as $x$ grows",
+    "Clairaut: if $f_{xy}$ and $f_{yx}$ are continuous on a disk around a point, then $f_{xy}=f_{yx}$ at that point"
    ],
    "theory": [
     [
@@ -2175,6 +2178,7 @@
    "week": 5,
    "title": "Trees, pendulums, and weather balloons",
    "subtitle": "Brave New Plane",
+   "overview": "Zoom in far enough on the graph of a differentiable function and it looks flat. The flat thing it looks like is the tangent plane, $L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$, and near $(a,b)$ the change in $f$ is approximately $df=f_x\\,dx+f_y\\,dy$: the change in each input, weighted by its partial derivative. That one formula does three jobs this week. It predicts the volume of a slightly different tree. It turns measurement uncertainty into an error bound, because in the worst case every error pushes the same way: $|df|\\le|f_x|\\,|dx|+|f_y|\\,|dy|$. And when the inputs change in time, dividing by $dt$ turns it into the chain rule, $\\frac{dz}{dt}=f_x\\frac{dx}{dt}+f_y\\frac{dy}{dt}$. When the dependencies form a longer chain, as for a rising weather balloon, a tree diagram keeps the bookkeeping straight: the derivative has one term for each path from the output down to the variable you differentiate with respect to.",
    "skills": [
     "Find the tangent plane to the graph of $z=f(x,y)$ and use it as a linear approximation",
     "Use the total differential to estimate changes and to bound the propagated error of a measurement",
@@ -2182,9 +2186,9 @@
     "Draw a tree diagram for a chain of dependencies and use it to organize the chain rule"
    ],
    "formulas": [
-    "Tangent plane at $(a,b)$: $z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$, so $f(x,y)\\approx L(x,y)$ near $(a,b)$",
-    "Total differential: $dz=f_x\\,dx+f_y\\,dy$; for $z=kx^my^n$, $\\dfrac{dz}{z}=m\\dfrac{dx}{x}+n\\dfrac{dy}{y}$",
-    "Chain rule: if $z=f(x,y)$ with $x=x(t)$, $y=y(t)$, then $\\dfrac{dz}{dt}=\\dfrac{\\partial f}{\\partial x}\\dfrac{dx}{dt}+\\dfrac{\\partial f}{\\partial y}\\dfrac{dy}{dt}$"
+    "If $f_x$ and $f_y$ are continuous near $(a,b)$, then $f$ is differentiable there, and its tangent plane $z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$ gives the linear approximation $f(x,y)\\approx L(x,y)$ near $(a,b)$",
+    "Total differential: $dz=f_x\\,dx+f_y\\,dy$; worst-case error bound $|dz|\\le|f_x|\\,|dx|+|f_y|\\,|dy|$; for $z=kx^my^n$, $\\dfrac{dz}{z}=m\\dfrac{dx}{x}+n\\dfrac{dy}{y}$",
+    "Chain rule: if $f$ is differentiable and $x=x(t)$, $y=y(t)$ are differentiable, then $\\dfrac{dz}{dt}=\\dfrac{\\partial f}{\\partial x}\\dfrac{dx}{dt}+\\dfrac{\\partial f}{\\partial y}\\dfrac{dy}{dt}$: one term for each path in the tree diagram"
    ],
    "theory": [
     [
@@ -2493,6 +2497,7 @@
    "week": 6,
    "title": "Mountains, storms, and swimming bacteria",
    "subtitle": "Gradient Expectations",
+   "overview": "The gradient $\\nabla f=\\langle f_x,f_y\\rangle$ packs both partial derivatives into one vector, and the dot product unpacks it in any direction you choose: the rate of change of $f$ in the direction of a unit vector $\\mathbf u$ is $D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u=|\\nabla f|\\cos\\theta$. Three facts follow at once. The rate is largest, equal to $|\\nabla f|$, when $\\mathbf u$ points along $\\nabla f$. It is zero when $\\mathbf u$ is perpendicular to $\\nabla f$; since $f$ does not change along a level curve, the gradient is perpendicular to the level curves. And it is most negative in the direction $-\\nabla f$. On a mountain the gradient of elevation points straight uphill. In a storm the gradient of pressure points away from the low, and the air is pushed the opposite way. A bacterium swimming with velocity $\\mathbf v$ feels its temperature change at the rate $\\nabla T\\cdot\\mathbf v$, so it learns only the part of the gradient along its own path.",
    "skills": [
     "Compute the gradient of a function of two variables and interpret its direction and length",
     "Find the directional derivative in the direction of a unit vector, with units",
@@ -2500,9 +2505,9 @@
     "Find the rate of change felt by a moving observer, $\\dfrac{d}{dt}f(\\mathbf r(t))=\\nabla f\\cdot\\mathbf r'(t)$"
    ],
    "formulas": [
-    "$\\nabla f=\\langle f_x,f_y\\rangle$; directional derivative in the unit direction $\\mathbf u$: $D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u$",
-    "$D_{\\mathbf u}f=|\\nabla f|\\cos\\theta$: largest, $|\\nabla f|$, when $\\mathbf u$ points along $\\nabla f$; zero when $\\mathbf u\\perp\\nabla f$",
-    "$\\nabla f(a,b)$ is perpendicular to the level curve of $f$ through $(a,b)$",
+    "$\\nabla f=\\langle f_x,f_y\\rangle$; for differentiable $f$ and a unit vector $\\mathbf u$, the directional derivative is $D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u$",
+    "$D_{\\mathbf u}f=|\\nabla f|\\cos\\theta$: largest, $|\\nabla f|$, when $\\mathbf u$ points along $\\nabla f$; zero when $\\mathbf u\\perp\\nabla f$; smallest, $-|\\nabla f|$, along $-\\nabla f$",
+    "If $\\nabla f(a,b)\\neq\\mathbf 0$, it is perpendicular to the level curve of $f$ through $(a,b)$",
     "Along a path $\\mathbf r(t)$: $\\dfrac{d}{dt}f(\\mathbf r(t))=\\nabla f(\\mathbf r(t))\\cdot\\mathbf r'(t)$"
    ],
    "theory": [
@@ -2810,6 +2815,7 @@
    "week": 7,
    "title": "Trends, passes, and canals",
    "subtitle": "The Summit Also Rises",
+   "overview": "At a smooth interior maximum or minimum the tangent plane is horizontal, so the candidates are the critical points, where $\\nabla f=\\mathbf 0$. A horizontal tangent plane does not settle the matter, though: a mountain pass is level at its crest, which is a high point along the road and a low point along the ridge. The second derivative test separates the cases with one number, $D=f_{xx}f_{yy}-f_{xy}^2$. When $D>0$ the surface bends the same way in every direction (a peak or a pit, told apart by the sign of $f_{xx}$); when $D<0$ it bends up in some directions and down in others, a saddle. Two more ideas complete the week. Fitting a line by least squares is itself an optimization: the total squared error is a function of the slope and the intercept, smallest at its critical point. And on a closed, bounded region the absolute extremes are guaranteed to exist, but they may lie on the boundary, so the boundary must be searched as carefully as the interior.",
    "skills": [
     "Find critical points by solving $f_x=0$ and $f_y=0$ simultaneously",
     "Classify critical points with the second derivative test, $D=f_{xx}f_{yy}-f_{xy}^2$",
@@ -2817,10 +2823,10 @@
     "Find absolute extrema on a closed, bounded region by checking interior critical points and the boundary"
    ],
    "formulas": [
-    "Critical point: $\\nabla f(a,b)=\\mathbf 0$ (or a partial derivative does not exist)",
-    "$D=f_{xx}f_{yy}-f_{xy}^2$ at a critical point: $D>0,\\ f_{xx}>0$ local min; $D>0,\\ f_{xx}<0$ local max; $D<0$ saddle; $D=0$ no conclusion",
-    "Least squares line $y=mx+b$: minimize $E(m,b)=\\sum_i(mx_i+b-y_i)^2$",
-    "Extreme value theorem: a continuous $f$ on a closed, bounded region attains an absolute max and min, at interior critical points or on the boundary"
+    "Critical point: $\\nabla f(a,b)=\\mathbf 0$, or a partial derivative does not exist. Interior local extrema occur only at critical points",
+    "Second derivative test, for continuous second partials: at a critical point with $D=f_{xx}f_{yy}-f_{xy}^2$, $D>0$ and $f_{xx}>0$ give a local min; $D>0$ and $f_{xx}<0$ a local max; $D<0$ a saddle point; $D=0$ no conclusion",
+    "Least squares line $y=mx+b$: minimize $E(m,b)=\\sum_i(mx_i+b-y_i)^2$; $E_m=E_b=0$ are two linear equations in $m$ and $b$",
+    "Extreme value theorem: a continuous $f$ on a closed, bounded region attains an absolute max and min, each at an interior critical point or on the boundary"
    ],
    "theory": [
     [
@@ -3124,6 +3130,7 @@
    "week": 8,
    "title": "Parcels, peaks, and cans",
    "subtitle": "Love in the Time of Lagrange",
+   "overview": "Many real optimizations come with a rule attached: a parcel’s length plus girth may not exceed 108 inches, a can must hold 330 ml, a point must lie on the sea-level ellipse. Lagrange’s method handles a constraint $g=c$ geometrically. Walk along the constraint curve and watch the level curves of $f$ you cross. At a constrained maximum or minimum the value of $f$ momentarily stops changing, so the level curve of $f$ through that point is tangent to the constraint. Tangent curves have parallel normal vectors, and normal vectors to level curves are gradients, so $\\nabla f=\\lambda\\nabla g$ there. Solving this together with $g=c$ gives the candidates; comparing $f$ at the candidates gives the answer. The multiplier $\\lambda$ is more than bookkeeping. If $M(c)$ is the best value for the constraint $g=c$, then $\\lambda=dM/dc$: the rate at which the best value changes as $c$ changes, such as the extra volume one more inch of allowance buys, or the extra metal one more cubic centimetre of drink costs.",
    "skills": [
     "Set up a constrained optimization problem: an objective $f$ and a constraint $g=c$",
     "Solve $\\nabla f=\\lambda\\nabla g$ together with $g=c$, and compare the candidate points",
@@ -3131,9 +3138,10 @@
     "Use the geometry of Lagrange’s condition: at the optimum the level curve of $f$ is tangent to the constraint"
    ],
    "formulas": [
-    "Extrema of $f$ subject to $g=c$ occur where $\\nabla f=\\lambda\\nabla g$ and $g=c$ (with $\\nabla g\\ne\\mathbf 0$)",
-    "Geometric meaning: the level curve (surface) of $f$ is tangent to the constraint there",
-    "If $M(c)$ is the optimal value, then $\\lambda=\\dfrac{dM}{dc}$"
+    "If $f$ and $g$ have continuous first partials and $f$ has a maximum or minimum on $g=c$ at a point where $\\nabla g\\ne\\mathbf 0$, then $\\nabla f=\\lambda\\nabla g$ there for some number $\\lambda$",
+    "The solutions of $\\nabla f=\\lambda\\nabla g$, $g=c$ are only candidates: compare the values of $f$ at all of them (and at any points of $g=c$ where $\\nabla g=\\mathbf 0$)",
+    "Geometric meaning: at the optimum the level curve (surface) of $f$ is tangent to the constraint",
+    "If $M(c)$ is the optimal value for the constraint $g=c$, then $\\lambda=\\dfrac{dM}{dc}$"
    ],
    "theory": [
     [
@@ -3439,6 +3447,7 @@
    "week": 9,
    "title": "Forests, deltas, and a crater lake",
    "subtitle": "A Room with a Volume",
+   "overview": "A double integral adds up a quantity spread over a region: stems per hectare over a forest plot, distance to the sea over a delta, water depth over a lake. The definition says what that means: cut the region into small pieces of area $\\Delta A$, multiply the value at a sample point of each piece by $\\Delta A$, and add; the integral is the limit as the pieces shrink. To compute one, slice. Fubini’s theorem lets you integrate along one direction and then the other, and for a continuous integrand either order gives the same answer. The limits of integration must describe the region exactly, so a triangle or a strip may need to be split where a boundary changes formula. When the region is round, polar coordinates fit it better, and the small pieces become polar boxes of area $r\\,dr\\,d\\theta$: the factor $r$ records that boxes farther from the center are larger. Dividing an integral by the area of the region gives an average value, such as the average depth of a lake.",
    "skills": [
     "Approximate a double integral with a Riemann sum and judge whether it over- or underestimates",
     "Evaluate double integrals over rectangles as iterated integrals in either order (Fubini’s theorem), and find average values",
@@ -3446,10 +3455,10 @@
     "Convert a double integral to polar coordinates, with $dA=r\\,dr\\,d\\theta$, and use it to find volumes"
    ],
    "formulas": [
-    "$\\displaystyle\\iint_R f\\,dA\\approx\\sum f(x_{ij}^*,y_{ij}^*)\\,\\Delta A$; Fubini: $\\displaystyle\\iint_R f\\,dA=\\int_a^b\\!\\!\\int_c^d f\\,dy\\,dx=\\int_c^d\\!\\!\\int_a^b f\\,dx\\,dy$",
+    "$\\displaystyle\\iint_R f\\,dA\\approx\\sum f(x_{ij}^*,y_{ij}^*)\\,\\Delta A$; Fubini, for continuous $f$ on $R=[a,b]\\times[c,d]$: $\\displaystyle\\iint_R f\\,dA=\\int_a^b\\!\\!\\int_c^d f\\,dy\\,dx=\\int_c^d\\!\\!\\int_a^b f\\,dx\\,dy$",
     "Average value: $f_{\\text{avg}}=\\dfrac{1}{\\text{Area}(D)}\\displaystyle\\iint_D f\\,dA$",
-    "Type II region: $c\\le y\\le d$, $h_1(y)\\le x\\le h_2(y)$, so $\\displaystyle\\iint_D f\\,dA=\\int_c^d\\!\\!\\int_{h_1(y)}^{h_2(y)}f\\,dx\\,dy$",
-    "Polar coordinates: $x=r\\cos\\theta$, $y=r\\sin\\theta$, $dA=r\\,dr\\,d\\theta$"
+    "Type I region: $a\\le x\\le b$, $g_1(x)\\le y\\le g_2(x)$, so $\\displaystyle\\iint_D f\\,dA=\\int_a^b\\!\\!\\int_{g_1(x)}^{g_2(x)}f\\,dy\\,dx$; type II: $c\\le y\\le d$, $h_1(y)\\le x\\le h_2(y)$, so $\\displaystyle\\iint_D f\\,dA=\\int_c^d\\!\\!\\int_{h_1(y)}^{h_2(y)}f\\,dx\\,dy$",
+    "Polar coordinates: $x=r\\cos\\theta$, $y=r\\sin\\theta$, $dA=r\\,dr\\,d\\theta$; a region $\\alpha\\le\\theta\\le\\beta$, $r_1(\\theta)\\le r\\le r_2(\\theta)$ gives $\\displaystyle\\int_\\alpha^\\beta\\!\\!\\int_{r_1(\\theta)}^{r_2(\\theta)}f\\,r\\,dr\\,d\\theta$"
    ],
    "theory": [
     [
@@ -3754,6 +3763,7 @@
    "week": 10,
    "title": "Dishes, air, and an amphitheatre",
    "subtitle": "Twenty Thousand Leagues Under the Integral",
+   "overview": "Every integral this week rests on one question: how big is a small piece? On a curved surface $z=f(x,y)$, the piece above a small patch of area $dA$ is tilted, so its area is larger by the factor $\\sqrt{1+f_x^2+f_y^2}$. In spherical coordinates a small box has edges $d\\rho$, $\\rho\\,d\\varphi$, and $\\rho\\sin\\varphi\\,d\\theta$, so its volume is $\\rho^2\\sin\\varphi\\,d\\rho\\,d\\varphi\\,d\\theta$; that makes a thin shell such as the atmosphere easy to weigh. Under a change of variables $(u,v)\\mapsto(x,y)$, a small rectangle in the $(u,v)$-plane becomes, to first order, a small parallelogram of area $\\big|\\partial(x,y)/\\partial(u,v)\\big|\\,du\\,dv$. Stretching a disk into an ellipse multiplies every area by the same factor $ab$, which is why the Colosseum’s ellipses are as easy to integrate over as circles. The reality checks matter more than ever: a radio dish, an atmosphere, and an amphitheatre each come with a published number to compare against.",
    "skills": [
     "Find the area of a surface $z=f(x,y)$ with $\\displaystyle\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA$",
     "Set up and evaluate triple integrals for mass, choosing spherical coordinates for spherical shells",
@@ -3761,10 +3771,10 @@
     "Check a computed area, volume, or mass against a published value and explain the difference"
    ],
    "formulas": [
-    "Surface area of $z=f(x,y)$ over $D$: $\\displaystyle\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA$",
+    "Surface area of $z=f(x,y)$ over $D$, for $f$ with continuous first partials: $\\displaystyle\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA$",
     "Spherical coordinates: $dV=\\rho^2\\sin\\varphi\\,d\\rho\\,d\\varphi\\,d\\theta$; mass $\\displaystyle M=\\iiint_E\\delta\\,dV$ for density $\\delta$",
-    "Change of variables: $\\displaystyle\\iint_R f\\,dA=\\iint_S f(x(u,v),y(u,v))\\,\\Big|\\frac{\\partial(x,y)}{\\partial(u,v)}\\Big|\\,du\\,dv$",
-    "Elliptical polar coordinates $x=ar\\cos\\theta$, $y=br\\sin\\theta$: Jacobian $abr$"
+    "Change of variables, for a one-to-one map $(u,v)\\mapsto(x,y)$ with continuous partials from $S$ onto $R$: $\\displaystyle\\iint_R f\\,dA=\\iint_S f(x(u,v),y(u,v))\\,\\Big|\\frac{\\partial(x,y)}{\\partial(u,v)}\\Big|\\,du\\,dv$",
+    "Elliptical polar coordinates $x=ar\\cos\\theta$, $y=br\\sin\\theta$: Jacobian $abr$, so a full ellipse is $0\\le r\\le1$, $0\\le\\theta\\le2\\pi$, with area $\\pi ab$"
    ],
    "theory": [
     [

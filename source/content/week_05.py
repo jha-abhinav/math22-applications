@@ -4,6 +4,7 @@ WEEK = {
  "week": 5,
  "title": "Trees, pendulums, and weather balloons",
  "subtitle": "Brave New Plane",
+ "overview": r"""Zoom in far enough on the graph of a differentiable function and it looks flat. The flat thing it looks like is the tangent plane, $L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$, and near $(a,b)$ the change in $f$ is approximately $df=f_x\,dx+f_y\,dy$: the change in each input, weighted by its partial derivative. That one formula does three jobs this week. It predicts the volume of a slightly different tree. It turns measurement uncertainty into an error bound, because in the worst case every error pushes the same way: $|df|\le|f_x|\,|dx|+|f_y|\,|dy|$. And when the inputs change in time, dividing by $dt$ turns it into the chain rule, $\frac{dz}{dt}=f_x\frac{dx}{dt}+f_y\frac{dy}{dt}$. When the dependencies form a longer chain, as for a rising weather balloon, a tree diagram keeps the bookkeeping straight: the derivative has one term for each path from the output down to the variable you differentiate with respect to.""",
  "skills": [
   "Find the tangent plane to the graph of $z=f(x,y)$ and use it as a linear approximation",
   "Use the total differential to estimate changes and to bound the propagated error of a measurement",
@@ -11,9 +12,9 @@ WEEK = {
   "Draw a tree diagram for a chain of dependencies and use it to organize the chain rule",
  ],
  "formulas": [
-  r"Tangent plane at $(a,b)$: $z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$, so $f(x,y)\approx L(x,y)$ near $(a,b)$",
-  r"Total differential: $dz=f_x\,dx+f_y\,dy$; for $z=kx^my^n$, $\dfrac{dz}{z}=m\dfrac{dx}{x}+n\dfrac{dy}{y}$",
-  r"Chain rule: if $z=f(x,y)$ with $x=x(t)$, $y=y(t)$, then $\dfrac{dz}{dt}=\dfrac{\partial f}{\partial x}\dfrac{dx}{dt}+\dfrac{\partial f}{\partial y}\dfrac{dy}{dt}$",
+  r"If $f_x$ and $f_y$ are continuous near $(a,b)$, then $f$ is differentiable there, and its tangent plane $z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$ gives the linear approximation $f(x,y)\approx L(x,y)$ near $(a,b)$",
+  r"Total differential: $dz=f_x\,dx+f_y\,dy$; worst-case error bound $|dz|\le|f_x|\,|dx|+|f_y|\,|dy|$; for $z=kx^my^n$, $\dfrac{dz}{z}=m\dfrac{dx}{x}+n\dfrac{dy}{y}$",
+  r"Chain rule: if $f$ is differentiable and $x=x(t)$, $y=y(t)$ are differentiable, then $\dfrac{dz}{dt}=\dfrac{\partial f}{\partial x}\dfrac{dx}{dt}+\dfrac{\partial f}{\partial y}\dfrac{dy}{dt}$: one term for each path in the tree diagram",
  ],
  "theory": [
   ("Tangent planes and linear approximations", OPENSTAX + "4-4-tangent-planes-and-linear-approximations"),

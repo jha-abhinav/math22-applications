@@ -62,6 +62,9 @@ for week in data['weeks']:
     n = week['week']; page = pages[f'week-{n:02d}.html']
     assert page.forms == [q['id'] for p in week['problems'] for q in p['questions']]
     assert len(page.solutions) == 3 and page.discussions == 3
+    html = (DIST / f'week-{n:02d}.html').read_text(encoding='utf-8')
+    assert 'class="week-idea"' in html and 'Key facts' in html, (n, 'week overview')
+    ow = len(re.sub(r'\$[^$]*\$', 'x', week['overview']).split()); assert 100 <= ow <= 180, (n, 'overview words', ow)
     for suffix in ('', '_solutions'):
         pdf = DIST / 'downloads' / f'application_worksheet_week_{n:02d}{suffix}.pdf'
         assert pdf.read_bytes().startswith(b'%PDF-'), pdf

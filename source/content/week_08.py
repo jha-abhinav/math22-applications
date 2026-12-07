@@ -4,6 +4,7 @@ WEEK = {
  "week": 8,
  "title": "Parcels, peaks, and cans",
  "subtitle": "Love in the Time of Lagrange",
+ "overview": r"""Many real optimizations come with a rule attached: a parcel’s length plus girth may not exceed 108 inches, a can must hold 330 ml, a point must lie on the sea-level ellipse. Lagrange’s method handles a constraint $g=c$ geometrically. Walk along the constraint curve and watch the level curves of $f$ you cross. At a constrained maximum or minimum the value of $f$ momentarily stops changing, so the level curve of $f$ through that point is tangent to the constraint. Tangent curves have parallel normal vectors, and normal vectors to level curves are gradients, so $\nabla f=\lambda\nabla g$ there. Solving this together with $g=c$ gives the candidates; comparing $f$ at the candidates gives the answer. The multiplier $\lambda$ is more than bookkeeping. If $M(c)$ is the best value for the constraint $g=c$, then $\lambda=dM/dc$: the rate at which the best value changes as $c$ changes, such as the extra volume one more inch of allowance buys, or the extra metal one more cubic centimetre of drink costs.""",
  "skills": [
   "Set up a constrained optimization problem: an objective $f$ and a constraint $g=c$",
   "Solve $\\nabla f=\\lambda\\nabla g$ together with $g=c$, and compare the candidate points",
@@ -11,9 +12,10 @@ WEEK = {
   "Use the geometry of Lagrange’s condition: at the optimum the level curve of $f$ is tangent to the constraint",
  ],
  "formulas": [
-  r"Extrema of $f$ subject to $g=c$ occur where $\nabla f=\lambda\nabla g$ and $g=c$ (with $\nabla g\ne\mathbf 0$)",
-  r"Geometric meaning: the level curve (surface) of $f$ is tangent to the constraint there",
-  r"If $M(c)$ is the optimal value, then $\lambda=\dfrac{dM}{dc}$",
+  r"If $f$ and $g$ have continuous first partials and $f$ has a maximum or minimum on $g=c$ at a point where $\nabla g\ne\mathbf 0$, then $\nabla f=\lambda\nabla g$ there for some number $\lambda$",
+  r"The solutions of $\nabla f=\lambda\nabla g$, $g=c$ are only candidates: compare the values of $f$ at all of them (and at any points of $g=c$ where $\nabla g=\mathbf 0$)",
+  r"Geometric meaning: at the optimum the level curve (surface) of $f$ is tangent to the constraint",
+  r"If $M(c)$ is the optimal value for the constraint $g=c$, then $\lambda=\dfrac{dM}{dc}$",
  ],
  "theory": [("Lagrange multipliers", OPENSTAX + "4-8-lagrange-multipliers")],
  "sources": ["usps_size", "noaa_chimborazo", "gvp_chimborazo", "brit_everest", "nasa_earth", "crown_can"],

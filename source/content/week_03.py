@@ -4,6 +4,7 @@ WEEK = {
  "week": 3,
  "title": "Charts, contours, and greenness",
  "subtitle": "Far from the Madding Contour",
+ "overview": r"""A function of two variables assigns one number to each point of a plane: a BMI to each (height, weight) pair, an elevation to each point of a map, a greenness index to each pair of reflectances. Its graph is a surface, but the most useful picture is usually flat. The level curves $f(x,y)=c$, drawn for equally spaced values of $c$, form a contour map: where the contours crowd together $f$ changes quickly, and where they spread apart it changes slowly. Contours also reveal trouble. Every level curve of NDVI is a ray from the origin, so arbitrarily close to the origin the function takes every value from $-1$ to $1$, and no limit can exist there. In two variables a point can be approached along infinitely many paths, and a limit must give the same value along all of them. Two paths with different values prove that a limit does not exist; agreement along a few paths never proves that it does.""",
  "skills": [
   "Evaluate and interpret functions of two variables, with units, and describe their domains",
   "Draw and read level curves and contour maps, and relate the spacing of contours to steepness",
@@ -11,9 +12,9 @@ WEEK = {
   "Show that a limit does not exist by approaching a point along different paths, and say where a function is continuous",
  ],
  "formulas": [
-  r"Level curve of $f$ at height $c$: the set of points $(x,y)$ with $f(x,y)=c$",
+  r"Level curve of $f$ at height $c$: the set of points $(x,y)$ with $f(x,y)=c$. For equally spaced values of $c$, closely spaced level curves mean $f$ changes quickly",
   r"Trace of $z=f(x,y)$ in the plane $x=a$: the curve $z=f(a,y)$",
-  r"If $f\to L_1$ along one path to $(a,b)$ and $f\to L_2\neq L_1$ along another, then $\displaystyle\lim_{(x,y)\to(a,b)}f(x,y)$ does not exist",
+  r"If $f\to L_1$ along one path to $(a,b)$ and $f\to L_2\neq L_1$ along another, then $\displaystyle\lim_{(x,y)\to(a,b)}f(x,y)$ does not exist. Agreement along several paths does not prove that the limit exists",
   r"Polynomials are continuous everywhere; a quotient of continuous functions is continuous wherever its denominator is not 0",
  ],
  "theory": [

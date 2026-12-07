@@ -4,6 +4,7 @@ WEEK = {
  "week": 4,
  "title": "Wind, sound, and supercritical coffee",
  "subtitle": "Sense and Sensitivity",
+ "overview": r"""A partial derivative asks what happens when one input changes while the others are held still: how much colder the wind chill gets per degree of air temperature at a fixed wind, or how much faster sound travels per metre of depth at a fixed temperature. It is an ordinary derivative of a one-variable trace, so every single-variable rule applies, and it carries units: units of the output per unit of the input. Comparing partial derivatives compares sensitivities, and their ratio says how much of one input trades for how much of another. Second partial derivatives say how those sensitivities change in turn: $f_{xx}<0$ means the effect of $x$ weakens as $x$ grows, and the mixed partial $f_{xy}$ says how the effect of $x$ depends on $y$. When the second partials are continuous, Clairaut’s theorem guarantees $f_{xy}=f_{yx}$, a free check on any calculation. When only a table of values is available, difference quotients estimate the same rates.""",
  "skills": [
   "Compute first partial derivatives with the rules of single-variable calculus, holding the other variables fixed",
   "Interpret a partial derivative as a rate of change with units and sign, and use it to compare sensitivities",
@@ -11,10 +12,10 @@ WEEK = {
   "Compute second partial derivatives, interpret their signs, and check that mixed partials agree (Clairaut’s theorem)",
  ],
  "formulas": [
-  r"$f_x(a,b)=\displaystyle\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}{h}$: differentiate in $x$ with $y$ held at $b$",
+  r"$f_x(a,b)=\displaystyle\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}{h}$: differentiate in $x$ with $y$ held at $b$. Units of $f_x$: units of $f$ per unit of $x$",
   r"Central difference from a table: $f_x(a,b)\approx\dfrac{f(a+h,b)-f(a-h,b)}{2h}$",
-  r"$f_{xx}=\dfrac{\partial}{\partial x}\Big(\dfrac{\partial f}{\partial x}\Big)$; $f_{xx}>0$ means $f$ is concave up in $x$",
-  r"Clairaut: if $f_{xy}$ and $f_{yx}$ are continuous near a point, then $f_{xy}=f_{yx}$ there",
+  r"$f_{xx}=\dfrac{\partial}{\partial x}\Big(\dfrac{\partial f}{\partial x}\Big)$; $f_{xx}>0$ means $f$ is concave up in $x$, so the rate $f_x$ grows as $x$ grows",
+  r"Clairaut: if $f_{xy}$ and $f_{yx}$ are continuous on a disk around a point, then $f_{xy}=f_{yx}$ at that point",
  ],
  "theory": [("Partial derivatives", OPENSTAX + "4-3-partial-derivatives")],
  "sources": ["wct_nelson", "eccc_wc", "npl_mackenzie", "purdue_vdw", "nist_co2", "nist_r", "mpg_decaf", "kofo_scco2"],

@@ -4,6 +4,7 @@ WEEK = {
  "week": 7,
  "title": "Trends, passes, and canals",
  "subtitle": "The Summit Also Rises",
+ "overview": r"""At a smooth interior maximum or minimum the tangent plane is horizontal, so the candidates are the critical points, where $\nabla f=\mathbf 0$. A horizontal tangent plane does not settle the matter, though: a mountain pass is level at its crest, which is a high point along the road and a low point along the ridge. The second derivative test separates the cases with one number, $D=f_{xx}f_{yy}-f_{xy}^2$. When $D>0$ the surface bends the same way in every direction (a peak or a pit, told apart by the sign of $f_{xx}$); when $D<0$ it bends up in some directions and down in others, a saddle. Two more ideas complete the week. Fitting a line by least squares is itself an optimization: the total squared error is a function of the slope and the intercept, smallest at its critical point. And on a closed, bounded region the absolute extremes are guaranteed to exist, but they may lie on the boundary, so the boundary must be searched as carefully as the interior.""",
  "skills": [
   "Find critical points by solving $f_x=0$ and $f_y=0$ simultaneously",
   "Classify critical points with the second derivative test, $D=f_{xx}f_{yy}-f_{xy}^2$",
@@ -11,10 +12,10 @@ WEEK = {
   "Find absolute extrema on a closed, bounded region by checking interior critical points and the boundary",
  ],
  "formulas": [
-  r"Critical point: $\nabla f(a,b)=\mathbf 0$ (or a partial derivative does not exist)",
-  r"$D=f_{xx}f_{yy}-f_{xy}^2$ at a critical point: $D>0,\ f_{xx}>0$ local min; $D>0,\ f_{xx}<0$ local max; $D<0$ saddle; $D=0$ no conclusion",
-  r"Least squares line $y=mx+b$: minimize $E(m,b)=\sum_i(mx_i+b-y_i)^2$",
-  r"Extreme value theorem: a continuous $f$ on a closed, bounded region attains an absolute max and min, at interior critical points or on the boundary",
+  r"Critical point: $\nabla f(a,b)=\mathbf 0$, or a partial derivative does not exist. Interior local extrema occur only at critical points",
+  r"Second derivative test, for continuous second partials: at a critical point with $D=f_{xx}f_{yy}-f_{xy}^2$, $D>0$ and $f_{xx}>0$ give a local min; $D>0$ and $f_{xx}<0$ a local max; $D<0$ a saddle point; $D=0$ no conclusion",
+  r"Least squares line $y=mx+b$: minimize $E(m,b)=\sum_i(mx_i+b-y_i)^2$; $E_m=E_b=0$ are two linear equations in $m$ and $b$",
+  r"Extreme value theorem: a continuous $f$ on a closed, bounded region attains an absolute max and min, each at an interior critical point or on the boundary",
  ],
  "theory": [("Maxima/minima problems", OPENSTAX + "4-7-maxima-minima-problems")],
  "sources": ["noaa_co2gl", "usgs_kea", "usgs_loa", "wiki_saddle", "brit_aqueduct", "usbr_slopes"],

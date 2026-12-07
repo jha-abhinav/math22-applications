@@ -4,6 +4,7 @@ WEEK = {
  "week": 10,
  "title": "Dishes, air, and an amphitheatre",
  "subtitle": "Twenty Thousand Leagues Under the Integral",
+ "overview": r"""Every integral this week rests on one question: how big is a small piece? On a curved surface $z=f(x,y)$, the piece above a small patch of area $dA$ is tilted, so its area is larger by the factor $\sqrt{1+f_x^2+f_y^2}$. In spherical coordinates a small box has edges $d\rho$, $\rho\,d\varphi$, and $\rho\sin\varphi\,d\theta$, so its volume is $\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$; that makes a thin shell such as the atmosphere easy to weigh. Under a change of variables $(u,v)\mapsto(x,y)$, a small rectangle in the $(u,v)$-plane becomes, to first order, a small parallelogram of area $\big|\partial(x,y)/\partial(u,v)\big|\,du\,dv$. Stretching a disk into an ellipse multiplies every area by the same factor $ab$, which is why the Colosseum’s ellipses are as easy to integrate over as circles. The reality checks matter more than ever: a radio dish, an atmosphere, and an amphitheatre each come with a published number to compare against.""",
  "skills": [
   "Find the area of a surface $z=f(x,y)$ with $\\displaystyle\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA$",
   "Set up and evaluate triple integrals for mass, choosing spherical coordinates for spherical shells",
@@ -11,10 +12,10 @@ WEEK = {
   "Check a computed area, volume, or mass against a published value and explain the difference",
  ],
  "formulas": [
-  r"Surface area of $z=f(x,y)$ over $D$: $\displaystyle\iint_D\sqrt{1+f_x^2+f_y^2}\,dA$",
+  r"Surface area of $z=f(x,y)$ over $D$, for $f$ with continuous first partials: $\displaystyle\iint_D\sqrt{1+f_x^2+f_y^2}\,dA$",
   r"Spherical coordinates: $dV=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$; mass $\displaystyle M=\iiint_E\delta\,dV$ for density $\delta$",
-  r"Change of variables: $\displaystyle\iint_R f\,dA=\iint_S f(x(u,v),y(u,v))\,\Big|\frac{\partial(x,y)}{\partial(u,v)}\Big|\,du\,dv$",
-  r"Elliptical polar coordinates $x=ar\cos\theta$, $y=br\sin\theta$: Jacobian $abr$",
+  r"Change of variables, for a one-to-one map $(u,v)\mapsto(x,y)$ with continuous partials from $S$ onto $R$: $\displaystyle\iint_R f\,dA=\iint_S f(x(u,v),y(u,v))\,\Big|\frac{\partial(x,y)}{\partial(u,v)}\Big|\,du\,dv$",
+  r"Elliptical polar coordinates $x=ar\cos\theta$, $y=br\sin\theta$: Jacobian $abr$, so a full ellipse is $0\le r\le1$, $0\le\theta\le2\pi$, with area $\pi ab$",
  ],
  "theory": [
   ("Triple integrals in cylindrical and spherical coordinates", OPENSTAX + "5-5-triple-integrals-in-cylindrical-and-spherical-coordinates"),

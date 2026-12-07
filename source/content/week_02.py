@@ -4,6 +4,7 @@ WEEK = {
  "week": 2,
  "title": "Slopes, sunlight, and orbits",
  "subtitle": "Of Dots and Crosses",
+ "overview": r"""Two products do most of the geometric work this week. The dot product $\mathbf a\cdot\mathbf b=|\mathbf a|\,|\mathbf b|\cos\theta$ measures how far two vectors point the same way: it turns two directions into an angle, a force into the part of it that acts along a track, and a force and a displacement into work. The cross product works the other way round: from two vectors lying in a surface it builds a third, perpendicular to both, whose length is the area of the parallelogram they span. Together they describe planes. A plane is the set of points $\mathbf r$ with $\mathbf n\cdot(\mathbf r-\mathbf r_0)=0$, so one normal vector and one dot product decide which side of the plane a point is on and how far away it is. The funicular uses the dot product on a slope, the solar panel uses both products on a tilted roof, and the space station’s orbit is a plane through Earth’s center.""",
  "skills": [
   "Represent displacements and forces as vectors in the plane and in space; find lengths and unit vectors",
   "Use the dot product to find angles, scalar projections (components), and the work done by a constant force",

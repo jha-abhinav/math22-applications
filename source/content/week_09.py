@@ -4,6 +4,7 @@ WEEK = {
  "week": 9,
  "title": "Forests, deltas, and a crater lake",
  "subtitle": "A Room with a Volume",
+ "overview": r"""A double integral adds up a quantity spread over a region: stems per hectare over a forest plot, distance to the sea over a delta, water depth over a lake. The definition says what that means: cut the region into small pieces of area $\Delta A$, multiply the value at a sample point of each piece by $\Delta A$, and add; the integral is the limit as the pieces shrink. To compute one, slice. Fubini’s theorem lets you integrate along one direction and then the other, and for a continuous integrand either order gives the same answer. The limits of integration must describe the region exactly, so a triangle or a strip may need to be split where a boundary changes formula. When the region is round, polar coordinates fit it better, and the small pieces become polar boxes of area $r\,dr\,d\theta$: the factor $r$ records that boxes farther from the center are larger. Dividing an integral by the area of the region gives an average value, such as the average depth of a lake.""",
  "skills": [
   "Approximate a double integral with a Riemann sum and judge whether it over- or underestimates",
   "Evaluate double integrals over rectangles as iterated integrals in either order (Fubini’s theorem), and find average values",
@@ -11,10 +12,10 @@ WEEK = {
   "Convert a double integral to polar coordinates, with $dA=r\\,dr\\,d\\theta$, and use it to find volumes",
  ],
  "formulas": [
-  r"$\displaystyle\iint_R f\,dA\approx\sum f(x_{ij}^*,y_{ij}^*)\,\Delta A$; Fubini: $\displaystyle\iint_R f\,dA=\int_a^b\!\!\int_c^d f\,dy\,dx=\int_c^d\!\!\int_a^b f\,dx\,dy$",
+  r"$\displaystyle\iint_R f\,dA\approx\sum f(x_{ij}^*,y_{ij}^*)\,\Delta A$; Fubini, for continuous $f$ on $R=[a,b]\times[c,d]$: $\displaystyle\iint_R f\,dA=\int_a^b\!\!\int_c^d f\,dy\,dx=\int_c^d\!\!\int_a^b f\,dx\,dy$",
   r"Average value: $f_{\text{avg}}=\dfrac{1}{\text{Area}(D)}\displaystyle\iint_D f\,dA$",
-  r"Type II region: $c\le y\le d$, $h_1(y)\le x\le h_2(y)$, so $\displaystyle\iint_D f\,dA=\int_c^d\!\!\int_{h_1(y)}^{h_2(y)}f\,dx\,dy$",
-  r"Polar coordinates: $x=r\cos\theta$, $y=r\sin\theta$, $dA=r\,dr\,d\theta$",
+  r"Type I region: $a\le x\le b$, $g_1(x)\le y\le g_2(x)$, so $\displaystyle\iint_D f\,dA=\int_a^b\!\!\int_{g_1(x)}^{g_2(x)}f\,dy\,dx$; type II: $c\le y\le d$, $h_1(y)\le x\le h_2(y)$, so $\displaystyle\iint_D f\,dA=\int_c^d\!\!\int_{h_1(y)}^{h_2(y)}f\,dx\,dy$",
+  r"Polar coordinates: $x=r\cos\theta$, $y=r\sin\theta$, $dA=r\,dr\,d\theta$; a region $\alpha\le\theta\le\beta$, $r_1(\theta)\le r\le r_2(\theta)$ gives $\displaystyle\int_\alpha^\beta\!\!\int_{r_1(\theta)}^{r_2(\theta)}f\,r\,dr\,d\theta$",
  ],
  "theory": [
   ("Double integrals over rectangular regions", OPENSTAX + "5-1-double-integrals-over-rectangular-regions"),

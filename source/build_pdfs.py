@@ -62,8 +62,9 @@ def week_tex(w, solutions):
     t = PRE.replace("WEEKNO", str(n))
     t += (r"{\sffamily\small\color{teal} UCSC MATH 22 · APPLICATION WORKSHEET · WEEK " + f"{n:02d}" + (" · SOLUTIONS" if solutions else "") + r"}\par" + "\n"
           + r"{\LARGE\color{ink} " + tex(w["title"]) + r"}\par{\large\itshape " + tex(w["subtitle"]) + r"}\par\medskip" + "\n")
+    t += r"\begin{panel}{The idea this week}" + tex(w["overview"]) + r"\end{panel}" + "\n"
     t += r"\begin{panel}{Skills this week}" + items(w["skills"]) + r"\end{panel}" + "\n"
-    t += r"\begin{panel}{Formulas}" + items(w["formulas"]) + r"\end{panel}" + "\n"
+    t += r"\begin{panel}{Key facts}" + items(w["formulas"]) + r"\end{panel}" + "\n"
     t += (r"\small Work on paper first. Check your final answers, hints, and full solutions online at "
           r"\url{https://jha-abhinav.github.io/math22-applications/week-" + f"{n:02d}" + r".html}.\normalsize" + "\n")
     for i, p in enumerate(w["problems"], 1):
