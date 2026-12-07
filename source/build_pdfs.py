@@ -65,7 +65,7 @@ def week_tex(w, solutions):
     t += r"\begin{panel}{The idea this week}" + tex(w["overview"]) + r"\end{panel}" + "\n"
     t += r"\begin{panel}{Skills this week}" + items(w["skills"]) + r"\end{panel}" + "\n"
     t += r"\begin{panel}{Key facts}" + items(w["formulas"]) + r"\end{panel}" + "\n"
-    t += (r"\small Work on paper first. Check your final answers, hints, and full solutions online at "
+    t += (r"\small Work on paper first. Check your final answers, hints, and full solutions online at\\ "
           r"\url{https://jha-abhinav.github.io/math22-applications/week-" + f"{n:02d}" + r".html}.\normalsize" + "\n")
     for i, p in enumerate(w["problems"], 1):
         t += r"\newpage" + "\n" + r"{\sffamily\small\color{teal} PROBLEM " + f"{i:02d}" + " · " + tex(p["region"]).upper() + " · " + tex(p["place"]) + r"}\par"

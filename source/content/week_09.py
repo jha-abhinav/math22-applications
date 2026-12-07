@@ -40,7 +40,7 @@ P(
    "Real stems cluster by species and around gaps, far more unevenly than any smooth formula.",
   ],
   "model": [
-   r"Coordinates in hectometres (1 hm = 100 m): $0\le x\le10$ (east) and $0\le y\le5$ (north), so 1 hm² = 1 ha",
+   r"Coordinates in hectometers (1 hm = 100 m): $0\le x\le10$ (east) and $0\le y\le5$ (north), so 1 hm² = 1 ha",
    r"Stem density: $\rho(x,y)=3800+120x+96y(5-y)$ stems per hectare",
    r"Stems in a region $D$: $\displaystyle N=\iint_D\rho\,dA$",
   ],
@@ -54,7 +54,7 @@ P(
  questions=[
   Q(r"Find the number of stems in the whole plot predicted by the model, $\displaystyle\iint_R\rho\,dA$ over $R=[0,10]\times[0,5]$.",
     "240000", "stems",
-    [r"Integrate in $y$ first: $\displaystyle\int_0^5\rho\,dy$ is the number of stems per hectometre of east–west distance.",
+    [r"Integrate in $y$ first: $\displaystyle\int_0^5\rho\,dy$ is the number of stems per hectometer of east–west distance.",
      r"$\int_0^5 y(5-y)\,dy=125/6$. Check that your answer matches the census total."]),
   Q(r"Find the average stem density over the eastern half of the plot, $5\le x\le10$.",
     "(3800*25+120*5*(100-25)/2+96*5*125/6)/25", "stems/ha",
@@ -74,7 +74,7 @@ P(
  ],
  reflection=r"With the real census you know the position of every stem. How would you estimate a density function like $\rho$ from it, and what would the double integral of your estimate over the plot equal?",
  discussionSolution="Divide the plot into cells, count the stems in each, and divide each count by the cell’s area; that piecewise-constant density is a histogram of the stems. Its double integral over the plot is exactly the total count, 240,000, because integrating a constant over a cell gives density × area = count.",
- figure={"file": "w09-p1", "alt": "The 10 by 5 hectometre plot shaded by the model stem density, from about 3,800 stems per hectare at the west edge to 5,600 in the middle of the east edge, with contour lines, a vertical line dividing the two 25-hectare cells, and dots at the cell centers (2.5, 2.5) and (7.5, 2.5).",
+ figure={"file": "w09-p1", "alt": "The 10 by 5 hectometer plot shaded by the model stem density, from about 3,800 stems per hectare at the west edge to 5,600 in the middle of the east edge, with contour lines, a vertical line dividing the two 25-hectare cells, and dots at the cell centers (2.5, 2.5) and (7.5, 2.5).",
          "caption": r"The model $\rho=3800+120x+96y(5-y)$ stems/ha over the 50 ha plot, with the two cells and midpoints used in (c)."},
 ),
 P(
@@ -136,7 +136,7 @@ P(
 P(
  title="How much water does Crater Lake hold?",
  region="North America", place="Crater Lake, Oregon", lat=42.94, lon=-122.10,
- context="Crater Lake in Oregon fills a volcanic caldera and has no inlets or outlets. With a greatest depth of 592 m, it is the deepest lake in the United States, supplied by winter snow. The National Park Service lists its surface area as 5,400 hectares, its average depth as 350 m, and its volume as 18.6 trillion litres. The lake is nearly round, so polar coordinates fit it, and its volume is the double integral of its depth over the surface. Two simple bowl shapes give two different answers. How much water does each bowl hold, what average depth does it give, and which shape is closer to the real lake?",
+ context="Crater Lake in Oregon fills a volcanic caldera and has no inlets or outlets. With a greatest depth of 592 m, it is the deepest lake in the United States, supplied by winter snow. The National Park Service lists its surface area as 5,400 hectares, its average depth as 350 m, and its volume as 18.6 trillion liters. The lake is nearly round, so polar coordinates fit it, and its volume is the double integral of its depth over the surface. Two simple bowl shapes give two different answers. How much water does each bowl hold, what average depth does it give, and which shape is closer to the real lake?",
  model="The depth, area, average depth, width, and volume are published by the NPS; the circular outline and the two bowl profiles are models.",
  sources=["nps_crla", "nps_crla_vol"],
  modelSpec={
@@ -144,7 +144,7 @@ P(
    "Greatest depth: 592 m; average depth: 350 m",
    "Surface area: 21 mi² (5,400 ha = 54 km²)",
    "Widest point 9.69 km; narrowest 7.31 km",
-   "Volume: 4.9 trillion US gallons (18.6 trillion litres = 18.6 km³)",
+   "Volume: 4.9 trillion US gallons (18.6 trillion liters = 18.6 km³)",
   ],
   "assume": [
    r"The lake is a circle of area 54 km², so its radius is $R=\sqrt{54/\pi}\approx4.146$ km; the real lake is slightly oval.",
@@ -160,14 +160,14 @@ P(
   r"Sketch the cross-sections $d_1$ and $d_2$ on the same axes for $0\le r\le R$.",
   r"Explain where the factor $r$ in $r\,dr\,d\theta$ comes from, using a small polar box.",
   r"Before (c): predict which bowl holds more water, and why, from your sketch.",
-  r"Convert the NPS volume from litres to km³.",
+  r"Convert the NPS volume from liters to km³.",
  ],
  questions=[
   Q(r"Find the volume of the paraboloid bowl $d_1$, in km³.",
     "pi*(54/pi)*0.592/2", "km³",
     [r"$\displaystyle\int_0^{2\pi}\!\!\int_0^R D\Big(1-\frac{r^2}{R^2}\Big)r\,dr\,d\theta$; the $\theta$-integral gives $2\pi$.",
      r"The answer simplifies to $\tfrac12\pi R^2D=\tfrac12(\text{Area})D$, with Area $=54$ km²."]),
-  Q(r"Find the average depth of the paraboloid bowl, in metres.",
+  Q(r"Find the average depth of the paraboloid bowl, in meters.",
     "1000*0.592/2", "m",
     [r"Average depth = volume ÷ area.",
      r"Compare with the NPS average depth of 350 m."]),

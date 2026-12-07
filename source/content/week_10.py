@@ -2,9 +2,9 @@ from common import Q, P, OPENSTAX
 
 WEEK = {
  "week": 10,
- "title": "Dishes, air, and an amphitheatre",
+ "title": "Dishes, air, and an amphitheater",
  "subtitle": "Twenty Thousand Leagues Under the Integral",
- "overview": r"""Every integral this week rests on one question: how big is a small piece? On a curved surface $z=f(x,y)$, the piece above a small patch of area $dA$ is tilted, so its area is larger by the factor $\sqrt{1+f_x^2+f_y^2}$. In spherical coordinates a small box has edges $d\rho$, $\rho\,d\varphi$, and $\rho\sin\varphi\,d\theta$, so its volume is $\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$; that makes a thin shell such as the atmosphere easy to weigh. Under a change of variables $(u,v)\mapsto(x,y)$, a small rectangle in the $(u,v)$-plane becomes, to first order, a small parallelogram of area $\big|\partial(x,y)/\partial(u,v)\big|\,du\,dv$. Stretching a disk into an ellipse multiplies every area by the same factor $ab$, which is why the Colosseum’s ellipses are as easy to integrate over as circles. The reality checks matter more than ever: a radio dish, an atmosphere, and an amphitheatre each come with a published number to compare against.""",
+ "overview": r"""Every integral this week rests on one question: how big is a small piece? On a curved surface $z=f(x,y)$, the piece above a small patch of area $dA$ is tilted, so its area is larger by the factor $\sqrt{1+f_x^2+f_y^2}$. In spherical coordinates a small box has edges $d\rho$, $\rho\,d\varphi$, and $\rho\sin\varphi\,d\theta$, so its volume is $\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$, and weighing a thin shell such as the atmosphere comes down to one-variable integrals. Under a change of variables $(u,v)\mapsto(x,y)$, a small rectangle in the $(u,v)$-plane becomes, to first order, a small parallelogram of area $\big|\partial(x,y)/\partial(u,v)\big|\,du\,dv$. Stretching a disk into an ellipse multiplies every area by the same factor $ab$, which is why integrals over the Colosseum’s ellipses become integrals over a disk. The reality checks matter more than ever: a radio dish, an atmosphere, and an amphitheater each come with a published number to compare against.""",
  "skills": [
   "Find the area of a surface $z=f(x,y)$ with $\\displaystyle\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA$",
   "Set up and evaluate triple integrals for mass, choosing spherical coordinates for spherical shells",
@@ -27,7 +27,7 @@ WEEK = {
 P(
  title="Paneling China’s Sky Eye",
  region="Asia", place="FAST, Guizhou, China", lat=25.65, lon=106.86,
- context="In a natural bowl among the karst hills of Dawodang in Guizhou province, China built the Five-hundred-meter Aperture Spherical radio Telescope (FAST). Its reflector is a piece of a sphere of radius 300 m, 500 m across, made of about 4,500 panels; at any moment, a 300 m-wide part is pulled into the shape of a paraboloid to focus radio waves. A curved dish has more surface than the flat circle it covers, and the surface-area integral measures how much more. How much reflector surface is there, how much lies in the 300 m-wide central part, and how large is an average panel?",
+ context="In a natural bowl among the karst hills of Dawodang in Guizhou province, China built the Five-hundred-meter Aperture Spherical radio Telescope (FAST). Its reflector is a piece of a sphere of radius 300 m, 500 m across, made of about 4,500 panels. At any moment, a 300 m-wide part is pulled into the shape of a paraboloid to focus radio waves. A curved dish has more surface than the flat circle it covers, and the surface-area integral measures how much more. How much reflector surface is there, how much lies in the 300 m-wide central part, and how large is an average panel?",
  model="The radius of curvature, the apertures, and the panel count are published; treating the whole reflector as an exact piece of the sphere is the model.",
  sources=["fast_li"],
  modelSpec={
@@ -39,7 +39,7 @@ P(
   ],
   "assume": [
    "The reflector is exactly the bottom of a sphere of radius $R=300$ m, out to a horizontal radius of 250 m.",
-   "The reshaping of the illuminated part into a paraboloid is ignored; it moves the surface by well under a metre.",
+   "The reshaping of the illuminated part into a paraboloid is ignored; it moves the surface by well under a meter.",
    "Gaps between panels are ignored.",
   ],
   "model": [
@@ -65,7 +65,7 @@ P(
   Q(r"Find the average area of one panel, sharing the whole reflector among 4,500 panels, in m².",
     "2*pi*300*(300-sqrt(300^2-250^2))/4500", "m²",
     [r"Divide your answer to (a) by 4,500.",
-     r"Expect tens of square metres per panel."], decimals=1),
+     r"Expect tens of square meters per panel."], decimals=1),
  ],
  solution=[
   r"Integrand: $f_x=\dfrac{x}{\sqrt{R^2-r^2}}$ and $f_y=\dfrac{y}{\sqrt{R^2-r^2}}$, so $1+f_x^2+f_y^2=\dfrac{R^2-r^2+r^2}{R^2-r^2}=\dfrac{R^2}{R^2-r^2}$.",
@@ -82,7 +82,7 @@ P(
 P(
  title="Weighing Earth’s atmosphere",
  region="Global", place="Earth’s atmosphere", lat=None, lon=None,
- context=r"NASA’s Earth fact sheet lists the air at Earth’s surface at about 1.217 kilograms per cubic metre and a scale height of 8.5 km: going up 8.5 km divides the density by $e\approx2.718$. It also lists the total mass of the atmosphere: $5.1\times10^{18}$ kg. Mass is the triple integral of density over a region, and the atmosphere is a thin spherical shell, the natural home of spherical coordinates. From the density model alone, how much air sits above one square metre of ground, what is the whole atmosphere’s mass, and how much of it lies below 11 km?",
+ context=r"NASA’s Earth fact sheet lists the air at Earth’s surface at about 1.217 kilograms per cubic meter and a scale height of 8.5 km: going up 8.5 km divides the density by $e\approx2.718$. It also lists the total mass of the atmosphere: $5.1\times10^{18}$ kg. Mass is the triple integral of density over a region, and the atmosphere is a thin spherical shell, the natural home of spherical coordinates. From the density model alone, how much air sits above one square meter of ground, what is the whole atmosphere’s mass, and how much of it lies below 11 km?",
  model="The surface density, scale height, radius, total mass, and surface pressure are published by NASA; an exponential density over a smooth sphere is the model.",
  sources=["nasa_earth"],
  modelSpec={
@@ -113,7 +113,7 @@ P(
   Q(r"Treating the ground as flat, find the mass of the column of air above 1 m² of ground: the triple integral of $\delta_0e^{-s/H}$ over the column $0\le x\le1$, $0\le y\le1$, $s\ge0$, in kilograms.",
     "1.217*8500", "kg",
     [r"The $x$- and $y$-integrals each contribute a factor 1.",
-     r"$\int_0^\infty e^{-s/H}ds=H$, with $H$ in metres."]),
+     r"$\int_0^\infty e^{-s/H}ds=H$, with $H$ in meters."]),
   Q(r"Find the total mass of the model atmosphere, in units of $10^{18}$ kg.",
     "4*pi*1.217*8500*(6.371e6^2+2*6.371e6*8500+2*8500^2)/1e18", "× 10¹⁸ kg",
     [r"The angular integrals give $\int_0^{2\pi}\!\int_0^\pi\sin\varphi\,d\varphi\,d\theta=4\pi$.",
@@ -124,7 +124,7 @@ P(
      r"For comparison, a flat slab gives $1-e^{-11/8.5}$. The two agree to about 0.001."]),
  ],
  solution=[
-  r"Column (a): $\displaystyle\int_0^\infty1.217\,e^{-s/8500}ds=1.217\times8500\approx10{,}344.5$ kg above each square metre. Its weight is $10{,}344.5\times9.820\approx101{,}580$ N, a pressure of 1015.8 hPa, within 0.2% of NASA’s 1014 mb: the density and scale height are consistent with the surface pressure.",
+  r"Column (a): $\displaystyle\int_0^\infty1.217\,e^{-s/8500}ds=1.217\times8500\approx10{,}344.5$ kg above each square meter. Its weight is $10{,}344.5\times9.820\approx101{,}580$ N, a pressure of 1015.8 hPa, within 0.2% of NASA’s 1014 mb: the density and scale height are consistent with the surface pressure.",
   r"Angular part: $\displaystyle\int_0^{2\pi}\!\!\int_0^\pi\sin\varphi\,d\varphi\,d\theta=2\pi\cdot2=4\pi$, the solid angle of the whole sphere.",
   r"Radial part: with $s=\rho-R$ the radial integral is $\displaystyle\int_0^\infty e^{-s/H}(R+s)^2ds$. Integrating by parts with $u=(R+s)^2$ and $dv=e^{-s/H}ds$, so $v=-He^{-s/H}$, gives $\Big[-He^{-s/H}(R+s)^2\Big]_0^\infty+2H\displaystyle\int_0^\infty e^{-s/H}(R+s)\,ds=HR^2+2H\big(HR+H^2\big)$, where the last integral is done the same way. So the radial integral is $H\big(R^2+2RH+2H^2\big)$; the boundary terms at $\infty$ vanish because $e^{-s/H}$ beats any polynomial.",
   r"Total (b): $M=4\pi(1.217)(8500)\big(R^2+2RH+2H^2\big)\approx5.2905\times10^{18}$ kg. The flat-slab value $4\pi R^2\delta_0H\approx5.2764\times10^{18}$ kg is 0.27% smaller: the prediction holds, since shells farther out are slightly larger. The atmosphere is so thin that curvature barely matters.",
@@ -133,7 +133,7 @@ P(
  ],
  reflection="Below what height does half of the model atmosphere’s mass lie? Use the flat-slab approximation, and explain why curvature hardly changes the answer.",
  discussionSolution=r"About 5.9 km. In the flat slab, the mass below height $s$ is a fraction $1-e^{-s/H}$, which equals $\tfrac12$ at $s=H\ln2\approx8.5\times0.693\approx5.89$ km. Curvature changes $(R+s)^2$ by less than 0.4% over the lowest 11 km, so it shifts the answer by only about 16 m, to 5.91 km.",
- figure={"file": "w10-p2", "alt": "Left: density against height from 0 to 40 km, an exponential decay from 1.217 kilograms per cubic metre, with 8.5 km marked where it has fallen by a factor e, and the region below 11 km shaded. Right: a wedge of a thin spherical shell with a small spherical box of sides d rho, rho d phi, and rho sin phi d theta.",
+ figure={"file": "w10-p2", "alt": "Left: density against height from 0 to 40 km, an exponential decay from 1.217 kilograms per cubic meter, with 8.5 km marked where it has fallen by a factor e, and the region below 11 km shaded. Right: a wedge of a thin spherical shell with a small spherical box of sides d rho, rho d phi, and rho sin phi d theta.",
          "caption": r"The model: density $\delta_0e^{-s/H}$ against height (left; about 72% of the mass lies in the shaded part below 11 km), and the spherical volume element (right)."},
 ),
 P(
@@ -175,7 +175,7 @@ P(
     "pi*(94.5*78-43.5*27.5)", "m²",
     [r"Integrate over each ellipse with its own map, then subtract.",
      r"$\pi(ab-a'b')$."], decimals=0),
-  Q(r"Find the root-mean-square distance of the spectators from the center, $d_{\text{rms}}$, in metres.",
+  Q(r"Find the root-mean-square distance of the spectators from the center, $d_{\text{rms}}$, in meters.",
     "sqrt((pi*94.5*78*(94.5^2+78^2)/4-pi*43.5*27.5*(43.5^2+27.5^2)/4)/(pi*(94.5*78-43.5*27.5)))", "m",
     [r"Over a full ellipse, $\displaystyle\iint(x^2+y^2)dA=\int_0^{2\pi}\!\!\int_0^1(a^2r^2\cos^2\theta+b^2r^2\sin^2\theta)\,abr\,dr\,d\theta=\frac{\pi ab(a^2+b^2)}{4}$.",
      r"Subtract the arena’s value, divide by the seating area from (b), and take the square root."]),
@@ -186,10 +186,10 @@ P(
   r"Seating (b): $\pi(94.5\cdot78-43.5\cdot27.5)=\pi(7371-1196.25)\approx19{,}399$ m². Shared among 50,000 spectators, that is about 0.39 m² each, including stairs and corridors.",
   r"Second moment: $\displaystyle\int_0^{2\pi}\!\!\int_0^1(a^2\cos^2\theta+b^2\sin^2\theta)\,ab\,r^3\,dr\,d\theta=\frac{ab}{4}\big(\pi a^2+\pi b^2\big)=\frac{\pi ab(a^2+b^2)}{4}$. For the outer ellipse this is about $8.692\times10^7$ m⁴; for the arena about $2.488\times10^6$ m⁴.",
   r"RMS distance (c): $\sqrt{(8.692\times10^7-2.488\times10^6)/19{,}399}\approx\sqrt{4352}\approx65.97$ m from the center of the arena.",
-  r"Reality check: the ellipse model’s area is close to, but below, the published ground area; the real outline is an oval built from circular arcs, not a true ellipse, and published dimensions vary by a metre or two. A seat about 66 m from the center is about 22 to 39 m from the arena’s edge along the axes, a fair view for a crowd of 50,000.",
+  r"Reality check: the ellipse model’s area is close to, but below, the published ground area; the real outline is an oval built from circular arcs, not a true ellipse, and published dimensions vary by a meter or two. A seat about 66 m from the center is about 22 to 39 m from the arena’s edge along the axes, a fair view for a crowd of 50,000.",
  ],
  reflection=r"The outer ellipse has $a/b\approx1.21$ but the arena has $a'/b'\approx1.58$, so one map $x=ar\cos\theta$, $y=br\sin\theta$ cannot turn the seating ring into a polar rectangle $r_1\le r\le1$. How did the calculation get around this?",
- discussionSolution="By never integrating over the ring directly. Each ellipse was handled with its own map, which turns it into the full disk $0\\le r\\le1$; integrating over the outer ellipse and subtracting the integral over the arena gives the integral over the ring, because integrals add over regions that do not overlap.",
+ discussionSolution="By never integrating over the ring directly. Each ellipse was handled with its own map, which turns it into the full disk $0\\le r\\le1$. Integrating over the outer ellipse and subtracting the integral over the arena gives the integral over the ring, because integrals add over regions that do not overlap.",
  figure={"file": "w10-p3", "alt": "Left: the unit disk in the (r, theta) description with a small polar box. Right: the outer ellipse, 189 by 156 m, and the inner arena ellipse, 87 by 55 m, with the seating ring between them shaded and the image of the small box drawn as a stretched curved box.",
          "caption": r"The model: the map $T(r,\theta)=(ar\cos\theta,\,br\sin\theta)$ stretches a disk onto an ellipse with Jacobian $abr$. Seating fills the ring between the arena and the outline."},
 ),

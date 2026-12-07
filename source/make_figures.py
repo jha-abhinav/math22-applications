@@ -391,7 +391,7 @@ def _():
     cs = ax.contour(X, Y, Rr, levels=[4200, 4600, 5000, 5400], colors=INK, linewidths=0.7); ax.clabel(cs, fmt="%d", fontsize=8.5)
     ax.axvline(5, color=ACC, lw=2); ax.plot([2.5, 7.5], [2.5, 2.5], "o", color=ACC, mec="white")
     ax.text(2.6, 2.75, "(2.5, 2.5)", color=ACC, fontsize=9.5); ax.text(7.6, 2.75, "(7.5, 2.5)", color=ACC, fontsize=9.5)
-    ax.set_xlabel("x (hectometres east)"); ax.set_ylabel("y (hm north)"); ax.set_aspect("equal")
+    ax.set_xlabel("x (hectometers east)"); ax.set_ylabel("y (hm north)"); ax.set_aspect("equal")
     save(f, "w09-p1")
 
 @fig("w09-p2")

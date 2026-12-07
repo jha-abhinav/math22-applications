@@ -74,7 +74,7 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 | Describe a general region in both orders (type I and type II), splitting it where a boundary changes, and integrate over it | p2 (a)(b)(c) |
 | Convert a double integral to polar coordinates, with $dA=r\,dr\,d\theta$, and use it to find volumes | p3 (a)(b)(c) |
 
-## Week 10: Dishes, air, and an amphitheatre
+## Week 10: Dishes, air, and an amphitheater
 
 | Skill | Practiced in |
 |---|---|

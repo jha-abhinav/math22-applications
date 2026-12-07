@@ -4,7 +4,7 @@ WEEK = {
  "week": 4,
  "title": "Wind, sound, and supercritical coffee",
  "subtitle": "Sense and Sensitivity",
- "overview": r"""A partial derivative asks what happens when one input changes while the others are held still: how much colder the wind chill gets per degree of air temperature at a fixed wind, or how much faster sound travels per metre of depth at a fixed temperature. It is an ordinary derivative of a one-variable trace, so every single-variable rule applies, and it carries units: units of the output per unit of the input. Comparing partial derivatives compares sensitivities, and their ratio says how much of one input trades for how much of another. Second partial derivatives say how those sensitivities change in turn: $f_{xx}<0$ means the effect of $x$ weakens as $x$ grows, and the mixed partial $f_{xy}$ says how the effect of $x$ depends on $y$. When the second partials are continuous, Clairaut’s theorem guarantees $f_{xy}=f_{yx}$, a free check on any calculation. When only a table of values is available, difference quotients estimate the same rates.""",
+ "overview": r"""A partial derivative asks what happens when one input changes while the others are held still. How much colder does the wind chill get per degree of air temperature at a fixed wind? How much faster does sound travel per meter of depth at a fixed temperature? It is an ordinary derivative of a one-variable trace, so every single-variable rule applies, and it carries units: units of the output per unit of the input. Comparing partial derivatives compares sensitivities, and their ratio says how much of one input trades for how much of another. Second partial derivatives say how those sensitivities change in turn: $f_{xx}<0$ means the effect of $x$ weakens as $x$ grows, and the mixed partial $f_{xy}$ says how the effect of $x$ depends on $y$. When the second partials are continuous, Clairaut’s theorem guarantees $f_{xy}=f_{yx}$, a free check on any calculation. When only a table of values is available, difference quotients estimate the same rates.""",
  "skills": [
   "Compute first partial derivatives with the rules of single-variable calculus, holding the other variables fixed",
   "Interpret a partial derivative as a rate of change with units and sign, and use it to compare sensitivities",
@@ -79,13 +79,13 @@ P(
 P(
  title="How fast does sound travel in the deep sea?",
  region="Oceans", place="The world ocean (Mackenzie equation)", lat=None, lon=None,
- context="Whales, submarines, and ocean-floor sensors all depend on how fast sound travels through seawater, about 1.5 km per second. The speed depends on the water’s temperature, its saltiness, and the depth. Oceanographers often use an empirical formula from K. V. Mackenzie (1981), reproduced by the UK’s National Physical Laboratory. Partial derivatives separate the three effects. In 10 °C water at 1,000 m depth, how much does the speed change per degree of warming and per metre of depth, and does the effect of warming itself weaken in warmer water?",
+ context="Whales, submarines, and ocean-floor sensors all depend on how fast sound travels through seawater, about 1.5 km per second. The speed depends on the water’s temperature, its saltiness, and the depth. Oceanographers often use an empirical formula from K. V. Mackenzie (1981), reproduced by the UK’s National Physical Laboratory. Partial derivatives separate the three effects. In 10 °C water at 1,000 m depth, how much does the speed change per degree of warming and per meter of depth, and does the effect of warming itself weaken in warmer water?",
  model="The Mackenzie equation and its range of validity are published; the water state at which it is evaluated is a chosen example, not a measurement.",
  sources=["npl_mackenzie"],
  modelSpec={
   "data": [
    r"Mackenzie (1981): $c=1448.96+4.591T-5.304\times10^{-2}T^2+2.374\times10^{-4}T^3+1.340(S-35)+1.630\times10^{-2}D+1.675\times10^{-7}D^2-1.025\times10^{-2}T(S-35)-7.139\times10^{-13}TD^3$ m/s",
-   r"$T$ in °C, $S$ (salinity) in parts per thousand, $D$ (depth) in metres",
+   r"$T$ in °C, $S$ (salinity) in parts per thousand, $D$ (depth) in meters",
    "Valid for 2 to 30 °C, 25 to 40 ppt, and 0 to 8000 m",
   ],
   "assume": [
@@ -101,17 +101,17 @@ P(
   r"Evaluate $c(10,35,1000)$ and check that it is close to 1.5 km/s.",
   r"Before (a): predict the signs of $c_T$, $c_S$, and $c_D$ from the leading terms of the formula.",
   r"Compute $c_S$ at the example state, and $c_{TS}$ and $c_{ST}$ in general; check that they agree.",
-  r"After (b): find how many metres deeper you must go to make up for 1 °C of cooling, $c_T/c_D$.",
+  r"After (b): find how many meters deeper you must go to make up for 1 °C of cooling, $c_T/c_D$.",
  ],
  questions=[
   Q(r"Find $c_T(10,35,1000)$, the change in sound speed per degree of warming with salinity and depth held fixed.",
     "4.591-2*5.304e-2*10+3*2.374e-4*10^2-1.025e-2*(35-35)-7.139e-13*1000^3", "(m/s) per °C",
     [r"Differentiate term by term in $T$; terms without $T$ drop out, and $T(S-35)$ and $TD^3$ differentiate to $(S-35)$ and $D^3$.",
      r"$c_T=4.591-2(5.304\times10^{-2})T+3(2.374\times10^{-4})T^2-1.025\times10^{-2}(S-35)-7.139\times10^{-13}D^3$; at $S=35$ one term vanishes."]),
-  Q(r"Find $c_D(10,35,1000)$, the change in sound speed per metre of depth with temperature and salinity held fixed.",
+  Q(r"Find $c_D(10,35,1000)$, the change in sound speed per meter of depth with temperature and salinity held fixed.",
     "1.630e-2+2*1.675e-7*1000-3*7.139e-13*10*1000^2", "(m/s) per m",
     [r"Only three terms contain $D$.",
-     r"$c_D=1.630\times10^{-2}+2(1.675\times10^{-7})D-3(7.139\times10^{-13})TD^2$. Size check: a few hundredths of a m/s per metre."]),
+     r"$c_D=1.630\times10^{-2}+2(1.675\times10^{-7})D-3(7.139\times10^{-13})TD^2$. Size check: a few hundredths of a m/s per meter."]),
   Q(r"Find $c_{TT}(10,35,1000)$.",
     "-2*5.304e-2+6*2.374e-4*10", "(m/s) per °C²",
     [r"Differentiate your formula for $c_T$ once more with respect to $T$.",
@@ -133,7 +133,7 @@ P(
 P(
  title="Decaffeinating coffee with supercritical carbon dioxide",
  region="Europe", place="Mülheim an der Ruhr, Germany", lat=51.43, lon=6.88,
- context="In 1967 Kurt Zosel, a chemist at the Max Planck Institute for Coal Research in Mülheim an der Ruhr, noticed that caffeine dissolves in supercritical carbon dioxide: CO₂ heated and squeezed beyond its critical point, where liquid and gas become one fluid. The process he patented is now used worldwide to decaffeinate more than 100,000 tons of coffee a year. The van der Waals equation is a classic model of how a real gas’s pressure depends on its volume and temperature, and its partial derivatives say how strongly pressure responds to heating and to squeezing. At the critical point, squeezing briefly stops raising the pressure at all. How fast does pressure rise with heating, how fast with compression, and where does the model put the critical temperature?",
+ context="In 1967 Kurt Zosel, a chemist at the Max Planck Institute for Coal Research in Mülheim an der Ruhr, noticed that caffeine dissolves in supercritical carbon dioxide, which is CO₂ heated and squeezed beyond its critical point, where liquid and gas become one fluid. The process he patented is now used worldwide to decaffeinate more than 100,000 tons of coffee a year. The van der Waals equation is a classic model of how a real gas’s pressure depends on its volume and temperature, and its partial derivatives say how strongly pressure responds to heating and to squeezing. At the critical point, squeezing briefly stops raising the pressure at all. How fast does pressure rise with heating, how fast with compression, and where does the model put the critical temperature?",
  model="The van der Waals constants for CO₂, the gas constant, and the measured critical point are published; the van der Waals equation itself and the chosen state are the model.",
  sources=["mpg_decaf", "kofo_scco2", "purdue_vdw", "nist_r", "nist_co2"],
  modelSpec={
@@ -184,7 +184,7 @@ P(
  ],
  reflection=r"Does heating a sealed tank of CO₂ raise its pressure more when the CO₂ is densely packed (small $V$) or dilute (large $V$)? Which second partial derivative answers this?",
  discussionSolution=r"When it is densely packed. $P_T=R/(V-b)$ grows as $V$ shrinks toward $b$; the mixed partial $P_{TV}=-R/(V-b)^2<0$ says exactly that the heating rate $P_T$ decreases as $V$ increases.",
- figure={"file": "w04-p3", "alt": "Isotherms of the van der Waals model for CO2: pressure against molar volume from 0.06 to 0.5 litres per mole for 280, 304, and 343 kelvin. The 304 K curve has a horizontal inflection point at about 0.128 L/mol and 73 atm, marked as the critical point; the 343 K curve has a dot at the example state 0.2 L/mol and its tangent line.",
+ figure={"file": "w04-p3", "alt": "Isotherms of the van der Waals model for CO2: pressure against molar volume from 0.06 to 0.5 liters per mole for 280, 304, and 343 kelvin. The 304 K curve has a horizontal inflection point at about 0.128 L/mol and 73 atm, marked as the critical point; the 343 K curve has a dot at the example state 0.2 L/mol and its tangent line.",
          "caption": r"The model: van der Waals isotherms $P(V)$ for CO₂. The critical isotherm has a horizontal inflection point ($P_V=P_{VV}=0$); the dot is the example state with its tangent of slope $\partial P/\partial V$."},
 ),
  ],

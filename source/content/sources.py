@@ -134,7 +134,7 @@ card("npl_mackenzie", "NPL: Technical Guides – Speed of Sound in Sea-Water (Ma
      "https://resource.npl.co.uk/acoustics/techguides/soundseawater/underlying-phys.html",
      "Published empirical equation (national measurement institute)",
      "UK National Physical Laboratory, accessed December 6, 2026, quoting K. V. Mackenzie (1981), J. Acoust. Soc. Am. "
-     "70, 807–812. T in °C, S in parts per thousand, D in metres.",
+     "70, 807–812. T in °C, S in parts per thousand, D in meters.",
      [("c(D,S,T)", "1448.96 + 4.591T − 5.304×10⁻²T² + 2.374×10⁻⁴T³ + 1.340(S−35) + 1.630×10⁻²D + 1.675×10⁻⁷D² − 1.025×10⁻²T(S−35) − 7.139×10⁻¹³TD³"),
       ("Range of validity", "temperature 2 to 30 °C, salinity 25 to 40 ppt, depth 0 to 8000 m")])
 card("purdue_vdw", "Purdue University: Deviations from the Ideal Gas Law (van der Waals constants)",
@@ -199,7 +199,7 @@ card("nws_radiosonde", "NOAA National Weather Service: Radiosonde Observation fa
 card("nasa_atmos", "NASA Glenn Research Center: Earth Atmosphere Model (metric units)",
      "https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html",
      "Published curve fit for teaching",
-     "Accessed December 6, 2026. Fits to standard-atmosphere data; T in °C, p in kPa, h in metres.",
+     "Accessed December 6, 2026. Fits to standard-atmosphere data; T in °C, p in kPa, h in meters.",
      [("Troposphere (h below 11,000 m): temperature", "T = 15.04 − .00649 h"),
       ("Troposphere: pressure", "p = 101.29 [(T + 273.1)/288.08]^5.256")])
 

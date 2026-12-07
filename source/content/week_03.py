@@ -4,7 +4,7 @@ WEEK = {
  "week": 3,
  "title": "Charts, contours, and greenness",
  "subtitle": "Far from the Madding Contour",
- "overview": r"""A function of two variables assigns one number to each point of a plane: a BMI to each (height, weight) pair, an elevation to each point of a map, a greenness index to each pair of reflectances. Its graph is a surface, but the most useful picture is usually flat. The level curves $f(x,y)=c$, drawn for equally spaced values of $c$, form a contour map: where the contours crowd together $f$ changes quickly, and where they spread apart it changes slowly. Contours also reveal trouble. Every level curve of NDVI is a ray from the origin, so arbitrarily close to the origin the function takes every value from $-1$ to $1$, and no limit can exist there. In two variables a point can be approached along infinitely many paths, and a limit must give the same value along all of them. Two paths with different values prove that a limit does not exist; agreement along a few paths never proves that it does.""",
+ "overview": r"""A function of two variables assigns one number to each point of a plane: a BMI to each (height, weight) pair, an elevation to each point of a map, a greenness index to each pair of reflectances. Its graph is a surface, but the most useful picture is usually flat. The level curves $f(x,y)=c$, drawn for equally spaced values of $c$, form a contour map: where the contours crowd together $f$ changes quickly, and where they spread apart it changes slowly. Contours also warn of trouble: where many level curves run into a single point, the function takes many different values arbitrarily close to that point. In two variables a point can be approached along infinitely many paths, and a limit must give the same value along all of them. Two paths with different values prove that a limit does not exist; agreement along a few paths never proves that it does.""",
  "skills": [
   "Evaluate and interpret functions of two variables, with units, and describe their domains",
   "Draw and read level curves and contour maps, and relate the spacing of contours to steepness",
@@ -39,7 +39,7 @@ P(
    "Only the mathematics of the chart is studied here; a BMI value alone is a screening number, not a diagnosis.",
   ],
   "model": [
-   r"$B(h,w)=\dfrac{w}{h^2}$, with height $h$ in metres and weight $w$ in kilograms; $B$ is in kg/m²",
+   r"$B(h,w)=\dfrac{w}{h^2}$, with height $h$ in meters and weight $w$ in kilograms; $B$ is in kg/m²",
    r"Domain used: $h>0$, $w>0$ (the formula is undefined at $h=0$)",
    r"Level curve $B=c$: the parabola $w=ch^2$ in the $(h,w)$-plane",
   ],
@@ -74,7 +74,7 @@ P(
  ],
  reflection="Two adults have the same height and weight, but one is far more muscular. What does the BMI chart say about them, and what does that tell you about any function of only two variables?",
  discussionSolution="The chart gives them the same BMI and the same category. A function of height and weight can only distinguish inputs that differ in height or weight; anything else, such as how much of the weight is muscle, is invisible to it. That is why a BMI value is used for screening rather than as a diagnosis.",
- figure={"file": "w03-p1", "alt": "The (height, weight) plane from 1.4 to 2.0 metres with three parabolas through the origin for BMI 18.5, 25, and 30; the healthy band between 18.5 and 25 is shaded, a dot marks the person at 1.75 m and 70 kg, and vertical brackets show the band is wider at 1.90 m than at 1.60 m.",
+ figure={"file": "w03-p1", "alt": "The (height, weight) plane from 1.4 to 2.0 meters with three parabolas through the origin for BMI 18.5, 25, and 30; the healthy band between 18.5 and 25 is shaded, a dot marks the person at 1.75 m and 70 kg, and vertical brackets show the band is wider at 1.90 m than at 1.60 m.",
          "caption": r"The model: level curves $w=ch^2$ of $B(h,w)=w/h^2$ for the CDC boundaries $c=18.5,\,25,\,30$. The dot is the example person."},
 ),
 P(
@@ -107,7 +107,7 @@ P(
   r"After (a): compare each model radius with the published trail length from that trailhead; which must be shorter, and why?",
  ],
  questions=[
-  Q(r"Find the radius $r$ of the 2,400 m contour, which passes through the Fujinomiya trailhead in the model, in kilometres.",
+  Q(r"Find the radius $r$ of the 2,400 m contour, which passes through the Fujinomiya trailhead in the model, in kilometers.",
     "7*log(3776/2400)", "km",
     [r"Solve $3776\,e^{-r/7}=2400$ for $r$ by taking logarithms. (Here log means the natural logarithm.)",
      r"Size check: the map distance must be less than the 4.3 km walked along the trail."]),
@@ -115,7 +115,7 @@ P(
     "7*log(3/2)", "km",
     [r"Find the radius of each contour and subtract.",
      r"$7\ln(3776/2000)-7\ln(3776/3000)=7\ln(3000/2000)$."]),
-  Q(r"Find the average grade of a straight climb from the Yoshida trailhead’s contour (2,305 m) to the summit: the rise divided by the map distance, in metres per kilometre.",
+  Q(r"Find the average grade of a straight climb from the Yoshida trailhead’s contour (2,305 m) to the summit: the rise divided by the map distance, in meters per kilometer.",
     "(3776-2305)/(7*log(3776/2305))", "m/km",
     [r"The rise is $3776-2305$ m; the run is the radius of the 2,305 m contour.",
      r"Units: m per km. A grade of 1,000 m/km would be a $45^\circ$ slope."]),
@@ -129,7 +129,7 @@ P(
  ],
  reflection="Can two contour lines of the same map ever cross? What would crossing contours mean about the mountain?",
  discussionSolution="No, not for the graph of a function: each point $(x,y)$ has exactly one elevation $f(x,y)$, so it lies on exactly one level curve. Crossing contours would mean one map point had two elevations. On real maps contours can merge at a vertical cliff, where the ground is not the graph of a function of $(x,y)$.",
- figure={"file": "w03-p2", "alt": "Left: a contour map of the model mountain, concentric circles at 1,000, 2,000, and 3,000 metres with the 2,305 m Yoshida contour dashed; the circles crowd near the summit and spread out lower down. Right: the trace y = 0, a peaked profile that is steep near the top and gentler lower down.",
+ figure={"file": "w03-p2", "alt": "Left: a contour map of the model mountain, concentric circles at 1,000, 2,000, and 3,000 meters with the 2,305 m Yoshida contour dashed; the circles crowd near the summit and spread out lower down. Right: the trace y = 0, a peaked profile that is steep near the top and gentler lower down.",
          "caption": r"The model $f=3776e^{-r/7}$: contours are circles that spread apart downhill (left), matching the flattening profile of the trace $y=0$ (right)."},
 ),
 P(

@@ -4,7 +4,7 @@ WEEK = {
  "week": 2,
  "title": "Slopes, sunlight, and orbits",
  "subtitle": "Of Dots and Crosses",
- "overview": r"""Two products do most of the geometric work this week. The dot product $\mathbf a\cdot\mathbf b=|\mathbf a|\,|\mathbf b|\cos\theta$ measures how far two vectors point the same way: it turns two directions into an angle, a force into the part of it that acts along a track, and a force and a displacement into work. The cross product works the other way round: from two vectors lying in a surface it builds a third, perpendicular to both, whose length is the area of the parallelogram they span. Together they describe planes. A plane is the set of points $\mathbf r$ with $\mathbf n\cdot(\mathbf r-\mathbf r_0)=0$, so one normal vector and one dot product decide which side of the plane a point is on and how far away it is. The funicular uses the dot product on a slope, the solar panel uses both products on a tilted roof, and the space station’s orbit is a plane through Earth’s center.""",
+ "overview": r"""Two products do most of the geometric work this week. The dot product $\mathbf a\cdot\mathbf b=|\mathbf a|\,|\mathbf b|\cos\theta$ measures how far two vectors point the same way. It turns two directions into an angle, a force into the part of it that acts along a track, and a force and a displacement into work. The cross product works the other way round: from two edges of a flat surface it builds a third vector, perpendicular to both, whose length is the area of the parallelogram they span. Together they describe planes. A plane is the set of points $\mathbf r$ with $\mathbf n\cdot(\mathbf r-\mathbf r_0)=0$, so one normal vector and one dot product decide which side of the plane a point is on and how far away it is. The funicular uses the dot product on a slope, the solar panel uses both products on a tilted roof, and the space station’s orbit is a plane through Earth’s center.""",
  "skills": [
   "Represent displacements and forces as vectors in the plane and in space; find lengths and unit vectors",
   "Use the dot product to find angles, scalar projections (components), and the work done by a constant force",
@@ -27,7 +27,7 @@ WEEK = {
 P(
  title="Riding the world’s steepest funicular",
  region="Europe", place="Stoos, Switzerland", lat=46.98, lon=8.66,
- context="The Stoosbahn carries passengers from Schwyz up to the car-free mountain village of Stoos in central Switzerland. Its steepest stretch has a gradient of 110%: the track rises 1.1 m for every metre it moves across, steeper than 45°. Each car is a stack of round cabins that turn as the slope changes, so the floors stay level. A dot product turns a slope into an angle, a force into the part of it that acts along the track, and a force and a displacement into work. How steep is the ride on average, how hard does gravity pull the full car back down the steepest part, and how much work does gravity do on one load of passengers?",
+ context="The Stoosbahn carries passengers from Schwyz up to the car-free mountain village of Stoos in central Switzerland. Its steepest stretch has a gradient of 110%: the track rises 1.1 m for every meter it moves across, steeper than 45°. Each car is a stack of round cabins that turn as the slope changes, so the floors stay level. A dot product turns a slope into an angle, a force into the part of it that acts along the track, and a force and a displacement into work. How steep is the ride on average, how hard does gravity pull the full car back down the steepest part, and how much work does gravity do on one load of passengers?",
  model="The length, climb, steepest gradient, and capacity are published; treating the ride as one straight displacement and the passengers’ average mass are modeling choices.",
  sources=["stoos_st", "stoos_lu"],
  modelSpec={
@@ -60,7 +60,7 @@ P(
   Q(r"Treat the whole ride as the straight displacement $\mathbf d$. Use the dot product of $\mathbf d$ with the horizontal unit vector $\mathbf i$ to find the average angle of climb, in degrees.",
     "acos(sqrt(1740^2-744^2)/1740)*180/pi", "degrees",
     [r"$\cos\theta=\dfrac{\mathbf d\cdot\mathbf i}{|\mathbf d|\,|\mathbf i|}$. The horizontal part of $\mathbf d$ is $\sqrt{1740^2-744^2}$ m.",
-     r"Convert radians to degrees with $180/\pi$. Size check: the average rise per metre across, $744/1573\approx0.47$, is far less than the maximum 1.1, so expect far less than $47.7^\circ$."]),
+     r"Convert radians to degrees with $180/\pi$. Size check: the average rise per meter across, $744/1573\approx0.47$, is far less than the maximum 1.1, so expect far less than $47.7^\circ$."]),
   Q(r"On the steepest section, find the component of the passengers’ weight $\mathbf W$ in the downhill direction $-\mathbf u$, in kilonewtons. This is the pull along the track that the cable must hold back.",
     "136*75*9.81*1.1/sqrt(2.21)/1000", "kN",
     [r"The scalar projection of $\mathbf W$ on the unit vector $-\mathbf u$ is $\mathbf W\cdot(-\mathbf u)$.",
@@ -96,7 +96,7 @@ P(
   ],
   "assume": [
    r"At solar noon on the June solstice the sun is due south at elevation $\alpha=90^\circ-\varphi+\varepsilon$ above the horizon; refraction and the sun’s size are ignored.",
-   "The direct beam delivers 1000 W per square metre held perpendicular to the rays (a clear-sky reference value, not a Santa Cruz measurement).",
+   "The direct beam delivers 1000 W per square meter held perpendicular to the rays (a clear-sky reference value, not a Santa Cruz measurement).",
    "The panel is flat, and the corners below are the model; real roofs differ.",
   ],
   "model": [
@@ -114,7 +114,7 @@ P(
   r"Before (b): predict the angle of incidence from the sun’s angle from overhead ($90^\circ-\alpha$) and the tilt.",
  ],
  questions=[
-  Q(r"Find the area of the panel, $|\overrightarrow{PR}\times\overrightarrow{PQ}|$, in square metres.",
+  Q(r"Find the area of the panel, $|\overrightarrow{PR}\times\overrightarrow{PQ}|$, in square meters.",
     "sqrt(0.64^2+1.44^2)", "m²",
     [r"$\overrightarrow{PQ}=\langle1.6,0,0\rangle$ and $\overrightarrow{PR}=\langle0,-0.9,-0.4\rangle$; compute the cross product by the determinant rule.",
      r"Check: the panel is a rectangle, so the area also equals $|\overrightarrow{PQ}|\,|\overrightarrow{PR}|=1.6\times\sqrt{0.97}$."]),
@@ -139,12 +139,12 @@ P(
  reflection=r"At solar noon on the December solstice the sun’s elevation is $90^\circ-\varphi-23.44^\circ$. Does this panel catch more or less of the beam than in June, and what tilt would face the noon sun squarely in December?",
  discussionSolution=r"Less. In December the noon sun is only $29.6^\circ$ above the horizon, $60.4^\circ$ from overhead, so the angle of incidence becomes about $60.4^\circ-24.0^\circ=36.4^\circ$ and $\cos\theta\approx0.80$ instead of 0.98. A panel tilted about $60^\circ$ toward the south would face the December noon sun squarely; fixed panels use an in-between tilt to do reasonably well all year.",
  figure={"file": "w02-p2", "alt": "A 3D sketch of the tilted rectangular panel with corners P, Q, and R, the edge vectors PQ along the top and PR down the slope toward the south, the upward normal N, and the unit vector s pointing toward the noon sun high in the southern sky, with the angle of incidence theta between N and s.",
-         "caption": r"The model: edge vectors from $P$, the normal $\mathbf N=\overrightarrow{PR}\times\overrightarrow{PQ}$, and the noon sun direction $\mathbf s$ on the June solstice. Lengths are in metres."},
+         "caption": r"The model: edge vectors from $P$, the normal $\mathbf N=\overrightarrow{PR}\times\overrightarrow{PQ}$, and the noon sun direction $\mathbf s$ on the June solstice. Lengths are in meters."},
 ),
 P(
  title="Where can the space station fly overhead?",
  region="Space", place="Baikonur Cosmodrome, Kazakhstan", lat=45.6, lon=63.4,
- context=r"The International Space Station circles Earth in a plane through Earth’s center, tilted $51.6^\circ$ to the equator, while the planet turns beneath it. The station can pass straight over a place only when that place lies in the plane. Crews still leave for the station from the Baikonur Cosmodrome in Kazakhstan; in July 2026 Soyuz MS-29 reached it on a two-orbit, three-hour trip, which needs the launch to head straight into the station’s plane just as the cosmodrome turns through it. A plane through Earth’s center is described by a normal vector, and distances to it are dot products. How far from the plane is Baikonur at one moment, where in Earth’s daily turn does it cross the plane, and how close can a city farther north ever get?",
+ context=r"The International Space Station circles Earth in a plane through Earth’s center, tilted $51.6^\circ$ to the equator, while the planet turns beneath it. The station can pass straight over a place only when that place lies in the plane. Crews still leave for the station from the Baikonur Cosmodrome in Kazakhstan. In July 2026 Soyuz MS-29 reached it on a two-orbit, three-hour trip, which needs the launch to head straight into the station’s plane just as the cosmodrome turns through it. A plane through Earth’s center is described by a normal vector, and distances to it are dot products. How far from the plane is Baikonur at one moment, where in Earth’s daily turn does it cross the plane, and how close can a city farther north ever get?",
  model="The inclination, altitude range, Baikonur’s latitude, and Earth’s radius are published; a spherical Earth and a perfectly fixed orbital plane are modeling choices.",
  sources=["esa_iss", "esa_baikonur", "nasa_soyuz", "nasa_earth"],
  modelSpec={
@@ -174,7 +174,7 @@ P(
   r"After (c): mark on your sketch the place at $60^\circ$ N at its closest approach to the plane.",
  ],
  questions=[
-  Q(r"At the moment when Baikonur ($\varphi=45.6^\circ$) has $\lambda=0$, how far is it from the orbital plane, in kilometres?",
+  Q(r"At the moment when Baikonur ($\varphi=45.6^\circ$) has $\lambda=0$, how far is it from the orbital plane, in kilometers?",
     "6371*sin(45.6*pi/180)*cos(51.6*pi/180)", "km",
     [r"For a plane through the origin with unit normal $\mathbf n$, the distance from $\mathbf p$ is $|\mathbf p\cdot\mathbf n|$.",
      r"At $\lambda=0$, $\mathbf p=R\langle\cos\varphi,0,\sin\varphi\rangle$, so only the $z$-components multiply."], decimals=0),
@@ -182,10 +182,10 @@ P(
     "asin(tan(45.6*pi/180)/tan(51.6*pi/180))*180/pi", "degrees",
     [r"In the plane means $\mathbf p\cdot\mathbf n=0$. Write it out and solve for $\sin\lambda$.",
      r"You should get $\sin\lambda=\tan\varphi/\tan i$. Since $45.6^\circ<51.6^\circ$, the right side is less than 1, so a solution exists."]),
-  Q(r"A city at latitude $60^\circ$ N turns with Earth through every $\lambda$. What is the smallest distance it ever has from the orbital plane, in kilometres?",
+  Q(r"A city at latitude $60^\circ$ N turns with Earth through every $\lambda$. What is the smallest distance it ever has from the orbital plane, in kilometers?",
     "6371*sin((60-51.6)*pi/180)", "km",
     [r"$\mathbf p\cdot\mathbf n=R(\sin\varphi\cos i-\cos\varphi\sin i\sin\lambda)$. Which $\lambda$ makes the subtracted term as large as possible?",
-     r"At that $\lambda$ the expression becomes $R\sin(\varphi-i)$. Size check: a few hundred to a thousand kilometres, larger than the station’s altitude."], decimals=0),
+     r"At that $\lambda$ the expression becomes $R\sin(\varphi-i)$. Size check: a few hundred to a thousand kilometers, larger than the station’s altitude."], decimals=0),
  ],
  solution=[
   r"Normal: $|\mathbf n|^2=\sin^2i+\cos^2i=1$; $\mathbf n\cdot\mathbf i=0$ and $\mathbf n\cdot\langle0,\cos i,\sin i\rangle=-\sin i\cos i+\cos i\sin i=0$, so $\mathbf n$ is perpendicular to the plane. Also $\mathbf n\cdot\mathbf k=\cos i$, so the orbital plane makes the angle $i=51.6^\circ$ with the equatorial plane, as published.",

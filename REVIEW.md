@@ -17,6 +17,18 @@ Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Status of the fir
 - Every figure was looked at and relabeled where text overlapped.
 - Prose was checked against the computed values; unsourced descriptive claims found in review were removed or replaced with sourced ones.
 
+## Revision log: three exposition passes (December 7, 2026)
+1. **Problem prose.** Every context, prompt, hint, solution, and discussion was re-read against the computed values. Corrected reasoning:
+   - Nile Delta discussion: a coastal bulge *lowers* the share of the delta within 20 km of the sea (to about 20% for a 20 km parabolic bulge), because land added at the coast moves the coastal band rather than thickening it. The earlier answer said the share rises. The reflection now names the bulge, and the reality check no longer claims the real share is higher.
+   - Foucault pendulum: the reality check compared the 1.1% gap with the period's 0.6% alone; it now uses the 1.35% bound from (c). The discussion called timing the better single target, but its own numbers favor the length.
+   - Taranaki: the track's average incline used arctan of a distance measured along the ground; it now uses arcsin (about 26.5°).
+   - Sharper reasons in several solutions: the exact Taylor argument for the least-squares global minimum, the fixed-shape girth argument for the parcel and tube, a Coriolis check on Typhoon Tip's cyclostrophic estimate, integration by parts written out for the atmosphere, and curvature's 16 m effect on the half-mass height.
+   - The last solution step is now labeled "Reality check" (formerly "Reconciliation").
+2. **Week level.** Each week page and worksheet PDF opens with "The idea this week", a 140–175 word overview of the central idea and how the three problems use it. "Formulas" became "Key facts", with hypotheses stated (continuity for Clairaut and the second derivative test, differentiability, Lagrange candidates with the gradient of the constraint nonzero, Fubini, change of variables).
+3. **Fresh eyes.** Removed a giveaway: the Week 3 overview stated the answer to the NDVI limit question, which is multiple choice. Split sentences over about 38 words, replaced vague words ("simply", "easy"), and adopted American spelling throughout to match the Math 23B site (meter, liter, amphitheater), keeping quoted source values and proper names as published.
+
+Every number added in these passes is re-derived in `source/validate_math.py` (`prose_checks`).
+
 ## Open items for the designer
 - Titles, subtitles, region labels, and the choice of settings are first drafts for your approval.
 - Photographs, YouTube video cards, picture hints, and whiteboard kits are not included yet.

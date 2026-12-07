@@ -228,7 +228,7 @@ All pages accessed 2026-12-06. Values are quoted as published; secondary sources
 
 - URL: https://resource.npl.co.uk/acoustics/techguides/soundseawater/underlying-phys.html
 - Kind: Published empirical equation (national measurement institute)
-- Note: UK National Physical Laboratory, accessed December 6, 2026, quoting K. V. Mackenzie (1981), J. Acoust. Soc. Am. 70, 807–812. T in °C, S in parts per thousand, D in metres.
+- Note: UK National Physical Laboratory, accessed December 6, 2026, quoting K. V. Mackenzie (1981), J. Acoust. Soc. Am. 70, 807–812. T in °C, S in parts per thousand, D in meters.
 - Used in: w04-p2 (How fast does sound travel in the deep sea?)
 
 | Quantity | Published value |
@@ -374,7 +374,7 @@ All pages accessed 2026-12-06. Values are quoted as published; secondary sources
 
 - URL: https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html
 - Kind: Published curve fit for teaching
-- Note: Accessed December 6, 2026. Fits to standard-atmosphere data; T in °C, p in kPa, h in metres.
+- Note: Accessed December 6, 2026. Fits to standard-atmosphere data; T in °C, p in kPa, h in meters.
 - Used in: w05-p3 (Following a weather balloon up through the air)
 
 | Quantity | Published value |
@@ -650,7 +650,7 @@ All pages accessed 2026-12-06. Values are quoted as published; secondary sources
 | Volume of water | 4.9 trillion gal (18.6 trillion L) |
 | Rank (park FAQ) | the deepest lake in the United States and the deepest volcanic lake in the world |
 
-## Week 10: Dishes, air, and an amphitheatre
+## Week 10: Dishes, air, and an amphitheater
 
 ### Li and Pan (2016), The Five-hundred-meter Aperture Spherical Radio Telescope (FAST) Project
 
