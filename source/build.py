@@ -277,7 +277,7 @@ ACK_WRITING = [
  ("https://pmc.ncbi.nlm.nih.gov/articles/PMC8840928", "UCLA Life Sciences 30, mathematics for life scientists", "Garfinkel and colleagues, Bulletin of Mathematical Biology (2022)",
   "Building models from plain questions and treating the application as the motivation; cited by the Math 23B playbook."),
  ("https://comap.org/images/resources/free_resources/GAIMME_Report.pdf", "GAIMME: Guidelines for Assessment and Instruction in Mathematical Modeling Education", "SIAM and COMAP",
-  "An explicit reconciliation with reality at the end of every problem; cited by the Math 23B playbook."),
+  "An explicit reconciliation with reality at the end of every problem (here, the “Reality check” step); cited by the Math 23B playbook."),
  ("https://scholarworks.gvsu.edu/books/19/", "Active Calculus Multivariable", "Steven Schlicker, David Austin, and Matthew Boelkins (CC BY-NC-SA 4.0)",
   "The textbook used in several recent UCSC Math 22 sections; motivating questions and insistence on units."),
  ("https://openstax.org/details/books/calculus-volume-3", "Calculus Volume 3", "OpenStax (Gilbert Strang, Edwin Herman, and contributors)", "The free readings linked from every worksheet."),
@@ -337,7 +337,7 @@ SKILL_MAP = {
  7: ["p1 (a)(b), p2 checklist, p3 (a)", "p2 (a)(b); p1 checklist", "p1 (a)(b)(c)", "p3 (b)(c)"],
  8: ["p1, p2, p3 setups", "p1 (a)(c), p2 (a)(b), p3 (a)(b)", "p1 (b)", "p2 checklist and solution; p3 figure"],
  9: ["p1 (c)", "p1 (a)(b)", "p2 (a)(b)(c)", "p3 (a)(b)(c)"],
- 10: ["p1 (a)(b)(c)", "p2 (a)(b)(c)", "p3 (a)(b)(c)", "every problem’s reconciliation step"],
+ 10: ["p1 (a)(b)(c)", "p2 (a)(b)(c)", "p3 (a)(b)(c)", "every problem’s reality-check step"],
 }
 
 # ----------------------------------------------------------------- main

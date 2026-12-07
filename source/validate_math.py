@@ -245,6 +245,39 @@ def as_number(expr):
     return N(sympify(e, locals={"log": log, "ln": log, "pi": pi, "e": exp(1), "sqrt": sqrt, "exp": exp,
                                 "asin": asin, "acos": acos, "atan": atan}), 15)
 
+# ---- Numbers quoted in solutions and discussions (exposition passes) ----
+def prose_checks():
+    """Re-derive numbers stated in prose; each assert names the problem it belongs to."""
+    import math
+    from sympy import Rational, integrate, nsolve
+    x = symbols("x", real=True)
+    # W05-P2: 9.716 is about 1.1% below 9.820; worst case 1.35%
+    g = 4 * math.pi**2 * 67 / 16.5**2
+    assert abs((1 - g / 9.820) * 100 - 1.06) < 0.01 and abs(100 * (0.5 / 67 + 0.1 / 16.5) - 1.352) < 0.001
+    # W05-P2 discussion: 0.98% and 1.05%
+    assert abs(100 * (0.25 / 67 + 0.1 / 16.5) - 0.979) < 0.001 and abs(100 * (0.5 / 67 + 0.05 / 16.5) - 1.049) < 0.001
+    # W06-P1: track incline arcsin(1026/2300) ~ 26.5 deg
+    assert abs(math.degrees(math.asin(1026 / 2300)) - 26.49) < 0.01
+    # W06-P2: Coriolis 2*Omega*sin(16.73 deg)*v ~ 0.004 m/s^2, ~2% of 0.179
+    v = math.sqrt(50000 * 0.1791)
+    cor = 2 * 7.292e-5 * math.sin(math.radians(16.73)) * v
+    assert abs(v - 94.6) < 0.1 and abs(cor - 0.0040) < 0.0002 and 0.02 < cor / 0.1791 < 0.025
+    # W09-P2 discussion: parabolic bulge of 20 km
+    B = 20 * (1 - x**2 / 120**2)
+    total = Rational(3, 4) * 160**2 + integrate(B, (x, -120, 120))
+    xs = nsolve(Rational(4, 3) * x - (140 + B), x, 107)
+    band = 2 * (20 * xs + integrate(160 + B - Rational(4, 3) * x, (x, xs, 120)))
+    assert total == 22400 and abs(band - 4558.4) < 0.1 and abs(band / total - 0.2035) < 0.0005
+    # W10-P2 discussion: half-mass height with curvature ~ 5.91 km (16 m above H ln 2)
+    R_, H_ = 6.371e6, 8500.0
+    F = lambda t: -H_ * math.exp(-t / H_) * ((R_ + t)**2 + 2 * H_ * (R_ + t) + 2 * H_**2)
+    lo, hi = 5000.0, 7000.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if (F(mid) - F(0)) < -F(0) / 2 else (lo, mid)
+    assert abs(lo - 5907.5) < 0.5 and abs(lo - H_ * math.log(2) - 15.7) < 0.5
+    print("PASS: numbers added to solutions and discussions re-derived.")
+
 def main():
     checked = 0
     for n in range(2, 11):
@@ -265,6 +298,7 @@ def main():
                 checked += 1
     assert checked == len(D) == 81, (checked, len(D))
     print(f"PASS: {checked} checked answers re-derived independently in SymPy and matched to the workbook.")
+    prose_checks()
 
 if __name__ == "__main__":
     main()
