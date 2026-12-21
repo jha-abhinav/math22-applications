@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STEPS = [
     ["python3", "source/validate_math.py"],
     ["python3", "source/make_figures.py"],
+    ["python3", "tests/check_figures.py"],
     ["python3", "source/make_map.py"],
     ["python3", "source/build.py"],
     ["python3", "source/build_pdfs.py"],
