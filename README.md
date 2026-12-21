@@ -45,6 +45,7 @@ or step by step:
 ```sh
 python3 source/validate_math.py     # every checked answer re-derived independently in SymPy
 python3 source/make_figures.py      # one model figure per problem (Matplotlib)
+python3 tests/check_figures.py      # render every figure in memory; check label size and overlaps
 python3 source/make_map.py          # home-page map (needs pyshp and the Natural Earth file bundled with geopandas 0.14)
 python3 source/build.py             # workbook.json, dist/ pages, CSVs, DATA_SOURCES.md, SKILL_COVERAGE.md
 python3 source/build_pdfs.py        # 18 PDFs with XeLaTeX
@@ -52,6 +53,10 @@ python3 tests/validate_site.py && node tests/checker.test.cjs && python3 tests/b
 ```
 
 Requirements for rebuilding: Python 3 with SymPy, NumPy, Matplotlib; XeLaTeX with fontspec, tcolorbox, enumitem, booktabs, xurl; DejaVu fonts; Node.js; Chrome or Chromium for the browser check. The finished site needs none of these.
+
+## Model figures
+
+Each problem has one model figure drawn from its equations by `source/make_figures.py`: 27 vector SVGs for the site in `dist/assets/figures/` and matching 220 dpi PNGs for the PDFs in `source/figures_png/`. The script fixes the palette and typography at the top; `save()` raises any remaining label below 10.5 pt, exports with consistent padding, and omits timestamps so rebuilds are reproducible. `tests/check_figures.py` renders every figure in memory with Matplotlib's Agg backend and fails if any visible label is below the floor or two text boxes collide. To change a figure, edit its function, rerun `python3 source/make_figures.py`, rebuild the PDFs with `python3 source/build_pdfs.py`, and run the checks (or run `python3 source/build_all.py`).
 
 ## Photographs and credits
 

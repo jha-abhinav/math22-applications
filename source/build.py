@@ -120,6 +120,9 @@ def version():
     h = hashlib.sha1()
     for f in sorted((DIST / "assets").glob("*.*")):
         if f.is_file(): h.update(f.read_bytes())
+    for sub in ("figures", "photos"):
+        for f in sorted((DIST / "assets" / sub).glob("*")):
+            if f.is_file(): h.update(f.read_bytes())
     h.update(json.dumps(slim(DATA)).encode())
     return h.hexdigest()[:10]
 
@@ -182,7 +185,7 @@ def question_html(q):
 def photo_html(p):
     ph = p["photo"]
     lic = (f'<a href="{attr(ph["licenseUrl"])}">{esc(ph["license"])}</a>' if ph["licenseUrl"] else esc(ph["license"]))
-    return (f'<figure class="problem-photo"><img src="assets/photos/{attr(ph["file"])}" alt="{attr(ph["alt"])}" loading="lazy">'
+    return (f'<figure class="problem-photo"><img src="assets/photos/{attr(ph["file"])}?v={VER}" alt="{attr(ph["alt"])}" loading="lazy">'
             f'<figcaption>Photo: {esc(ph["credit"])} · {lic} · <a href="{attr(ph["page"])}">Wikimedia Commons</a></figcaption></figure>')
 
 def problem_html(p, i):

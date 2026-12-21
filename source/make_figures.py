@@ -14,10 +14,19 @@ OUT.mkdir(parents=True, exist_ok=True)
 PNG = Path(__file__).resolve().parent / "figures_png"  # raster copies for the PDFs (not served)
 PNG.mkdir(exist_ok=True)
 INK, TEAL, ACC, MUTED, LIGHT, GOLD = "#173d38", "#1d7165", "#c55d40", "#60726a", "#e4eee6", "#b8892b"
-plt.rcParams.update({"font.size": 10.5, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED,
-                     "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False,
-                     "svg.fonttype": "path", "font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans",
-                     "figure.dpi": 100})
+MIN_FONT = 10.5  # smallest type allowed in any figure; anything smaller is raised in save()
+plt.rcParams.update({
+    "font.size": 11.5, "axes.labelsize": 12, "axes.titlesize": 12.5,
+    "xtick.labelsize": 11, "ytick.labelsize": 11, "legend.fontsize": 11,
+    "axes.edgecolor": MUTED, "axes.labelcolor": INK, "axes.titlecolor": INK, "text.color": INK,
+    "axes.linewidth": 0.9, "xtick.color": MUTED, "ytick.color": MUTED,
+    "xtick.major.width": 0.8, "ytick.major.width": 0.8, "xtick.major.size": 3.5, "ytick.major.size": 3.5,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "lines.solid_capstyle": "round", "patch.linewidth": 0.9,
+    "figure.facecolor": "white", "savefig.facecolor": "white",
+    "svg.fonttype": "path", "svg.hashsalt": "math-applications-figures-v1",
+    "font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans",
+    "figure.dpi": 100})
 FIGS = {}
 
 def fig(name):
@@ -30,8 +39,12 @@ def arrow(ax, p, q, color=INK, lw=2, **kw):
     ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=14, color=color, lw=lw, **kw))
 
 def save(f, name):
-    f.savefig(OUT / f"{name}.svg", bbox_inches="tight", pad_inches=0.08)
-    f.savefig(PNG / f"{name}.png", bbox_inches="tight", pad_inches=0.08, dpi=150)
+    from matplotlib.text import Text
+    for t in f.findobj(Text):
+        if t.get_fontsize() < MIN_FONT:
+            t.set_fontsize(MIN_FONT)
+    f.savefig(OUT / f"{name}.svg", bbox_inches="tight", pad_inches=0.1, metadata={"Date": None})
+    f.savefig(PNG / f"{name}.png", bbox_inches="tight", pad_inches=0.1, dpi=220)
     plt.close(f)
 
 # ------------------------------------------------------------------ Week 2
@@ -146,7 +159,7 @@ def _():
         k = (1 + c) / (1 - c); R = np.linspace(0, min(0.55, 0.55 / k), 50); ax.plot(R, k * R, color=col, lw=2)
         ny = {0.8: 0.53, 0.6: 0.38, 0: 0.55, -0.5: 0.183}[c]; ax.text(ny / k + 0.012, ny, f"NDVI = {c:g}", color=col, fontsize=10, va="center")
     ax.fill_between([0, 0.55], [0, 0], [0, 0.55], color="#e8eef3")
-    ax.text(0.36, 0.12, "more red than\nnear-infrared\n(water, bare ground)", color=MUTED, fontsize=9.5)
+    ax.text(0.14, 0.04, "more red than\nnear-infrared\n(water, bare ground)", color=MUTED, fontsize=9.5)
     ax.plot(0.05, 0.45, "o", color=ACC); ax.text(0.0, 0.47, "reed bed ", color=ACC, fontsize=10, va="bottom", ha="right")
     ax.plot(0, 0, "o", mfc="white", mec=INK, ms=8, zorder=5); ax.text(0.01, -0.035, "excluded", color=INK, fontsize=9)
     ax.set_xlabel("red reflectance R"); ax.set_ylabel("near-infrared reflectance N"); ax.set_xlim(-0.12, 0.7); ax.set_ylim(-0.05, 0.58)
@@ -216,7 +229,7 @@ def _():
     cs = ax.contour(LL, TT, 4 * np.pi**2 * LL / TT**2, levels=np.arange(9.55, 9.95, 0.05), colors=TEAL, linewidths=1)
     ax.clabel(cs, fmt="%.2f", fontsize=8.5)
     ax.add_patch(Rectangle((66.5, 16.45), 1.0, 0.1, fill=False, edgecolor=ACC, lw=1.6, ls="--"))
-    ax.plot(67, 16.5, "o", color=ACC); ax.text(67.05, 16.505, "published (67 m, 16.5 s)", color=ACC, fontsize=9.5)
+    ax.plot(67, 16.5, "o", color=ACC); ax.annotate("published (67 m, 16.5 s)", (67, 16.5), (66.12, 16.555), color=ACC, fontsize=9.5, va="bottom", arrowprops=dict(arrowstyle="->", color=ACC, lw=0.9))
     ax.plot(67, 16.42, "s", color=INK); ax.text(67.05, 16.415, "T = 16.42 s", color=INK, fontsize=9.5)
     ax.set_xlabel("wire length L (m)"); ax.set_ylabel("period T (s)")
     save(f, "w05-p2")
@@ -244,7 +257,7 @@ def _():
     f, ax = plt.subplots(figsize=(8, 5.4)); x = np.linspace(-5, 5, 300); X, Y = np.meshgrid(x, x)
     Hh = 400 + 2118 * np.exp(-(X**2 + Y**2) / 8)
     cs = ax.contour(X, Y, Hh, levels=[600, 1000, 1500, 2000, 2400], colors=TEAL, linewidths=1.2); ax.clabel(cs, fmt="%d m", fontsize=8.5)
-    ax.plot(0, 0, "^", color=INK, ms=9); ax.text(-0.95, -0.15, "summit", color=INK, fontsize=9.5)
+    ax.plot(0, 0, "^", color=INK, ms=9); ax.annotate("summit", (0, 0), (-3.5, 0.3), color=INK, fontsize=9.5, arrowprops=dict(arrowstyle="->", color=MUTED))
     ax.plot(1, 2, "o", color=ACC); ax.text(1.15, 2.1, "lodge (1, 2)", color=ACC, fontsize=10)
     g = np.array([-283.42, -566.84]) / 633.75 * 1.5; arrow(ax, (1, 2), (1 + g[0], 2 + g[1]), ACC); ax.text(0.35, 0.95, r"$\nabla h$", color=ACC, fontsize=13)
     arrow(ax, (1, 2), (-0.2, 2), INK, lw=1.6); ax.text(-2.6, 2.45, "heading west", color=INK, fontsize=9.5, bbox=dict(fc="white", ec="none", pad=1))
@@ -257,7 +270,7 @@ def _():
 def _():
     f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.4), gridspec_kw={"width_ratios": [1, 1.1]})
     x = np.linspace(-110, 110, 300); X, Y = np.meshgrid(x, x); Pp = 1010 - 140 * np.exp(-(X**2 + Y**2) / 2500)
-    cs = a1.contour(X, Y, Pp, levels=[880, 920, 960, 1000], colors=TEAL, linewidths=1.1); a1.clabel(cs, fmt="%d", fontsize=8.5)
+    cs = a1.contour(X, Y, Pp, levels=[880, 920, 960, 1000], colors=TEAL, linewidths=1.1); a1.clabel(cs, fmt="%d", fontsize=8.5, manual=[(6.8, 11.8), (-25.4, 21.3), (-4.4, -50.5), (73.8, -34.4)])
     a1.plot(0, 0, "x", color=INK); a1.plot(40, 30, "o", color=ACC); a1.text(44, 14, "ship", color=ACC, fontsize=10)
     arrow(a1, (40, 30), (40 + 1.648 * 18, 30 + 1.236 * 18), ACC); a1.text(72, 58, r"$\nabla p$", color=ACC, fontsize=12)
     arrow(a1, (40, 30), (5, 30), INK, lw=1.5); a1.text(-20, 37, "west", color=INK, fontsize=9.5)
@@ -293,7 +306,7 @@ def _():
     mm = np.linspace(1.6, 2.7, 200); bb = np.linspace(361, 376, 200); M, B = np.meshgrid(mm, bb)
     E = sum((M * ti + B - ci)**2 for ti, ci in zip(t, C))
     cs = a2.contour(M, B, E, levels=[5, 20, 60, 150, 300], colors=TEAL, linewidths=1); a2.clabel(cs, fmt="%d", fontsize=8.5)
-    a2.plot(m, b, "o", color=ACC); a2.text(m + 0.03, b + 0.4, "minimum", color=ACC, fontsize=9.5)
+    a2.plot(m, b, "o", color=ACC); a2.text(m + 0.04, b - 1.35, "minimum", color=ACC, fontsize=9.5, bbox=dict(fc="white", ec="none", alpha=0.8, pad=1))
     a2.set_xlabel("slope m (ppm/yr)"); a2.set_ylabel("intercept b (ppm)"); a2.set_title("Level curves of E (ppm²)", color=INK, fontsize=11)
     save(f, "w07-p1")
 
@@ -324,7 +337,7 @@ def _():
     y = np.linspace(25, 35, 200); m = np.linspace(2, 2.4, 200); Y, M = np.meshgrid(y, m); P = A / Y - M * Y + 2 * Y * np.sqrt(1 + M**2)
     cs = a2.contour(Y, M, P, levels=[174, 176, 178, 180, 183, 186, 189], colors=TEAL, linewidths=1); a2.clabel(cs, fmt="%d", fontsize=8.5)
     a2.plot(34.84, 2, "o", color=ACC, clip_on=False, zorder=5); a2.text(31.6, 2.02, "min 172.24", color=ACC, fontsize=9.5)
-    a2.plot(25, 2.4, "s", color=INK, clip_on=False, zorder=5); a2.text(25.3, 2.37, "max 190", color=INK, fontsize=9.5)
+    a2.plot(25, 2.4, "s", color=INK, clip_on=False, zorder=5); a2.text(26.4, 2.36, "max 190", color=INK, fontsize=9.5, bbox=dict(fc="white", ec="none", alpha=0.85, pad=1))
     a2.plot(30, 2, "D", color=GOLD, clip_on=False, zorder=5); a2.text(29, 2.03, "typical", color=GOLD, fontsize=9.5)
     a2.set_xlabel("depth y (ft)"); a2.set_ylabel("side slope m", labelpad=12); a2.set_title("Wetted perimeter P on R (ft)", color=INK, fontsize=11)
     save(f, "w07-p3")
@@ -346,7 +359,7 @@ def _():
     Wm, Lm = np.meshgrid(np.linspace(2, 26, 200), np.linspace(2, 100, 200))
     cs = a2.contour(Wm, Lm, Lm * Wm**2, levels=[4000, 8000, 11664, 16000], colors=TEAL, linewidths=1); a2.clabel(cs, fmt="%d", fontsize=8.5)
     a2.plot(18, 36, "o", color=INK); a2.text(18.6, 38, "tangent at (18, 36)", color=INK, fontsize=9.5)
-    a2.set_xlabel("W = H (in)"); a2.set_ylabel("L (in)"); a2.legend(frameon=False, fontsize=9, loc="upper right"); a2.set_title("Level curves of V = LW²", color=INK, fontsize=11)
+    a2.set_xlabel("W = H (in)"); a2.set_ylabel("L (in)"); a2.legend(frameon=False, fontsize=9, loc="lower right"); a2.set_title("Level curves of V = LW²", color=INK, fontsize=11)
     save(f, "w08-p1")
 
 @fig("w08-p2")
