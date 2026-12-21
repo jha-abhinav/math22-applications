@@ -75,6 +75,7 @@ P(
  discussionSolution=r"Slightly colder. The linear estimate is $\Delta W\approx W_T\,\Delta T+W_V\,\Delta V=1.305(1)+(-0.177)(10)\approx-0.47$ °C. The formula gives $W(-19,40)\approx-32.80$, about 0.23 °C colder than $-32.57$; the estimate overshoots because $W_V$ shrinks in size as the wind grows ($W_{VV}>0$).",
  figure={"file": "w04-p1", "alt": "The trace T = -20: wind chill against wind speed from 5 to 60 km/h, a decreasing, concave-up curve from the formula, with the chart's rounded values at 20, 30, and 40 km/h as dots, the tangent line at 30 km/h with slope about -0.18, and the dashed secant through the 20 and 40 km/h chart values with slope -0.2.",
          "caption": r"The trace $T=-20$ °C: the formula (curve), the chart’s rounded entries (dots), the tangent at 30 km/h with slope $W_V$, and the chart’s secant estimate (dashed)."},
+ photo={"file": "w04-p1.jpg", "alt": "A car almost buried in snow on a street in Quebec City during a snowstorm in February 2025", "credit": "Wilfredo Rodríguez", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Snowstorm_in_Quebec_City_on_February_13,_2025.jpg"},
 ),
 P(
  title="How fast does sound travel in the deep sea?",
@@ -129,6 +130,7 @@ P(
  discussionSolution=r"At the depth where the cooling stops. Above it, cooling wins ($c_T$ times a large temperature drop beats $c_D$), so the speed falls with depth; below it, $c_D>0$ wins, so the speed rises. Sound waves bend toward regions of lower speed, so a ray heading up or down from the minimum is bent back toward it, and the sound can travel far along that depth.",
  figure={"file": "w04-p2", "alt": "Two panels. Left: sound speed against temperature at S = 35 and D = 1000 m, a rising, slightly concave-down curve with the tangent at 10 degrees of slope about 3.6. Right: sound speed against depth at T = 10 and S = 35, a nearly straight rising line with slope about 0.017 at 1,000 m.",
          "caption": r"Traces of the Mackenzie formula through the example state: speed against temperature (left) and against depth (right), with tangent lines whose slopes are $c_T$ and $c_D$."},
+ photo={"file": "w04-p2.jpg", "alt": "A humpback whale swimming underwater in the Hawaiian Islands Humpback Whale National Marine Sanctuary", "credit": "NOAA National Marine Sanctuaries", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_Underwater_(37209287981).jpg"},
 ),
 P(
  title="Decaffeinating coffee with supercritical carbon dioxide",
@@ -186,6 +188,7 @@ P(
  discussionSolution=r"When it is densely packed. $P_T=R/(V-b)$ grows as $V$ shrinks toward $b$; the mixed partial $P_{TV}=-R/(V-b)^2<0$ says exactly that the heating rate $P_T$ decreases as $V$ increases.",
  figure={"file": "w04-p3", "alt": "Isotherms of the van der Waals model for CO2: pressure against molar volume from 0.06 to 0.5 liters per mole for 280, 304, and 343 kelvin. The 304 K curve has a horizontal inflection point at about 0.128 L/mol and 73 atm, marked as the critical point; the 343 K curve has a dot at the example state 0.2 L/mol and its tangent line.",
          "caption": r"The model: van der Waals isotherms $P(V)$ for CO₂. The critical isotherm has a horizontal inflection point ($P_V=P_{VV}=0$); the dot is the example state with its tangent of slope $\partial P/\partial V$."},
+ photo={"file": "w04-p3.jpg", "alt": "A pile of roasted coffee beans", "credit": "MarkSweep", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg"},
 ),
  ],
 }

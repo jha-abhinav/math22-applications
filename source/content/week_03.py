@@ -76,6 +76,7 @@ P(
  discussionSolution="The chart gives them the same BMI and the same category. A function of height and weight can only distinguish inputs that differ in height or weight; anything else, such as how much of the weight is muscle, is invisible to it. That is why a BMI value is used for screening rather than as a diagnosis.",
  figure={"file": "w03-p1", "alt": "The (height, weight) plane from 1.4 to 2.0 meters with three parabolas through the origin for BMI 18.5, 25, and 30; the healthy band between 18.5 and 25 is shaded, a dot marks the person at 1.75 m and 70 kg, and vertical brackets show the band is wider at 1.90 m than at 1.60 m.",
          "caption": r"The model: level curves $w=ch^2$ of $B(h,w)=w/h^2$ for the CDC boundaries $c=18.5,\,25,\,30$. The dot is the example person."},
+ photo={"file": "w03-p1.jpg", "alt": "Body-mass-index chart for adults showing WHO categories across heights and weights in metric and imperial units", "credit": "nagualdesign", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:BMI_chart.png"},
 ),
 P(
  title="Reading Mount Fuji’s contour lines",
@@ -131,6 +132,7 @@ P(
  discussionSolution="No, not for the graph of a function: each point $(x,y)$ has exactly one elevation $f(x,y)$, so it lies on exactly one level curve. Crossing contours would mean one map point had two elevations. On real maps contours can merge at a vertical cliff, where the ground is not the graph of a function of $(x,y)$.",
  figure={"file": "w03-p2", "alt": "Left: a contour map of the model mountain, concentric circles at 1,000, 2,000, and 3,000 meters with the 2,305 m Yoshida contour dashed; the circles crowd near the summit and spread out lower down. Right: the trace y = 0, a peaked profile that is steep near the top and gentler lower down.",
          "caption": r"The model $f=3776e^{-r/7}$: contours are circles that spread apart downhill (left), matching the flattening profile of the trace $y=0$ (right)."},
+ photo={"file": "w03-p2.jpg", "alt": "Mount Fuji seen at sunset in March 2025", "credit": "Romain Guy", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg"},
 ),
 P(
  title="Greenness from space over the Okavango Delta",
@@ -192,6 +194,7 @@ P(
  discussionSolution="The reed bed. Near $(0.05,0.45)$ the level curves are far apart, so an error of 0.005 changes NDVI by only about 0.02. Near the origin the level curves converge, so the same error can move the dark pixel from about 0.33 to anywhere between 0 and about 0.67. Analysts therefore distrust NDVI for very dark pixels.",
  figure={"file": "w03-p3", "alt": "The first quadrant of the (R, N) plane with straight rays from the origin labeled NDVI = -0.5, 0, 0.6, and 0.8, an open circle at the excluded origin, a dot for the reed-bed pixel at (0.05, 0.45) on the 0.8 ray, and a shaded wedge below the diagonal for water.",
          "caption": r"The model: every level curve of NDVI is a ray $N=kR$ from the origin, which is excluded. The rays crowd together near the origin."},
+ photo={"file": "w03-p3.jpg", "alt": "The Okavango Delta in Botswana photographed from the International Space Station", "credit": "NASA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:ISS-48_Okavango_Delta,_Botswana.jpg"},
 ),
  ],
 }

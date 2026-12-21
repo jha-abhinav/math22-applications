@@ -78,6 +78,7 @@ P(
  discussionSolution=r"They agree: the cap has height $h=R-\sqrt{R^2-250^2}\approx134.17$ m and $2\pi(300)(134.17)\approx252{,}900$ m². The integral gave $2\pi R\big(R-\sqrt{R^2-c^2}\big)$, and $R-\sqrt{R^2-c^2}$ is exactly the cap’s height, so the integral reproduces Archimedes’ formula.",
  figure={"file": "w10-p1", "alt": "Cross-section of the FAST reflector: an arc of the circle of radius 300 m from horizontal radius -250 to 250 m, 134 m deep, with the central 300 m-wide part highlighted and the sphere's center marked 300 m above the bottom; the flat disk it covers is shown as a horizontal line.",
          "caption": r"The model: the reflector as the bottom of a sphere of radius 300 m. The curved surface over the 500 m disk is 29% larger than the disk; over the central 300 m it is only 7% larger."},
+ photo={"file": "w10-p1.jpg", "alt": "The Five-hundred-meter Aperture Spherical radio Telescope (FAST) in Guizhou Province, China", "credit": "SCJiang", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:202508_FAST_(Five-hundred-meter_Aperture_Spherical_radio_Telescope).jpg"},
 ),
 P(
  title="Weighing Earth’s atmosphere",
@@ -135,6 +136,7 @@ P(
  discussionSolution=r"About 5.9 km. In the flat slab, the mass below height $s$ is a fraction $1-e^{-s/H}$, which equals $\tfrac12$ at $s=H\ln2\approx8.5\times0.693\approx5.89$ km. Curvature changes $(R+s)^2$ by less than 0.4% over the lowest 11 km, so it shifts the answer by only about 16 m, to 5.91 km.",
  figure={"file": "w10-p2", "alt": "Left: density against height from 0 to 40 km, an exponential decay from 1.217 kilograms per cubic meter, with 8.5 km marked where it has fallen by a factor e, and the region below 11 km shaded. Right: a wedge of a thin spherical shell with a small spherical box of sides d rho, rho d phi, and rho sin phi d theta.",
          "caption": r"The model: density $\delta_0e^{-s/H}$ against height (left; about 72% of the mass lies in the shaded part below 11 km), and the spherical volume element (right)."},
+ photo={"file": "w10-p2.jpg", "alt": "The Moon above Earth's limb and thin blue atmosphere, photographed from the International Space Station during Expedition 51", "credit": "NASA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:ISS-51_Moon,_Earth%27s_limb_and_the_thin_blue_atmosphere.jpg"},
 ),
 P(
  title="Seating Rome’s Colosseum",
@@ -192,6 +194,7 @@ P(
  discussionSolution="By never integrating over the ring directly. Each ellipse was handled with its own map, which turns it into the full disk $0\\le r\\le1$. Integrating over the outer ellipse and subtracting the integral over the arena gives the integral over the ring, because integrals add over regions that do not overlap.",
  figure={"file": "w10-p3", "alt": "Left: the unit disk in the (r, theta) description with a small polar box. Right: the outer ellipse, 189 by 156 m, and the inner arena ellipse, 87 by 55 m, with the seating ring between them shaded and the image of the small box drawn as a stretched curved box.",
          "caption": r"The model: the map $T(r,\theta)=(ar\cos\theta,\,br\sin\theta)$ stretches a disk onto an ellipse with Jacobian $abr$. Seating fills the ring between the arena and the outline."},
+ photo={"file": "w10-p3.jpg", "alt": "The Colosseum in Rome at dusk", "credit": "Diliff", "license": "CC BY-SA 2.5", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/", "page": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg"},
 ),
  ],
 }

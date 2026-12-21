@@ -75,6 +75,7 @@ P(
  discussionSolution=r"No. In both problems $V$ is (cross-sectional area)$\times L$, and for a cross-section of fixed shape the area is a constant times the square of the girth $G$: $A=G^2/16$ for a square ($G=4s$) and $A=G^2/(4\pi)$ for a circle ($G=\pi d$). So $V=kG^2L$ with $G+L=108$, and Lagrange’s condition $\nabla V=\lambda\nabla(G+L)$ reads $2kGL=\lambda$ and $kG^2=\lambda$. Hence $G=2L$ whatever the constant $k$ is: the best length is always one third of the allowance, and the shape decides only how much volume that length buys.",
  figure={"file": "w08-p1", "alt": "Left: a box with length L and a dashed loop around its thickest part labeled girth 2W + 2H, and the optimal 36 by 18 by 18 inch box. Right: in the (W, L) plane with W = H, the constraint line L + 4W = 108 and level curves of V = L W squared, with the tangent point at W = 18, L = 36.",
          "caption": r"The model: length and girth of a box (left). With $W=H$, the best box is where a level curve of $V=LW^2$ touches the constraint $L+4W=108$ (right)."},
+ photo={"file": "w08-p1.jpg", "alt": "A Grumman LLV mail truck used by the United States Postal Service", "credit": "IFCAR", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:USPS-Mail-Truck.jpg"},
 ),
 P(
  title="Chimborazo: the summit farthest from Earth’s center",
@@ -132,6 +133,7 @@ P(
  discussionSolution=r"Everest, by $8.849-6.268\approx2.58$ km. On a sphere every sea-level point is the same distance from the center, so only elevation above sea level counts. Chimborazo wins on the real Earth only because sea level at the equator is about 4.7 km farther out than at Everest’s latitude.",
  figure={"file": "w08-p2", "alt": "A meridian cross-section of an exaggerated flattened ellipse with a point near the equator and a point at 28 degrees, each with its outward normal at angle phi and a dashed line to the center, and parallel level lines of f = x cos phi + z sin phi with one touching the ellipse at the point.",
          "caption": r"The model (flattening exaggerated): the level line of $f=x\cos\varphi+z\sin\varphi$ that touches the ellipse picks the point whose normal points at latitude $\varphi$."},
+ photo={"file": "w08-p2.jpg", "alt": "The snow-covered volcano Chimborazo in Ecuador", "credit": "Bernard Gagnon", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Chimborazo_04.jpg"},
 ),
 P(
  title="Why is a drink can not as wide as it is tall?",
@@ -185,6 +187,7 @@ P(
  discussionSolution="Because at a constrained minimum the first-order change in cost along the constraint is zero, so moving away costs only a second-order amount. A 12% change in diameter costs about 1.5% more metal, so other goals, such as grip, stacking, and the price of the ends, can decide the shape at little cost.",
  figure={"file": "w08-p3", "alt": "Left: the constraint curve h = 330 over pi r squared in the (r, h) plane with level curves of the area 2 pi r squared plus 2 pi r h, touching at r = 3.75, h = 7.49, and the real can's point at r = 3.3. Right: the area of a 330 cubic-centimeter cylinder against its diameter, a flat-bottomed curve with its minimum at 7.49 cm and the 6.6 cm point only slightly higher.",
          "caption": r"The model: the constraint $\pi r^2h=330$ touches a level curve of the area at $h=2r$ (left); along the constraint the area is flat near its minimum (right)."},
+ photo={"file": "w08-p3.jpg", "alt": "A 330 ml aluminium can of Chang Classic beer", "credit": "Donarius", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Chang_Classic_Beer_330_ml_can.jpg"},
 ),
  ],
 }

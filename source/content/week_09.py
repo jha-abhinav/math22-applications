@@ -76,6 +76,7 @@ P(
  discussionSolution="Divide the plot into cells, count the stems in each, and divide each count by the cell’s area; that piecewise-constant density is a histogram of the stems. Its double integral over the plot is exactly the total count, 240,000, because integrating a constant over a cell gives density × area = count.",
  figure={"file": "w09-p1", "alt": "The 10 by 5 hectometer plot shaded by the model stem density, from about 3,800 stems per hectare at the west edge to 5,600 in the middle of the east edge, with contour lines, a vertical line dividing the two 25-hectare cells, and dots at the cell centers (2.5, 2.5) and (7.5, 2.5).",
          "caption": r"The model $\rho=3800+120x+96y(5-y)$ stems/ha over the 50 ha plot, with the two cells and midpoints used in (c)."},
+ photo={"file": "w09-p1.jpg", "alt": "Forest vegetation on Barro Colorado Island, Panama", "credit": "Katja Schulz", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "page": "https://commons.wikimedia.org/wiki/File:BCI_Forest_-_Flickr_-_treegrow.jpg"},
 ),
 P(
  title="How much of the Nile Delta lies near the sea?",
@@ -132,6 +133,7 @@ P(
  discussionSolution=r"Down, to about 20%. The bulge adds $\int_{-120}^{120}20\big(1-x^2/120^2\big)\,dx=3200$ km², so the total becomes 22,400 km². But the near-coast land is still a band reaching 20 km south of the coast, now below the arc, and the part of the old strip more than 20 km south of the new coast drops out. The band keeps nearly the same area, about 4,560 km² instead of 4,500 (a little more only because the triangle widens toward the coast), so the share falls from 23.4% to $4560/22400\approx20\%$. Adding land at the coast moves the coast; it does not thicken the coastal band.",
  figure={"file": "w09-p2", "alt": "The triangular model delta with its apex at Cairo at the origin and the coastline at y = 160 from x = -120 to 120; the strip from y = 140 to 160 is shaded, a horizontal slice of width 3y/2 is drawn, and dashed vertical lines at x = plus and minus 105 show where the type I description must be split.",
          "caption": r"The model: the delta as a triangle with the coast at $y=160$. The shaded strip lies within 20 km of the sea; in the type I order it splits at $|x|=105$."},
+ photo={"file": "w09-p2.jpg", "alt": "Egypt's Nile Delta and the Nile River photographed from the International Space Station in March 2025", "credit": "NASA Johnson Space Center", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Egypt%27s_Nile_Delta_region_(iss072e905240).jpg"},
 ),
 P(
  title="How much water does Crater Lake hold?",
@@ -187,6 +189,7 @@ P(
  discussionSolution=r"About $n=2.8$. Setting $\frac{n}{n+2}=\frac{18.6}{54\times0.592}\approx0.582$ gives $n\approx2.78$. As $n\to\infty$, $d\to D$ for every $r<R$: the bowl becomes a cylinder with vertical walls and a flat floor, holding $54\times0.592\approx32$ km³, far too much. The real lake lies in between.",
  figure={"file": "w09-p3", "alt": "Cross-sections of the two model bowls against distance from the center out to 4.15 km: the paraboloid curve from 592 m depth at the center rising gradually to 0 at the shore, and the steeper-walled cubic curve that stays deep longer and rises sharply near the shore; a thin polar box is sketched in an inset.",
          "caption": r"The model: depth profiles $d_1=D(1-r^2/R^2)$ and $d_2=D(1-r^3/R^3)$ with $D=592$ m and $R\approx4.15$ km. The steeper walls of $d_2$ hold more water."},
+ photo={"file": "w09-p3.jpg", "alt": "Crater Lake in Crater Lake National Park, Oregon, in October 2019", "credit": "King of Hearts", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Crater_Lake_October_2019_005.jpg"},
 ),
  ],
 }

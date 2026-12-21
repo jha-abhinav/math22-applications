@@ -79,6 +79,7 @@ P(
  discussionSolution="Only about two or three. A 1% measurement error in each dimension already allows an error of about 45 m³, so the volume is known to within roughly ±3%: about 1,490 ± 45 m³. The extra digits come from arithmetic, not from measurement.",
  figure={"file": "w05-p1", "alt": "Two panels. Left: a side view of a tapering trunk inside a dashed cylinder of the same base diameter and height, showing why the form factor is less than 1. Right: the surface V(d, h) near General Sherman's measurements drawn as level curves in the (d, h) plane, with the base point and the point (11.0, 85.0), and arrows showing the gradient pointing mostly in the d direction.",
          "caption": r"The model $V=F\frac{\pi}{4}d^2h$: the trunk holds about 18% of its bounding cylinder (left); near $(11.1,83.8)$ the level curves of $V$ are nearly straight and evenly spaced, the sign of a function close to its tangent plane (right)."},
+ photo={"file": "w05-p1.jpg", "alt": "The General Sherman Tree, a giant sequoia in Sequoia National Park, California", "credit": "m01229", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "page": "https://commons.wikimedia.org/wiki/File:The_General_Sherman_tree_-_Sequoia_National_Park_(33241877800).jpg"},
 ),
 P(
  title="Weighing gravity with Foucault’s pendulum",
@@ -133,6 +134,7 @@ P(
  discussionSolution=r"Neither change alone halves it, because the bound is a sum of two contributions: $0.746\%$ from the length and $0.606\%$ from the period. Halving the length error gives $0.373\%+0.606\%\approx0.98\%$, and halving the timing error gives $0.746\%+0.303\%\approx1.05\%$. So the length is the slightly better single target here, even though each percent of timing error counts double: the length’s relative error is larger to begin with. To halve the total you must improve both. Timing many swings and dividing by their number is a practical way to shrink the period error.",
  figure={"file": "w05-p2", "alt": "Level curves of g = 4 pi squared L over T squared in the (L, T) plane near L = 67 m and T = 16.5 s, labeled from 9.6 to 9.9 meters per second squared, with the published point, the point at T = 16.42 s, and a small rectangle of width 1 m and height 0.1 s around the published point showing the measurement uncertainty.",
          "caption": r"The model $g(L,T)=4\pi^2L/T^2$ near the published values: the uncertainty box ($\pm0.5$ m, $\pm0.05$ s) spans level curves from about 9.6 to 9.85 m/s²."},
+ photo={"file": "w05-p2.jpg", "alt": "The Foucault pendulum inside the Panthéon in Paris", "credit": "Guillaume Baviere", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Foucault_pendulum_at_Panth%C3%A9on_de_Paris_(26126608674).jpg"},
 ),
 P(
  title="Following a weather balloon up through the air",
@@ -188,6 +190,7 @@ P(
  discussionSolution=r"It speeds up. In the model, $\dfrac{dV}{dt}=V\cdot\dfrac{300(0.00649)(5.256-1)}{T+273.1}$, because $\frac{1}{p}\frac{dp}{dt}=-\frac{300(0.00649)(5.256)}{T+273.1}$. Both factors grow on the way up: $V$ keeps increasing, and the absolute temperature $T+273.1$ in the denominator keeps decreasing. So the balloon expands faster and faster.",
  figure={"file": "w05-p3", "alt": "Left: a tree diagram with V at the top branching to T and p, p also depending on T, T depending on h, and h on t, each edge labeled with its derivative. Right: the model balloon's volume relative to its release volume against altitude from 0 to 11 km, rising from 1 to about 3.4, with the slope at release marked.",
          "caption": r"The chain $t\to h\to(T,p)\to V$ (left) and the model balloon’s relative volume $V/V_0$ in the troposphere (right)."},
+ photo={"file": "w05-p3.jpg", "alt": "Crews inflate a weather balloon with helium before launch at the Mishawaka Pilots Club in Elkhart, Indiana", "credit": "Indiana University South Bend", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "page": "https://commons.wikimedia.org/wiki/File:2024-07-02_Weather_Balloon_Launch_019.jpg"},
 ),
  ],
 }

@@ -75,6 +75,7 @@ P(
  discussionSolution=r"Two headings, each about $62^\circ$ to either side of straight uphill. $D_{\mathbf u}h=|\nabla h|\cos\theta=300$ gives $\cos\theta=300/633.75\approx0.473$, so $\theta\approx61.7^\circ$ from the direction of $\nabla h$, on either side. Zigzagging tracks use exactly this idea to keep a steady, gentler climb.",
  figure={"file": "w06-p1", "alt": "Contour map of the model mountain: concentric circles at 600, 1,000, 1,500, 2,000, and 2,400 meters around the summit, with the lodge at (1, 2) km, the gradient arrow pointing from the lodge toward the summit, a westward heading arrow, and a dashed line along the contour through the lodge.",
          "caption": r"The model $h=400+2118e^{-(x^2+y^2)/8}$: at the lodge, $\nabla h$ points toward the summit, perpendicular to the contour; heading west still climbs."},
+ photo={"file": "w06-p1.jpg", "alt": "Taranaki Maunga in New Zealand, partially covered by clouds", "credit": "AquaCobalt", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Taranaki_Maunga_partially_covered_by_clouds.jpg"},
 ),
 P(
  title="The deepest low ever measured: Typhoon Tip",
@@ -132,6 +133,7 @@ P(
  discussionSolution=r"About 95 m/s, roughly 340 km/h. With $r=50{,}000$ m and $|\nabla p|/\rho\approx0.179$ m/s², $v=\sqrt{50{,}000\times0.179}\approx94.6$ m/s. This balance between the pressure push and the turning of circular motion is called cyclostrophic balance. It leaves out Earth’s rotation, but at $16.7^\circ$ N the Coriolis acceleration is only $2\Omega\sin(16.7^\circ)\,v\approx2(7.29\times10^{-5})(0.287)(94.6)\approx0.004$ m/s², about 2% of the push, so the estimate stands. It also leaves out friction with the sea, which slows real surface winds.",
  figure={"file": "w06-p2", "alt": "Left: circular isobars of the model storm from 880 to 1000 hPa around the eye at the origin, the ship at (40, 30) km, the gradient arrow pointing away from the eye, and a westward heading arrow. Right: pressure against distance from the eye, a bowl from 870 hPa rising to about 1010 hPa, with the tangent at 50 km.",
          "caption": r"The model $p=1010-140e^{-(x^2+y^2)/2500}$: isobars and $\nabla p$ at the ship (left), and the pressure bowl with its slope at 50 km (right)."},
+ photo={"file": "w06-p2.jpg", "alt": "Satellite image of Typhoon Tip nearing its record peak intensity on 12 October 1979", "credit": "NOAA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Tip_1979-10-12_0000Z.png"},
 ),
 P(
  title="How a swimming bacterium feels a temperature gradient",
@@ -185,6 +187,7 @@ P(
  discussionSolution=r"From one run it learns only the component of $\nabla T$ along its own direction of motion, $\nabla T\cdot\mathbf v/|\mathbf v|$, scaled by its speed. A run along the isotherm feels nothing even in a steep gradient. By swimming in different directions over time, a cell samples different components, which is enough to bias its motion up or down the gradient.",
  figure={"file": "w06-p3", "alt": "The chamber near the cell: isotherm curves at 29, 30, and 31 degrees opening to the left, the cell at (1.5, 1) mm, the gradient arrow (2, 0.6), the velocity arrow at 60 degrees, and a dashed segment along the isotherm through the cell where the felt change is zero.",
          "caption": r"The model $T=27+2x+0.3y^2$: isotherms, $\nabla T$, and a swimming direction $\mathbf v$ at the cell. The felt rate is $\nabla T\cdot\mathbf v$."},
+ photo={"file": "w06-p3.jpg", "alt": "Scanning electron micrograph of Escherichia coli bacteria", "credit": "NIAID", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:E._coli_Bacteria_(7316101966).jpg"},
 ),
  ],
 }
