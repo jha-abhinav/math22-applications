@@ -74,6 +74,7 @@ P(
  discussionSolution=r"Because $E$ is a quadratic polynomial in $(m,b)$, its second-order Taylor expansion about the critical point $(m_0,b_0)$ is exact: $E(m_0+u,\,b_0+v)=E(m_0,b_0)+\tfrac12\big(E_{mm}u^2+2E_{mb}uv+E_{bb}v^2\big)$, with no first-order terms because $\nabla E=\mathbf 0$ there. Completing the square shows that the bracket is positive for every $(u,v)\neq(0,0)$ when $E_{mm}>0$ and $D=E_{mm}E_{bb}-E_{mb}^2>0$, as here ($1500>0$, $D=5000$). So every other line has a strictly larger squared error: the graph of $E$ is an upward-opening bowl with one lowest point.",
  figure={"file": "w07-p1", "alt": "Left: the five global CO2 values from 2000 to 2020 with the least-squares line, its vertical misses drawn as short segments, and the 2023 value above the extended line. Right: level curves of the squared error E(m, b), nested ellipses around the minimum at m = 2.15, b = 368.2.",
          "caption": r"The model: the least-squares line through NOAA’s global means (left), and the level curves of $E(m,b)$, a bowl with one critical point (right)."},
+ photo={"file": "w07-p1.jpg", "alt": "The NOAA Mauna Loa Observatory on the north flank of Mauna Loa, Hawaiʻi", "credit": "Christine Smith / NOAA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:NOAA_Mauna_Loa_Observatory.png"},
 ),
 P(
  title="The saddle between Mauna Kea and Mauna Loa",
@@ -130,6 +131,7 @@ P(
  discussionSolution=r"Yes. For $g$, the traces $y=0$ and $x=0$ are $-x^2$ and $-y^2$, both maxima at 0, yet $g_{xx}g_{yy}-g_{xy}^2=(-2)(-2)-4^2=-12<0$, so the origin is a saddle: along the diagonal $y=x$, $g=2x^2$ has a minimum. That is why the test needs $f_{xy}$, not only the two traces.",
  figure={"file": "w07-p2", "alt": "Contour map of the model land: two peaks at (-1, 0) and (1, 0) with closed contours, a saddle at the origin where figure-eight contours cross, the road crossing the saddle vertically, and the ridge line y = 0 with the steepest points at x = plus and minus 0.577 marked.",
          "caption": r"The model $f=2.021+2.186(2x^2-x^4)-1.5y^2$ (km): two summits and the saddle between them. The road crosses the saddle; the ridge is steepest at $x=\pm1/\sqrt3$."},
+ photo={"file": "w07-p2.jpg", "alt": "View of Mauna Kea from Hawaii State Route 200 (Saddle Road) in the Hamakua District of Hawaiʻi County", "credit": "Famartin", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:2021-10-09_08_49_42_View_of_Mauna_Kea_from_Hawaii_State_Route_200_(Saddle_Road)_just_west_of_Mauna_Kea_State_Recreation_Area_in_Hamakua_District,_Hawaii_County,_Hawaii.jpg"},
 ),
 P(
  title="Shaping the California Aqueduct",
@@ -186,6 +188,7 @@ P(
  discussionSolution=r"Because other constraints matter too (the depth controls velocity and capacity, and wider bottoms are easier to build and maintain), and because $P$ is flat near its minimum. At a minimum the first derivatives vanish, so moving a distance $\delta$ away changes $P$ only by an amount proportional to $\delta^2$: moving the depth from 34.8 ft to 30 ft costs only 1.9 ft of perimeter.",
  figure={"file": "w07-p3", "alt": "Left: the trapezoidal channel with bottom width w, depth y, side slope m to 1, and a side of length y times the square root of 1 plus m squared. Right: level curves of the wetted perimeter P over the design rectangle from depth 25 to 35 ft and side slope 2 to 2.4, with the minimum on the bottom edge at depth 34.8 and the maximum at the corner (25, 2.4), and the typical section at (30, 2).",
          "caption": r"The model: the trapezoidal section (left) and level curves of $P(y,m)$ on the design region $R$ (right), with the absolute minimum, the absolute maximum, and the typical section."},
+ photo={"file": "w07-p3.jpg", "alt": "Aerial photograph of the California Aqueduct at its crossing with Interstate 205", "credit": "Ikluft", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Kluft-Photo-Aerial-I205-California-Aqueduct-Img_0038.jpg"},
 ),
  ],
 }

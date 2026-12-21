@@ -81,6 +81,7 @@ P(
  discussionSolution=r"About $47.7^\circ$. A level floor is perpendicular to vertical, so the cabin turns by the angle between the level direction $\mathbf i$ and the track direction $\mathbf u$: $\cos\theta=\mathbf i\cdot\mathbf u=1/\sqrt{2.21}\approx0.6727$, so $\theta=\arctan(1.1)\approx47.7^\circ$.",
  figure={"file": "w02-p1", "alt": "Side view of the ride: a straight chord from the valley station at the origin to the mountain station 1,573 m across and 744 m up, at an angle theta to the horizontal; an inset of the steepest section shows the unit vector u at 47.7 degrees and the weight W split into a part along the track and a part perpendicular to it.",
          "caption": r"The model: the chord $\mathbf d$ of the whole ride and, on the steepest section, the unit vector $\mathbf u$ and the weight $\mathbf W$ split along and across the track. The profile is schematic."},
+ photo={"file": "w02-p1.jpg", "alt": "The new Stoosbahn funicular on its steep track between Schwyz and Stoos, Switzerland", "credit": "Nix-dorf", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Neue_Stoosbahn.jpg"},
 ),
 P(
  title="Catching the solstice sun on a Santa Cruz roof",
@@ -140,6 +141,7 @@ P(
  discussionSolution=r"Less. In December the noon sun is only $29.6^\circ$ above the horizon, $60.4^\circ$ from overhead, so the angle of incidence becomes about $60.4^\circ-24.0^\circ=36.4^\circ$ and $\cos\theta\approx0.80$ instead of 0.98. A panel tilted about $60^\circ$ toward the south would face the December noon sun squarely; fixed panels use an in-between tilt to do reasonably well all year.",
  figure={"file": "w02-p2", "alt": "A 3D sketch of the tilted rectangular panel with corners P, Q, and R, the edge vectors PQ along the top and PR down the slope toward the south, the upward normal N, and the unit vector s pointing toward the noon sun high in the southern sky, with the angle of incidence theta between N and s.",
          "caption": r"The model: edge vectors from $P$, the normal $\mathbf N=\overrightarrow{PR}\times\overrightarrow{PQ}$, and the noon sun direction $\mathbf s$ on the June solstice. Lengths are in meters."},
+ photo={"file": "w02-p2.jpg", "alt": "Rooftop solar panels on a house in Los Angeles, California", "credit": "Downtowngal", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:527_N_Gramercy_Solar_panels_on_roof.jpg"},
 ),
 P(
  title="Where can the space station fly overhead?",
@@ -198,6 +200,7 @@ P(
  discussionSolution=r"Because an orbital plane must pass through Earth’s center, and at launch it must also contain the launch site. By part (b), the site lies in a plane of inclination $i$ only if $\sin\lambda=\tan\varphi/\tan i\le1$, that is, only if $i\ge\varphi$. The smallest inclination reachable directly is the site’s own latitude, reached by launching due east; lower inclinations need extra maneuvers in orbit.",
  figure={"file": "w02-p3", "alt": "Earth as a circle seen edge-on with the equatorial plane as a horizontal line and the orbital plane as a line through the center tilted 51.6 degrees, its unit normal n perpendicular to it, and Baikonur on the surface at latitude 45.6 degrees with a dashed segment showing its distance to the orbital plane.",
          "caption": r"The model, seen along the $x$-axis: the orbital plane through Earth’s center, its normal $\mathbf n$, and a place on the surface with its distance $|\mathbf p\cdot\mathbf n|$ to the plane. Not to scale."},
+ photo={"file": "w02-p3.jpg", "alt": "The Soyuz TMA-03M spacecraft rolled out by train to the launch pad at Baikonur Cosmodrome, Kazakhstan", "credit": "Carla Cioffi / NASA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Soyuz_TMA-03M_rollout_in_Baikonur_03.jpg"},
 ),
  ],
 }

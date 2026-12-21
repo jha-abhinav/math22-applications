@@ -2,7 +2,7 @@
 
 Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Available under the [MIT License](LICENSE); bundled MathJax and MathLive keep their own licenses (listed in `LICENSE`). A companion to [Around the World in 80 Integrals](https://jha-abhinav.github.io/math23b-applications/) (Math 23B), built with the same design and code by following its [`PLAYBOOK_FOR_A_NEW_COURSE.md`](PLAYBOOK_FOR_A_NEW_COURSE.md).
 
-A self-contained practice website for UCSC Math 22, *Introduction to Calculus of Several Variables*, Weeks 2–10: 27 problems, 81 final-answer checks, two hints per part, complete solutions, discussion prompts, one model figure per problem, and worksheet and solution PDFs for every week. All pages, the bundled MathJax and MathLive, figures, CSV data, and PDFs are local files; there are no external fonts, scripts, API calls, accounts, or analytics.
+A self-contained practice website for UCSC Math 22, *Introduction to Calculus of Several Variables*, Weeks 2–10: 27 problems, 81 final-answer checks, two hints per part, complete solutions, discussion prompts, one model figure and one place photograph per problem, and worksheet and solution PDFs for every week. All pages, the bundled MathJax and MathLive, figures, photographs, CSV data, and PDFs are local files; there are no external fonts, scripts, API calls, accounts, or analytics.
 
 | Week | Topic | Problems |
 |---|---|---|
@@ -53,6 +53,10 @@ python3 tests/validate_site.py && node tests/checker.test.cjs && python3 tests/b
 
 Requirements for rebuilding: Python 3 with SymPy, NumPy, Matplotlib; XeLaTeX with fontspec, tcolorbox, enumitem, booktabs, xurl; DejaVu fonts; Node.js; Chrome or Chromium for the browser check. The finished site needs none of these.
 
+## Photographs and credits
+
+Each problem card carries one photograph of its place or subject above the problem text, with a caption giving the photographer or agency, the license, and a link to the Wikimedia Commons file page. All photographs are public domain or under CC0, CC BY, or CC BY-SA; they keep their own licenses and are not covered by the MIT License of this site. The 27 images live in `dist/assets/photos/<problem-id>.jpg` (resized to at most 1000 px on the long side), and each problem's `photo` entry in `source/content/week_*.py` holds the file name, alt text, credit, license, license URL, and Commons page. The same credits are listed on the [Data & sources](dist/sources.html) page under “Image credits”. To replace a photograph, update that `photo` entry, drop the new JPEG into `dist/assets/photos/` under the same file name, and run `python3 source/build.py` and the validators.
+
 ## Not included (compared with the Math 23B site)
 
-Photographs, YouTube video cards, picture hints, and whiteboard-kit images were not made for this first version: the build environment could not download images or confirm videos. The code paths for videos are still in `app.js`, and the playbook explains how to add them.
+YouTube video cards, picture hints, and whiteboard-kit images were not made for this version. The code paths for videos are still in `app.js`, and the playbook explains how to add them.

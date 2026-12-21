@@ -22,6 +22,14 @@ for p in problems:
     assert 3 <= len(p['work']) <= 6, (p['id'], 'checklist length')
     assert p['solution'] and p['reflection'] and p['discussionSolution'] and p['model'], p['id']
     assert (DIST / 'assets/figures' / (p['figure']['file'] + '.svg')).is_file() and p['figure']['alt'], (p['id'], 'figure')
+    ph = p.get('photo') or {}
+    assert all(ph.get(k) for k in ('file', 'alt', 'credit', 'license', 'page')) and 'licenseUrl' in ph, (p['id'], 'photo metadata')
+    assert ph['license'] in {'Public domain', 'CC0', 'CC BY 2.0', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 2.5', 'CC BY-SA 3.0', 'CC BY-SA 4.0'}, (p['id'], 'photo license', ph['license'])
+    assert ph['page'].startswith('https://commons.wikimedia.org/wiki/File:'), (p['id'], 'photo source page')
+    assert (ph['licenseUrl'].startswith('https://creativecommons.org/') if ph['license'] != 'Public domain' else not ph['licenseUrl']), (p['id'], 'photo license URL')
+    assert ph['file'] == p['id'] + '.jpg', (p['id'], 'photo file name')
+    photo_path = DIST / 'assets/photos' / ph['file']
+    assert photo_path.is_file() and photo_path.stat().st_size > 1000 and photo_path.read_bytes().startswith(b'\xff\xd8'), (p['id'], 'photo file')
     n_words = len(re.sub(r'\$[^$]*\$', 'x', p['context']).split()); assert 60 <= n_words <= 140, (p['id'], 'context words', n_words)
     for q in p['questions']:
         if q['kind'] == 'choice': assert 0 <= int(q['expected']) < len(q['options'])
@@ -44,6 +52,7 @@ for path in DIST.glob('*.html'):
     assert all(image.get('alt') for image in parser.images), (path, 'missing alt')
     assert '<iframe' not in path.read_text(), (path, 'external embed')
 assert len(pages) == 12, (len(pages), 'expected home, sources, acknowledgements, and nine weeks')
+assert len(list((DIST / 'assets/photos').glob('*.jpg'))) == len(problems), 'photo files'
 links = 0
 for filename, page in pages.items():
     for link in page.links:
@@ -64,12 +73,14 @@ for week in data['weeks']:
     assert len(page.solutions) == 3 and page.discussions == 3
     html = (DIST / f'week-{n:02d}.html').read_text(encoding='utf-8')
     assert 'class="week-idea"' in html and 'Key facts' in html, (n, 'week overview')
+    assert html.count('class="problem-photo"') == 3, (n, 'problem photos')
     ow = len(re.sub(r'\$[^$]*\$', 'x', week['overview']).split()); assert 100 <= ow <= 180, (n, 'overview words', ow)
     for suffix in ('', '_solutions'):
         pdf = DIST / 'downloads' / f'application_worksheet_week_{n:02d}{suffix}.pdf'
         assert pdf.read_bytes().startswith(b'%PDF-'), pdf
 for key in data['sources']: assert (DIST / 'downloads/data' / f'{key}.csv').is_file()
 assert (DIST / '.nojekyll').exists() and (DIST / 'LICENSE.txt').is_file()
+assert 'image-credits' in pages['sources.html'].ids and (DIST / 'sources.html').read_text().count('Resized for this site.') == len(problems), 'image credits'
 for file in DIST.rglob('*'): assert not file.is_symlink(), file
 MJ = DIST / 'assets/vendor/mathjax'; manifest = json.loads((MJ / 'manifest.json').read_text())
 for name, size in manifest['files'].items(): assert (MJ / name).is_file() and (MJ / name).stat().st_size == size, ('MathJax bundle', name)
@@ -79,4 +90,4 @@ assert not re.search(r'https?:|//[a-z]', config), 'MathJax must stay self-hosted
 ML = DIST / 'assets/vendor/mathlive'
 assert (ML / 'mathlive.min.js').is_file() and (ML / 'LICENSE.txt').is_file() and len(list((ML / 'fonts').glob('*.woff2'))) >= 19, 'MathLive bundle'
 assert 'math22-several-variables-v1' in (DIST / 'assets/app.js').read_text(), 'storage key must differ from the Math 23B site (same github.io origin)'
-print(f"PASS: 12 pages, 27 problems, 81 forms, 27 discussions, 18 PDF downloads, {len(data['sources'])} CSV datasets, {links} local links/assets, and GitHub project-subpath compatibility.")
+print(f"PASS: 12 pages, 27 problems, 27 photos, 81 forms, 27 discussions, 18 PDF downloads, {len(data['sources'])} CSV datasets, {links} local links/assets, and GitHub project-subpath compatibility.")

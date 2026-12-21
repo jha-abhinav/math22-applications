@@ -179,13 +179,19 @@ def question_html(q):
           f'<div class="hint-panel" id="hints-{qid}" hidden><p class="hint-label">A step in the right direction</p><ol data-hints-list="{qid}"></ol></div></section>')
     return h
 
+def photo_html(p):
+    ph = p["photo"]
+    lic = (f'<a href="{attr(ph["licenseUrl"])}">{esc(ph["license"])}</a>' if ph["licenseUrl"] else esc(ph["license"]))
+    return (f'<figure class="problem-photo"><img src="assets/photos/{attr(ph["file"])}" alt="{attr(ph["alt"])}" loading="lazy">'
+            f'<figcaption>Photo: {esc(ph["credit"])} · {lic} · <a href="{attr(ph["page"])}">Wikimedia Commons</a></figcaption></figure>')
+
 def problem_html(p, i):
     ms = p["modelSpec"]
     src_links = " · ".join(f'<a href="#source-{k}">{esc(SOURCES[k]["title"])}</a>' for k in p["sources"])
     lis = lambda xs: "".join(f"<li>{rich(x)}</li>" for x in xs)
     h = (f'<article class="problem-card" id="{p["id"]}"><div class="problem-heading"><span class="eyebrow">Problem {i:02d} · {esc(p["region"])}</span>'
          f'<span class="tag ">Core</span></div><h2>{esc(p["title"])}</h2><p class="eyebrow place-line">{esc(p["place"])}</p>'
-         f'<div class="problem-context">{rich(p["context"])}</div>'
+         f'{photo_html(p)}<div class="problem-context">{rich(p["context"])}</div>'
          f'<section class="model-panel" aria-label="Building the model"><h3 class="model-title">Building the model</h3><div class="model-grid">'
          f'<div class="model-step model-data"><h4><span aria-hidden="true">1</span>From the real world</h4><ul>{lis(ms["data"])}</ul><p class="source-links">Source: {src_links}</p></div>'
          f'<div class="model-step model-assume"><h4><span aria-hidden="true">2</span>We assume</h4><ul>{lis(ms["assume"])}</ul></div>'
@@ -257,6 +263,17 @@ def index_page():
           f'<div><span>03</span><h3>Check and reflect</h3><p>Check each final answer, compare with the worked solution, and discuss what the model leaves out.</p></div></section></main>')
     return h + FOOT
 
+def image_credits_html():
+    items = []
+    for w in DATA["weeks"]:
+        for p in w["problems"]:
+            ph = p["photo"]
+            lic = f'<a href="{attr(ph["licenseUrl"])}">{esc(ph["license"])}</a>' if ph["licenseUrl"] else esc(ph["license"])
+            items.append(f'<li>Week {w["week"]}, {esc(p["title"])}: {esc(ph["credit"])}, {lic}, <a href="{attr(ph["page"])}">Wikimedia Commons</a>. Resized for this site.</li>')
+    return ('<section class="source-card" id="image-credits"><h2>Image credits</h2>'
+            '<p>Photographs are openly licensed or public domain. Model diagrams are drawn from the problem equations for this collection.</p>'
+            f'<ul>{"".join(items)}</ul></section>')
+
 def sources_page():
     h = head(f"Data and sources · {TITLE}")
     h += ('<main id="main" class="sources-main"><p class="eyebrow">Evidence before equations</p><h1>Data with a clear provenance.</h1>'
@@ -268,6 +285,7 @@ def sources_page():
           '<div class="conversion-note"><h2>Shared conversions</h2><p>1 ft = 0.3048 m · 1 in = 2.54 cm · 1 atm = 101 325 Pa = 1.01325 bar · 1 hPa = 100 Pa · 1 km³ = 10¹² L · 1 ha = 10,000 m²</p>'
           '<p>Problems use local Cartesian coordinates in the stated units. The answer checker grades the stated model, not a real-world forecast.</p></div>')
     h += "".join(source_card(k) for k in sorted(SOURCES, key=lambda k: SOURCES[k]["title"].lower()))
+    h += image_credits_html()
     h += ('<section class="source-card"><h2>How the tools work</h2><p>The answer checker evaluates expressions numerically in the browser (no network requests): equivalent forms such as 3/2 and 1.5 pass, '
           'decimals are checked to two decimal places unless a part names another precision, and vector components are checked one by one. Hints are written by hand, not generated. Progress is stored only in this browser’s local storage.</p></section></main>')
     return h + FOOT
@@ -295,9 +313,11 @@ def ack_page():
           f'<section class="source-card"><h2>How the problems are written</h2><p>Each problem tells a short story, separates published data from assumptions, starts the group work with a sketch and a prediction, and ends by checking the answer against reality. '
           f'This approach, and the code of this site, come from the Math 23B collection below.</p><ul class="ack-list">{lis}</ul></section>'
           f'<section class="source-card"><h2>Data</h2><p>Every published value is credited on its problem and on the <a href="sources.html">Data &amp; sources</a> page.</p><ul class="ack-list">{src}</ul></section>'
+          '<section class="source-card"><h2>Photographs</h2><p>27 photographs come from Wikimedia Commons under public-domain or Creative Commons licenses. Each is credited under its problem and in the <a href="sources.html#image-credits">image credits</a>. Thank you to the photographers, and to NASA, NOAA, and the other public agencies that release their images freely.</p></section>'
           '<section class="source-card"><h2>Software</h2><ul class="ack-list"><li><a href="https://www.mathjax.org/">MathJax 3</a> <span class="ack-who">· Apache License 2.0</span><br><span class="ack-what">Typesets every formula, from a bundled local copy.</span></li>'
           '<li><a href="https://github.com/arnog/mathlive">MathLive</a> <span class="ack-who">· Arno Gourdol · MIT License</span><br><span class="ack-what">The visual math editor in each answer box.</span></li>'
           '<li><a href="https://www.naturalearthdata.com/">Natural Earth</a> <span class="ack-who">· Public domain</span><br><span class="ack-what">Land outlines for the home-page map.</span></li>'
+          '<li><a href="https://commons.wikimedia.org/">Wikimedia Commons</a> <span class="ack-who">· The Wikimedia Foundation and the individual photographers credited on the sources page</span><br><span class="ack-what">Openly licensed and public-domain photographs.</span></li>'
           '<li><a href="https://www.sympy.org/">Python, SymPy, NumPy, and Matplotlib</a> <span class="ack-who">· Their open-source communities</span><br><span class="ack-what">Independent derivation of every checked answer and every model figure.</span></li>'
           '<li><a href="https://www.tug.org/texlive/">LaTeX (TeX Live, XeLaTeX)</a> <span class="ack-who">· Its authors and maintainers</span><br><span class="ack-what">The worksheet and solution PDFs.</span></li>'
           '<li><a href="https://pages.github.com/">GitHub Pages</a> <span class="ack-who">· GitHub</span><br><span class="ack-what">Hosting.</span></li></ul></section>'
