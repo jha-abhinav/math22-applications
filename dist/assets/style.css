@@ -24,8 +24,8 @@
 .model-math{background:#f3f8f4;border-color:#c9dccd}
 .model-math h4 span{background:var(--teal)}
 .model-step .source-links{font-size:11.5px;color:var(--muted);margin:10px 0 0}
-.model-figure{margin:16px auto 0;max-width:620px}
-.model-figure img{display:block;width:auto;max-width:100%;height:auto;max-height:430px;margin:0 auto;background:var(--white);border-radius:5px}
+.model-figure{margin:16px auto 0;max-width:720px}
+.model-figure img{display:block;width:auto;max-width:100%;height:auto;max-height:500px;margin:0 auto;background:var(--white);border-radius:5px}
 .model-figure figcaption{font-size:12px;text-align:center;color:var(--muted);margin-top:6px}
 @media(max-width:900px){.model-grid{grid-template-columns:minmax(0,1fr)}.problem-photo img{height:220px}.model-panel{padding:14px}}
 /* Visual math editor (MathLive) in answer boxes. */
