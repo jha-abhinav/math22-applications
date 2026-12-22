@@ -52,7 +52,7 @@ The site is built to WCAG 2.1, Level AA, the standard in the rule on web accessi
 - `spoken()` in `source/build.py` turns the short formulas in headings, options, and labels into words. Add a word to its table if a new label uses a new symbol; the browser check fails on names that still contain TeX.
 - In a figure, keep the colors at the top of `source/make_figures.py`, which have at least 4.5:1 contrast on white, and give lines that differ in color different dashes or a label. Every figure and photograph needs `alt` text that says what it shows.
 - The PDFs are tagged. `source/build_pdfs.py` gives every heading, paragraph, list, table, link, figure, and formula its tag, and `tests/check_pdfs.py` reads each file by its tags and compares it with the course text, in order. Formulas are read from `source/speech.json`. If the PDF build reports a formula without words, run `npm install --prefix source && node source/speak_math.mjs`, and look at what it wrote.
-- That check covers only part of PDF/UA. For a formal statement of conformance, run veraPDF or PAC on the files as well.
+- All 18 PDFs pass the PDF/UA-1 validation of [veraPDF](https://verapdf.org) 1.30.4. `tests/check_pdfs.py` runs it too wherever the command `verapdf` is installed, or `VERAPDF` holds its path. GitHub runs the first part only. A validator cannot judge whether the words for a figure or a formula are good; a person has to.
 - A script cannot judge everything. Before a term starts, have someone use a page with a screen reader (NVDA or VoiceOver).
 
 ## Source and rebuild
