@@ -342,22 +342,39 @@ D["w08-p3-s5a"] = [known["w08-p3-c"]]; D["w08-p3-s5b"] = 1
 
 # ---------------------------------------------------------------- Week 9
 rho = 3800 + 120 * x + 96 * y * (5 - y)
-D["w09-p1-a"] = integrate(rho, (y, 0, 5), (x, 0, 10))
-assert integrate(rho, (x, 0, 10), (y, 0, 5)) == D["w09-p1-a"] == 240000  # Fubini; census total
-D["w09-p1-b"] = integrate(rho, (y, 0, 5), (x, 5, 10)) / 25
-D["w09-p1-c"] = 25 * (rho.subs({x: Q(5, 2), y: Q(5, 2)}) + rho.subs({x: Q(15, 2), y: Q(5, 2)}))
+known["w09-p1-a"] = integrate(rho, (y, 0, 5), (x, 0, 10))
+assert integrate(rho, (x, 0, 10), (y, 0, 5)) == known["w09-p1-a"] == 240000  # Fubini; census total
+known["w09-p1-b"] = integrate(rho, (y, 0, 5), (x, 5, 10)) / 25
+known["w09-p1-c"] = 25 * (rho.subs({x: Q(5, 2), y: Q(5, 2)}) + rho.subs({x: Q(15, 2), y: Q(5, 2)}))
 Ad = integrate(integrate(1, (x, -Q(3, 4) * y, Q(3, 4) * y)), (y, 0, 160))
 assert Ad == 2 * integrate(160 - Q(4, 3) * x, (x, 0, 120))
-D["w09-p2-a"] = Ad
+known["w09-p2-a"] = Ad
 near = integrate(integrate(1, (x, -Q(3, 4) * y, Q(3, 4) * y)), (y, 140, 160))
 assert near == 2 * (integrate(20, (x, 0, 105)) + integrate(160 - Q(4, 3) * x, (x, 105, 120)))
-D["w09-p2-b"] = near
-D["w09-p2-c"] = integrate(integrate(160 - y, (x, -Q(3, 4) * y, Q(3, 4) * y)), (y, 0, 160)) / Ad
+known["w09-p2-b"] = near
+known["w09-p2-c"] = integrate(integrate(160 - y, (x, -Q(3, 4) * y, Q(3, 4) * y)), (y, 0, 160)) / Ad
 Rl = sqrt(54 / pi); Dl = Q(592, 1000)
-D["w09-p3-a"] = integrate(integrate(Dl * (1 - r**2 / Rl**2) * r, (r, 0, Rl)), (th, 0, 2 * pi))
-D["w09-p3-b"] = 1000 * D["w09-p3-a"] / 54
-D["w09-p3-c"] = integrate(integrate(Dl * (1 - r**3 / Rl**3) * r, (r, 0, Rl)), (th, 0, 2 * pi))
-assert abs(N(D["w09-p3-c"]) - 18.6) / 18.6 < 0.05 and abs(N(D["w09-p3-a"]) - 18.6) / 18.6 > 0.1
+known["w09-p3-a"] = integrate(integrate(Dl * (1 - r**2 / Rl**2) * r, (r, 0, Rl)), (th, 0, 2 * pi))
+known["w09-p3-b"] = 1000 * known["w09-p3-a"] / 54
+known["w09-p3-c"] = integrate(integrate(Dl * (1 - r**3 / Rl**3) * r, (r, 0, Rl)), (th, 0, 2 * pi))
+assert abs(N(known["w09-p3-c"]) - 18.6) / 18.6 < 0.05 and abs(N(known["w09-p3-a"]) - 18.6) / 18.6 > 0.1
+# -- steps, week 9
+r9 = lambda a_, b_: rho.subs({x: a_, y: b_})
+D["w09-p1-s1"] = [r9(Q(5, 2), Q(5, 2)), r9(Q(15, 2), Q(5, 2)), known["w09-p1-c"]]
+D["w09-p1-s2"] = [integrate(rho, (y, 0, 5))]
+D["w09-p1-s3"] = [known["w09-p1-a"], known["w09-p1-a"]/50]
+hump = 96*y*(5 - y); assert hump.subs(y, Q(5, 2)) == 600 and integrate(hump, (y, 0, 5))/5 == 400 and known["w09-p1-c"] - known["w09-p1-a"] == 200*50
+D["w09-p1-s4"] = 2
+D["w09-p1-s5"] = [known["w09-p1-b"]]
+D["w09-p2-s1"] = [Ad]
+D["w09-p2-s2a"] = [near, 100*near/Ad]; D["w09-p2-s2b"] = 1
+D["w09-p2-s3"] = [solve(Q(4, 3)*x - 140, x)[0], 160 - Q(4, 3)*110]; assert integrate(160 - Q(4, 3)*x, (x, 105, 120)) == 150
+D["w09-p2-s4a"] = [known["w09-p2-c"]]; D["w09-p2-s4b"] = 2; assert known["w09-p2-c"]*Ad == 1024000
+D["w09-p3-s1a"] = [Rl, 2]; D["w09-p3-s1b"] = 1
+D["w09-p3-s2"] = [known["w09-p3-a"], known["w09-p3-b"]]
+D["w09-p3-s3"] = [simplify(integrate((1 - r**3/Rl**3)*r, (r, 0, Rl))/Rl**2), known["w09-p3-c"]]
+D["w09-p3-s4a"] = [100*(known["w09-p3-a"]/Q(186, 10) - 1), 100*(known["w09-p3-c"]/Q(186, 10) - 1)]; D["w09-p3-s4b"] = 1
+# -- end steps
 
 # ---------------------------------------------------------------- Week 10
 Rs = 300; fz = Rs - sqrt(Rs**2 - x**2 - y**2)

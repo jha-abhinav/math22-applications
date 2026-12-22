@@ -69,10 +69,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Approximate a double integral with a Riemann sum and judge whether it over- or underestimates | p1 (c) |
-| Evaluate double integrals over rectangles as iterated integrals in either order (Fubini’s theorem), and find average values | p1 (a)(b) |
-| Describe a general region in both orders (type I and type II), splitting it where a boundary changes, and integrate over it | p2 (a)(b)(c) |
-| Convert a double integral to polar coordinates, with $dA=r\,dr\,d\theta$, and use it to find volumes | p3 (a)(b)(c) |
+| Approximate a double integral by a sum, and say whether it is too large or too small | p1 steps 1 and 4 |
+| Evaluate iterated integrals over rectangles, and find average values | p1 steps 2, 3, and 5; p2 step 4 |
+| Describe a region by horizontal or vertical slices, and split it where its edge changes | p2 steps 1 to 3 |
+| Use polar coordinates, with $dA=r\,dr\,d\theta$, to find volumes | p3 steps 1 to 3 |
 
 ## Week 10: Dishes, air, and an amphitheater
 
