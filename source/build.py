@@ -12,6 +12,7 @@ ROOT = HERE.parent
 DIST = ROOT / "dist"
 sys.path.insert(0, str(HERE / "content"))
 from sources import SOURCES, ACCESSED  # noqa: E402
+from common import numbered  # noqa: E402
 
 TITLE = "Around the World in Several Variables"
 COURSE = "Math 22 / Application Worksheets"
@@ -25,11 +26,7 @@ def workbook():
     for w in WEEKS:
         n = w["week"]; probs = []
         for i, p in enumerate(w["problems"], 1):
-            p = dict(p); p["id"] = f"w{n:02d}-p{i}"
-            qs = []
-            for label, q in zip("abc", p["questions"]):
-                q = dict(q); q["id"] = f"{p['id']}-{label}"; q["label"] = label; qs.append(q)
-            p["questions"] = qs; probs.append(p)
+            probs.append(numbered(p, f"w{n:02d}-p{i}"))
         weeks.append({k: w[k] for k in ("week", "title", "subtitle", "overview", "skills", "formulas", "theory", "sources")} | {"problems": probs})
     used = {k for w in weeks for p in w["problems"] for k in p["sources"]} | {k for w in weeks for k in w["sources"]}
     assert used == set(SOURCES), ("unused or missing sources", used ^ set(SOURCES))
@@ -87,7 +84,7 @@ def rich(s):
         if part.startswith("$") and part.endswith("$") and len(part) > 1:
             out.append("<wbr>".join('<span class="math-inline">\\(' + esc(c) + "\\)</span>" for c in math_chunks(part[1:-1])))
         else:
-            out.append(esc(part))
+            out.append(re.sub(r"\*([^*]+)\*", r"<em>\1</em>", esc(part)))  # *term*: a term of the field, where it is explained
     return "".join(out)
 
 def attr(s):
@@ -161,19 +158,58 @@ ANSWER_HELP = ('<details class="answer-help"><summary>Entering answers</summary>
     '<li>LaTeX such as \\frac{1}{2}, \\sqrt{2}, and \\pi also works. Units are shown beside each box; leave them out of your answer.</li></ul>'
     '<p>Hints and solutions are built into the page, and nothing you type is sent anywhere: your answers and notes stay in this browser. This is an ungraded practice site.</p></details>')
 
+STEP_ANSWER_HELP = ('<details class="answer-help"><summary>Entering answers</summary><ul class="format-list">'
+    '<li>Type numbers or formulas, such as 3/2, 1.5, sqrt(2), or (5 - 2c)/3. Leave out units.</li>'
+    '<li>Round decimals to two places, unless the box says otherwise.</li>'
+    '<li>Any correct form of a formula is accepted. Use the letters of the problem, and write a square root as sqrt(x) and a power as x^2.</li></ul>'
+    '<p>Your answers stay in this browser.</p></details>')
+
+PRECISION = {4: "to four decimal places", 3: "to three decimal places", 2: "to two decimal places", 1: "to one decimal place", 0: "to the nearest whole number", -1: "to the nearest 10", -2: "to the nearest 100"}
+
+def cell_html(label, **attrs):
+    extra = "".join(f' {k}="{attr(v)}"' for k, v in attrs.items())
+    return f'<input type="text" data-cell aria-label="{attr(label)}" autocomplete="off" autocapitalize="off" spellcheck="false"{extra}>'
+
+def matrix_html(q):
+    cols, rows, bar = q["cols"], q["rows"], q["bar"]
+    line = lambda j: ' class="after-bar"' if bar is not None and j == bar else ""
+    head = ""
+    if cols:
+        head = "<thead><tr>" + ("<td></td>" if rows else "") + "".join(f'<th scope="col"{line(j)}>{rich(c)}</th>' for j, c in enumerate(cols)) + "</tr></thead>"
+    body = ""
+    for i, row in enumerate(q["expected"]):
+        name = rows[i] if rows else f"Row {i + 1}"
+        body += "<tr>" + (f'<th scope="row">{rich(name)}</th>' if rows else "")
+        body += "".join(f"<td{line(j)}>" + cell_html(f"{name}, column {j + 1}") + "</td>" for j in range(len(row))) + "</tr>"
+    return f'<div class="matrix-wrap"><table class="matrix-entry">{head}<tbody>{body}</tbody></table></div>'  + (f'<p class="entry-note">{esc(q["note"])}</p>' if q["note"] else "")
+
+def fields_html(q):
+    out = ""
+    for f in q["fields"]:
+        note = PRECISION[f["decimals"]] if "decimals" in f and numeric(f["expected"]) != round(numeric(f["expected"]), f["decimals"]) else ""
+        out += (f'<label class="field{" field-formula" if "at" in f else ""}"><span class="field-lead">{rich(f["lead"])}</span>' + cell_html(f["name"])
+                + (f'<span class="answer-unit">{esc(f["units"])}</span>' if f["units"] else "") + (f'<small>{note}</small>' if note else "") + "</label>")
+    return f'<div class="field-list">{out}</div>'
+
 def question_html(q):
     qid = q["id"]
-    h = f'<section class="question" data-question="{qid}"><h4><span class="part-label">{q["label"]}</span>{rich(q["prompt"])}</h4><form data-answer-form="{qid}">'
+    part = f'<span class="part-label">{q["label"]}</span>' if q["label"] else ""
+    name = f'part {q["label"]}' if q["label"] else "this step"
+    h = f'<section class="question" data-question="{qid}"><h4>{part}{rich(q["prompt"])}</h4><form data-answer-form="{qid}">'
     if q["kind"] == "choice":
-        h += f'<fieldset class="choices"><legend class="sr-only">Choose an answer for part {q["label"]}</legend>'
+        h += f'<fieldset class="choices"><legend class="sr-only">Choose an answer for {name}</legend>'
         h += "".join(f'<label><input type="radio" name="{qid}" value="{i}"><span>{rich(o)}</span></label>' for i, o in enumerate(q["options"]))
         h += "</fieldset>"
+    elif q["kind"] == "matrix":
+        h += matrix_html(q)
+    elif q["kind"] == "fields":
+        h += fields_html(q)
     else:
         ph = "Comma-separated expressions" if q["kind"] == "vector" else "e.g. 3/2, pi/4, sqrt(2)"
         if "decimals" in q:
-            ph += " · checked " + {1: "to one decimal place", 0: "to the nearest whole number", -1: "to the nearest 10"}[q["decimals"]]
+            ph += " · checked " + PRECISION[q["decimals"]]
         unit = f'<span class="answer-unit">{esc(q["units"])}</span>' if q["units"] else ""
-        h += (f'<label class="sr-only" for="answer-{qid}">Final answer for part {q["label"]}</label><div class="answer-input-wrap">'
+        h += (f'<label class="sr-only" for="answer-{qid}">Final answer for {name}</label><div class="answer-input-wrap">'
               f'<input id="answer-{qid}" name="{qid}" type="text" autocomplete="off" spellcheck="false" placeholder="{ph}" aria-describedby="format-{qid} feedback-{qid}">{unit}</div>'
               f'<span class="format-note" id="format-{qid}">{ph}</span>')
     h += (f'<div class="answer-actions"><button class="button check-button" type="submit">Check answer</button>'
@@ -188,19 +224,65 @@ def photo_html(p):
     return (f'<figure class="problem-photo"><img src="assets/photos/{attr(ph["file"])}?v={VER}" alt="{attr(ph["alt"])}" loading="lazy">'
             f'<figcaption>Photo: {esc(ph["credit"])} · {lic} · <a href="{attr(ph["page"])}">Wikimedia Commons</a></figcaption></figure>')
 
-def problem_html(p, i):
+def figure_html(p):
+    f = p["figure"]
+    return (f'<figure class="model-figure"><img src="assets/figures/{f["file"]}.svg?v={VER}" alt="{attr(f["alt"])}" loading="lazy">'
+            f'<figcaption>{rich(f["caption"])}</figcaption></figure>')
+
+def data_name(p):
+    """What the values at the top are called: "published values", unless the problem says otherwise (invented measurements are not published)."""
+    return p.get("data_name", "published values")
+
+def with_link(html_text, pid, name):
+    """[[data]] in a step becomes a link to the published values, which are stated once at the top of the problem."""
+    return html_text.replace("[[data]]", f'<a href="#{pid}-data">{name}</a>')
+
+def step_text(p, s):
+    """The idea in the field, then in the algebra. The labels appear only where there are two sides to tell apart."""
+    if not s["algebra"]:
+        return f'<p class="step-text">{rich(s["scene"])}</p>'
+    return "".join(f'<p class="step-text"><strong class="view">{esc(v)}.</strong> {rich(t)}</p>' for v, t in zip(p["views"], (s["scene"], s["algebra"])))
+
+def step_html(p, s, i):
+    """Paragraph, then its own check, then the same step worked out."""
+    checks = {q["id"]: q for q in p["questions"]}
+    h = (f'<section class="step" id="{s["id"]}" aria-labelledby="{s["id"]}-title"><h3 class="step-title" id="{s["id"]}-title"><span class="step-number">Step {i}</span>{esc(s["title"])}</h3>'
+         + step_text(p, s) + "".join(question_html(checks[c]) for c in s["checks"]))
+    h += (f'<details class="step-worked" data-solution="{s["id"]}"><summary>See this step worked out</summary><div>'
+          + "".join(f"<p>{rich(w)}</p>" for w in s["worked"]) + "</div></details>")
+    if s["picture"]:
+        h += f'<details class="step-worked step-picture" data-picture="{s["id"]}"><summary>Compare your work with the picture</summary>{figure_html(p)}</details>'
+    return with_link(h, p["id"], data_name(p)) + "</section>"
+
+def problem_head(p, i):
+    return (f'<article class="problem-card" id="{p["id"]}"><div class="problem-heading"><span class="eyebrow">Problem {i:02d} · {esc(p["region"])}</span>'
+            f'<span class="tag ">Core</span></div><h2>{esc(p["title"])}</h2><p class="eyebrow place-line">{esc(p["place"])}</p>'
+            f'{photo_html(p)}<div class="problem-context">{rich(p["context"])}</div>')
+
+def problem_steps_html(p, i):
+    """A problem as one line of reasoning: context, data and assumptions, then the steps in order."""
     ms = p["modelSpec"]
     src_links = " · ".join(f'<a href="#source-{k}">{esc(SOURCES[k]["title"])}</a>' for k in p["sources"])
     lis = lambda xs: "".join(f"<li>{rich(x)}</li>" for x in xs)
-    h = (f'<article class="problem-card" id="{p["id"]}"><div class="problem-heading"><span class="eyebrow">Problem {i:02d} · {esc(p["region"])}</span>'
-         f'<span class="tag ">Core</span></div><h2>{esc(p["title"])}</h2><p class="eyebrow place-line">{esc(p["place"])}</p>'
-         f'{photo_html(p)}<div class="problem-context">{rich(p["context"])}</div>'
+    return (problem_head(p, i)
+         + f'<section class="model-panel" aria-label="What we start from"><h3 class="model-title">What we start from</h3><div class="model-grid">'
+         f'<div class="model-step model-data" id="{p["id"]}-data"><h4>{esc(data_name(p).capitalize())}</h4><ul>{lis(ms["data"])}</ul><p class="source-links">Source: {src_links}</p></div>'
+         f'<div class="model-step model-assume"><h4>Assumptions</h4><ul>{lis(ms["assume"])}</ul></div></div></section>'
+         + "".join(step_html(p, s, j) for j, s in enumerate(p["steps"], 1))
+         + f'<section class="closing"><h3>What you have found</h3><p>{rich(p["closing"])}</p></section></article>')
+
+def problem_html(p, i):
+    if "steps" in p:
+        return problem_steps_html(p, i)
+    ms = p["modelSpec"]
+    src_links = " · ".join(f'<a href="#source-{k}">{esc(SOURCES[k]["title"])}</a>' for k in p["sources"])
+    lis = lambda xs: "".join(f"<li>{rich(x)}</li>" for x in xs)
+    h = (problem_head(p, i) +
          f'<section class="model-panel" aria-label="Building the model"><h3 class="model-title">Building the model</h3><div class="model-grid">'
          f'<div class="model-step model-data"><h4><span aria-hidden="true">1</span>From the real world</h4><ul>{lis(ms["data"])}</ul><p class="source-links">Source: {src_links}</p></div>'
          f'<div class="model-step model-assume"><h4><span aria-hidden="true">2</span>We assume</h4><ul>{lis(ms["assume"])}</ul></div>'
          f'<div class="model-step model-math"><h4><span aria-hidden="true">3</span>So the model is</h4><ul>{lis(ms["model"])}</ul></div></div>'
-         f'<figure class="model-figure"><img src="assets/figures/{p["figure"]["file"]}.svg?v={VER}" alt="{attr(p["figure"]["alt"])}" loading="lazy">'
-         f'<figcaption>{rich(p["figure"]["caption"])}</figcaption></figure></section>'
+         f'{figure_html(p)}</section>'
          f'<div class="paper-prompt"><span class="eyebrow">First, on paper</span><p class="paper-note">With your group, on paper or a shared whiteboard, work down this list before typing any answers. '
          f'Items marked “Before (b)” set up that part; “After (c)” items check it.</p><ol class="work-steps">{lis(p["work"])}</ol></div>')
     h += "".join(question_html(q) for q in p["questions"])
@@ -216,6 +298,10 @@ def problem_html(p, i):
 
 def week_page(w, prev_n, next_n):
     n = w["week"]; nq = sum(len(p["questions"]) for p in w["problems"])
+    steps = any("steps" in p for p in w["problems"])
+    side_note = ("<strong>One step at a time.</strong><p>Work it on paper, check it, then go on.</p>" if steps else
+                 "<strong>Work on paper first.</strong><p>Answer checks verify final expressions, not the reasoning that earns full credit.</p>")
+    answer_help = STEP_ANSWER_HELP if steps else ANSWER_HELP
     side = "".join(f'<a href="week-{x["week"]:02d}.html" {"aria-current=\"page\"" if x["week"] == n else ""}><span>{x["week"]:02d}</span>{esc(x["title"])}</a>' for x in DATA["weeks"])
     theory = ('<h2 class="ref-heading">Read the theory</h2><p><a href="https://openstax.org/details/books/calculus-volume-3">OpenStax <cite>Calculus Volume 3</cite></a> '
               '(free, CC BY-NC-SA) · also <a href="https://scholarworks.gvsu.edu/books/19/"><cite>Active Calculus Multivariable</cite></a></p><ul>'
@@ -223,7 +309,7 @@ def week_page(w, prev_n, next_n):
     h = head(f"Week {n} · {w['title']} · {TITLE}")
     h += (f'<div class="learning-layout"><aside class="week-sidebar" id="week-sidebar"><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="week-sidebar" aria-expanded="true"><span aria-hidden="true">«</span> Hide weeks</button>'
           f'<a class="back-link" href="index.html">← The collection</a><p class="eyebrow">Your field guide</p><nav aria-label="Weeks">{side}</nav>'
-          f'<div class="sidebar-note"><strong>Work on paper first.</strong><p>Answer checks verify final expressions, not the reasoning that earns full credit.</p></div></aside>'
+          f'<div class="sidebar-note">{side_note}</div></aside>'
           f'<main id="main" class="week-main" data-current-week="{n}"><button class="sidebar-reopen" type="button" data-sidebar-toggle aria-controls="week-sidebar" aria-expanded="false"><span aria-hidden="true">☰</span> Show weeks</button>'
           f'<section class="week-intro"><p class="eyebrow">Application Worksheets / Week {n:02d}</p><h1>{esc(w["title"])}</h1><p class="week-subtitle">{esc(w["subtitle"])}</p>'
           f'<div class="week-tools"><a class="button primary" href="downloads/application_worksheet_week_{n:02d}.pdf" download>Worksheet PDF ↓</a>'
@@ -233,7 +319,7 @@ def week_page(w, prev_n, next_n):
           f'<section class="week-idea" aria-labelledby="idea-{n}"><h2 class="ref-heading" id="idea-{n}">The idea this week</h2><p>{rich(w["overview"])}</p></section>'
           f'<section class="weekly-reference" aria-label="Skills and key facts for this week"><div class="ref-grid"><div><h2 class="ref-heading">Skills this week</h2><ul>'
           + "".join(f"<li>{rich(s)}</li>" for s in w["skills"]) + '</ul></div><div><h2 class="ref-heading">Key facts</h2><div class="formula-list">'
-          + "".join(f"<p>{rich(f)}</p>" for f in w["formulas"]) + f'</div></div></div>{theory}</section>{ANSWER_HELP}</section>')
+          + "".join(f"<p>{rich(f)}</p>" for f in w["formulas"]) + f'</div></div></div>{theory}</section>{answer_help}</section>')
     h += "".join(problem_html(p, i) for i, p in enumerate(w["problems"], 1))
     h += ('<section class="week-sources"><p class="eyebrow">Field notes</p><h2>Where the numbers come from</h2><p>Each card lists the published values this week’s problems use, '
           'with a link to the original source and a CSV download. Everything else in a problem is a labeled assumption.</p>'
@@ -245,10 +331,10 @@ def week_page(w, prev_n, next_n):
 
 # ----------------------------------------------------------------- home, sources, acknowledgements
 def index_page():
-    nprob = sum(len(w["problems"]) for w in DATA["weeks"]); nq = nprob * 3
+    nprob = sum(len(w["problems"]) for w in DATA["weeks"]); nq = sum(len(p["questions"]) for w in DATA["weeks"] for p in w["problems"])
     cards = "".join(f'<a class="week-card" href="week-{w["week"]:02d}.html" data-week-card="{w["week"]}"><div class="card-top"><span class="week-number">{w["week"]:02d}</span>'
                     f'<span class="tag">3 core problems</span></div><h2>{esc(w["title"])}</h2><p>{esc(w["subtitle"])}</p><div class="mini-progress">'
-                    f'<span data-week-progress="{w["week"]}">0 of 9 checked</span><span aria-hidden="true">↗</span></div></a>' for w in DATA["weeks"])
+                    f'<span data-week-progress="{w["week"]}">0 of {sum(len(p["questions"]) for p in w["problems"])} checked</span><span aria-hidden="true">↗</span></div></a>' for w in DATA["weeks"])
     h = head(f"Explore the collection · {TITLE}")
     h += (f'<main id="main"><section class="hero"><div class="hero-copy"><p class="eyebrow">Math 22 · Calculus of several variables · Real data</p>'
           f'<h1>Take several variables<br>around the world.</h1><p class="hero-description">Nine weeks of real questions, from a Swiss funicular to the Okavango Delta and from Typhoon Tip to '
@@ -345,7 +431,7 @@ def data_sources_md():
     return "".join(out)
 
 def skill_md():
-    out = ["# Skill coverage\n\nEach week’s skills (from the UCSC catalog description and recent public Math 22 syllabi) and where every skill is practiced in a checked part (a, b, c) or a whiteboard checklist item.\n"]
+    out = ["# Skill coverage\n\nEach week’s skills (from the UCSC catalog description and recent public Math 22 syllabi) and where every skill is practiced: in a numbered step, or (weeks not yet written in steps) in a checked part (a, b, c) or a whiteboard checklist item.\n"]
     for w in DATA["weeks"]:
         out.append(f"\n## Week {w['week']}: {w['title']}\n\n| Skill | Practiced in |\n|---|---|\n")
         for i, s in enumerate(w["skills"]):

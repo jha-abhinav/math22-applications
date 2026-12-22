@@ -25,17 +25,35 @@ window.addEventListener('storage',event=>{
  if(event.key!==key)return;
  try{const latest=JSON.parse(event.newValue);if(latest&&latest.answers&&latest.hints&&latest.notes){state=latest;baseline=JSON.parse(JSON.stringify(state));updateProgress();}}catch(e){}
 });
-function currentInput(id){const f=document.querySelector('[data-answer-form="'+id+'"]');if(!f)return '';const q=questions.get(id);return q.kind==='choice'?f.querySelector('input:checked')?.value??'':f.querySelector('input[type=text]').value;}
+// Answers with several boxes: a matrix (saved as rows of strings) or named fields (saved as a list of strings).
+function isGrid(q){return q.kind==='matrix'||q.kind==='fields';}
+function gridCells(root){return [...root.querySelectorAll('[data-cell]')];}
+function readGrid(q,form){
+ const values=gridCells(form).map(cell=>cell.value.trim());if(q.kind==='fields')return values;
+ const width=q.expected[0].length;return q.expected.map((_,i)=>values.slice(i*width,(i+1)*width));
+}
+function writeGrid(form,value){const flat=Array.isArray(value)?value.flat():[];gridCells(form).forEach((cell,i)=>{cell.value=String(flat[i]??'');});}
+function markGrid(q,section,result){  // point to the box in a list of fields, but only to the row in a matrix
+ const width=q.kind==='matrix'?q.expected[0].length:1,wrong=new Set(result?.wrong||[]);
+ gridCells(section).forEach((cell,i)=>{const bad=wrong.has(Math.floor(i/width));cell.classList.toggle('cell-wrong',bad);if(bad)cell.setAttribute('aria-invalid','true');else cell.removeAttribute('aria-invalid');});
+}
+function listNames(names){return names.length<2?names.join(''):names.slice(0,-1).join(', ')+' and '+names[names.length-1];}
+function currentInput(id){const f=document.querySelector('[data-answer-form="'+id+'"]');if(!f)return '';const q=questions.get(id);if(isGrid(q))return readGrid(q,f);return q.kind==='choice'?f.querySelector('input:checked')?.value??'':f.querySelector('input[type=text]').value;}
 const attempts={};  // wrong tries per part in this visit, so a repeated wrong answer visibly registers
 function fmt(x){return Number.isFinite(x)?String(Number(x.toPrecision(6))):String(x);}
+function precision(q){  // the rounding this box asks for, in words
+ const named={'-2':'the nearest 100','-1':'the nearest 10','0':'the nearest whole number','1':'one decimal place','2':'two decimal places','3':'three decimal places'};
+ if(q.decimals!==undefined)return named[q.decimals];
+ return AnswerChecker.defaultPlaces(AnswerChecker.evaluate(q.expected))===2?named[2]:'two significant digits';
+}
 function feedback(id,result,restoring){  // restoring: re-showing a saved check on page load (no attempt count, no animation)
  const section=document.querySelector('[data-question="'+id+'"]');if(!section)return;
  const line=section.querySelector('.feedback'),input=section.querySelector('input[type=text]'),q=questions.get(id);
  section.classList.toggle('correct',!!result?.correct);section.classList.toggle('needs-work',!!result&&!result.correct&&!result.invalid);
- line.replaceChildren();line.className='feedback';
- if(!result){if(input)input.removeAttribute('aria-invalid');return;}
+ line.replaceChildren();line.className='feedback';if(isGrid(q))markGrid(q,section,result);
+ if(!result){if(input&&!isGrid(q))input.removeAttribute('aria-invalid');return;}
  const head=document.createElement('strong'),body=document.createElement('span');line.append(head,' ',body);
- if(result.correct){head.textContent='✓ Correct.';body.textContent='Check that your written setup and units support this result.';line.classList.add('success');}
+ if(result.correct){head.textContent='✓ Correct.';body.textContent=section.closest('.step')?'':'Check that your written setup and units support this result.';line.classList.add('success');}
  else if(result.invalid){head.textContent='⚠ Not checked yet:';body.textContent=result.message;line.classList.add('format-error');}
  else{
   if(!restoring)attempts[id]=(attempts[id]||0)+1;
@@ -43,15 +61,19 @@ function feedback(id,result,restoring){  // restoring: re-showing a saved check 
   const notes=[];
   if(q.kind==='choice')notes.push('That option is not the right one.');
   if(typeof result.value==='number'&&Number.isFinite(result.value))notes.push('Your answer works out to '+fmt(result.value)+(q.units?' '+q.units:'')+'.');
-  if(result.close)notes.push('That is close: check your rounding (two decimal places) or a small arithmetic slip.');
+  if(result.names){
+   const wrong=result.wrong.map(i=>result.names[i]),rest=result.names.length-wrong.length;
+   notes.push('Look again at '+listNames(wrong)+(rest?'; the rest is right.':'.'));
+  }
+  else if(result.close)notes.push('That is close: this box is checked to '+precision(q)+', so check your rounding, then look for a small arithmetic slip.');
   else if(result.wrongParts&&result.wrongParts.length)notes.push((result.wrongParts.length===1?'Component ':'Components ')+result.wrongParts.join(' and ')+(result.wrongParts.length===1?' is':' are')+' not right.');
-  else if(q.kind!=='choice')notes.push('Check your bounds, orientation, and any area or speed factors.');
+  else if(q.kind!=='choice')notes.push('Check the setup against the model first, then the arithmetic and the units.');
   const hintButton=section.querySelector('[data-hint]');
-  notes.push(hintButton&&!hintButton.disabled?'Try “Need a hint?” for a step in the right direction.':'Compare your work with the full solution below.');
+  if(!section.closest('.step'))notes.push(hintButton&&!hintButton.disabled?'Try “Need a hint?” for a step in the right direction.':'Compare your work with the full solution below.');
   body.textContent=notes.join(' ');line.classList.add('retry');
   if(!restoring){void line.offsetWidth;line.classList.add('pulse');}  // restart the nudge animation on every wrong try
  }
- if(input)input.setAttribute('aria-invalid',String(!result.correct));
+ if(input&&!isGrid(q))input.setAttribute('aria-invalid',String(!result.correct));
 }
 function updateProgress(){
  for(const [n,w] of weeks){const qs=w.problems.flatMap(p=>p.questions);let count=0;for(const q of qs){const saved=state.answers[q.id];if(saved&&saved.checked&&window.AnswerChecker.check(q,saved.value).correct)count++;}
@@ -71,7 +93,7 @@ function renderHints(id){
 }
 for(const form of document.querySelectorAll('[data-answer-form]')){
  const id=form.dataset.answerForm,q=questions.get(id),saved=state.answers[id];
- if(saved){if(q.kind==='choice'){const radio=form.querySelector('input[value="'+String(saved.value).replace(/[^0-9]/g,'')+'"]');if(radio)radio.checked=true;}else form.querySelector('input').value=String(saved.value??'');if(saved.checked)feedback(id,AnswerChecker.check(q,saved.value),true);}
+ if(saved){if(q.kind==='choice'){const radio=form.querySelector('input[value="'+String(saved.value).replace(/[^0-9]/g,'')+'"]');if(radio)radio.checked=true;}else if(isGrid(q))writeGrid(form,saved.value);else form.querySelector('input').value=String(saved.value??'');if(saved.checked)feedback(id,AnswerChecker.check(q,saved.value),true);}
  form.addEventListener('submit',event=>{event.preventDefault();const value=currentInput(id),result=AnswerChecker.check(q,value);state.answers[id]={value,checked:!result.invalid};feedback(id,result);save();updateProgress();});
  form.addEventListener('input',()=>{state.answers[id]={value:currentInput(id),checked:false};feedback(id,null);save();updateProgress();});
 }
@@ -100,7 +122,7 @@ for(const button of document.querySelectorAll('[data-hint]')){
 for(const textarea of document.querySelectorAll('[data-reflection]')){const id=textarea.dataset.reflection;textarea.value=String(state.notes[id]||'');textarea.addEventListener('input',()=>{state.notes[id]=textarea.value;save();});}
 for(const button of document.querySelectorAll('[data-reset-week]'))button.addEventListener('click',()=>{
  const n=Number(button.dataset.resetWeek),w=weeks.get(n);if(!window.confirm('Clear saved answers, hints, and notes for Week '+n+' on this browser?'))return;
- for(const p of w.problems){delete state.notes[p.id];const notes=document.querySelector('[data-reflection="'+p.id+'"]');if(notes)notes.value='';for(const q of p.questions){delete state.answers[q.id];delete state.hints[q.id];const form=document.querySelector('[data-answer-form="'+q.id+'"]');if(form)form.reset();feedback(q.id,null);renderHints(q.id);}const details=document.querySelector('[data-solution="'+p.id+'"]');if(details)details.open=false;}
+ for(const p of w.problems){delete state.notes[p.id];const notes=document.querySelector('[data-reflection="'+p.id+'"]');if(notes)notes.value='';for(const q of p.questions){delete state.answers[q.id];delete state.hints[q.id];const form=document.querySelector('[data-answer-form="'+q.id+'"]');if(form)form.reset();feedback(q.id,null);renderHints(q.id);}for(const details of document.querySelectorAll('[data-solution^="'+p.id+'"],[data-picture^="'+p.id+'"]'))details.open=false;}
  save();updateProgress();const toast=document.querySelector('.toast');toast.textContent='Week '+n+' reset.';setTimeout(()=>toast.textContent='',2500);
 });
 updateProgress();

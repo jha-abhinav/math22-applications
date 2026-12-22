@@ -13,9 +13,14 @@ from sympy import (symbols, sqrt, pi, exp, log, sin, cos, tan, asin, acos, atan,
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "content"))
 from importlib import import_module
+from common import numbered  # noqa: E402
 
 x, y, z, r, th, s, t = symbols("x y z r theta s t", real=True)
 deg = pi / 180
+def np_ok(quoted, exact, tol):
+    """Are the rounded numbers quoted in the prose within tol of the exact ones?"""
+    return all(abs(float(a) - float(b)) <= tol for a, b in zip(quoted, exact, strict=True))
+known = {}  # results that the derivations below build on
 D = {}  # id -> derived value (number, list, or choice index)
 
 # ---------------------------------------------------------------- Week 2
@@ -240,10 +245,10 @@ D["w10-p3-a"] = Aout; D["w10-p3-b"] = Aout - Ain
 D["w10-p3-c"] = sqrt((ell(ae, be, lambda X, Y: X**2 + Y**2) - ell(ai, bi, lambda X, Y: X**2 + Y**2)) / (Aout - Ain))
 
 # ---------------------------------------------------------------- compare with the workbook
-def as_number(expr):
+def as_number(expr, point={}):
     e = str(expr).replace("^", "**")
     return N(sympify(e, locals={"log": log, "ln": log, "pi": pi, "e": exp(1), "sqrt": sqrt, "exp": exp,
-                                "asin": asin, "acos": acos, "atan": atan}), 15)
+                                "asin": asin, "acos": acos, "atan": atan} | {k: sympify(v) for k, v in point.items()}), 15)
 
 # ---- Numbers quoted in solutions and discussions (exposition passes) ----
 def prose_checks():
@@ -278,25 +283,37 @@ def prose_checks():
     assert abs(lo - 5907.5) < 0.5 and abs(lo - H_ * math.log(2) - 15.7) < 0.5
     print("PASS: numbers added to solutions and discussions re-derived.")
 
+def same(got, want, point={}):
+    return abs(N(got, 15) - as_number(want, point)) <= 1e-9 * max(1, abs(N(got, 15)))
+
+def matches(q, dv):
+    """Does an independently derived value agree with the stored answer, as the site would read it?"""
+    if q["kind"] == "choice":
+        return str(dv) == str(q["expected"])
+    if q["kind"] == "vector":
+        return all(same(a_, b_) for a_, b_ in zip(dv, q["expected"], strict=True))
+    if q["kind"] == "matrix":
+        want = q["expected"]
+        return dv.shape == (len(want), len(want[0])) and all(same(dv[i, j], want[i][j]) for i in range(dv.rows) for j in range(dv.cols))
+    if q["kind"] == "fields":
+        for a_, f_ in zip(dv, q["fields"], strict=True):
+            for point in f_.get("at", [{}]):  # a formula is compared at each of its sample points
+                if not same(sympify(a_).subs({v: point[v.name] for v in sympify(a_).free_symbols}), f_["expected"], point):
+                    return False
+        return True
+    return same(dv, q["expected"])
+
 def main():
-    checked = 0
+    seen = set()
     for n in range(2, 11):
         wk = import_module(f"week_{n:02d}").WEEK
         for pi_, p in enumerate(wk["problems"], 1):
-            for label, q in zip("abc", p["questions"]):
-                qid = f"w{n:02d}-p{pi_}-{label}"
-                assert qid in D, ("no derivation", qid)
-                dv = D[qid]
-                if q["kind"] == "choice":
-                    assert str(dv) == str(q["expected"]), (qid, dv, q["expected"])
-                elif q["kind"] == "vector":
-                    for a_, b_ in zip(dv, q["expected"]):
-                        assert abs(N(a_, 15) - as_number(b_)) <= 1e-9 * max(1, abs(N(a_))), (qid, N(a_), b_)
-                else:
-                    ev = as_number(q["expected"])
-                    assert abs(N(dv, 15) - ev) <= 1e-9 * max(1, abs(ev)), (qid, N(dv, 12), ev)
-                checked += 1
-    assert checked == len(D) == 81, (checked, len(D))
+            for q in numbered(p, f"w{n:02d}-p{pi_}")["questions"]:
+                assert q["id"] in D, ("no derivation", q["id"])
+                assert matches(q, D[q["id"]]), (q["id"], D[q["id"]], q["expected"])
+                seen.add(q["id"])
+    assert seen == set(D), ("derivations without a question", set(D) - seen)
+    checked = len(seen)
     print(f"PASS: {checked} checked answers re-derived independently in SymPy and matched to the workbook.")
     prose_checks()
 

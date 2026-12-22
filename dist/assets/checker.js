@@ -97,12 +97,47 @@ function sameExpression(input,expected,kind,tol){
  if(kind==='potential')return vals.every((x,i)=>close(x-vals[0],refs[i]-refs[0],tol));
  return vals.every((x,i)=>close(x,refs[i],tol));
 }
+// Several boxes checked together. A cell that does not parse is reported by name and nothing is graded.
+function readCell(text,name,env){
+ try{return evaluate(text,env);}catch(error){throw Error(name+': '+error.message);}
+}
+// Matrices arrive as rows of strings. With compare 'rows', each row stands for an equation, so any nonzero
+// multiple of the expected row is the same equation and is accepted; otherwise entries are compared one by one.
+function checkMatrix(question,input){
+ const rows=question.expected,name=i=>question.rows?question.rows[i]:'Row '+(i+1);
+ const cells=rows.map((row,i)=>row.map((_,j)=>String(input?.[i]?.[j]??'').trim()));
+ if(cells.every(row=>row.every(cell=>!cell)))return {correct:false,invalid:true,message:'Enter an answer first.'};
+ if(cells.some(row=>row.some(cell=>!cell)))return {correct:false,invalid:true,message:'Fill in every entry; write 0 where a term is missing.'};
+ const got=cells.map((row,i)=>row.map((cell,j)=>readCell(cell,name(i)+', entry '+(j+1)))),want=rows.map(row=>row.map(cell=>evaluate(cell)));
+ const ok=want.map((row,i)=>{
+  if(question.compare!=='rows')return row.every((x,j)=>decimalClose(got[i][j],x,question.decimals??defaultPlaces(x)));
+  const k=row.reduce((best,x,j)=>Math.abs(x)>Math.abs(row[best])?j:best,0),scale=got[i][k]/row[k];
+  return Math.abs(scale)>1e-9&&row.every((x,j)=>Math.abs(got[i][j]-scale*x)<=1e-6*Math.abs(scale*row[k]));
+ });
+ return {correct:ok.every(Boolean),invalid:false,wrong:ok.flatMap((v,i)=>v?[]:[i]),names:rows.map((_,i)=>name(i))};
+}
+// Named boxes: a number, or (when the box lists sample points) a formula compared at those points.
+function checkFields(question,input){
+ const fields=question.fields,cells=fields.map((_,i)=>String(input?.[i]??'').trim());
+ if(cells.every(cell=>!cell))return {correct:false,invalid:true,message:'Enter an answer first.'};
+ if(cells.some(cell=>!cell))return {correct:false,invalid:true,message:'Fill in every box.'};
+ const ok=fields.map((field,i)=>{
+  if(field.at){
+   const at=field.at,want=at.map(env=>evaluate(field.expected,env)),size=Math.max(...want.map(Math.abs));
+   return at.map(env=>readCell(cells[i],field.name,env)).every((x,k)=>Math.abs(x-want[k])<=1e-3*size);
+  }
+  const exact=evaluate(field.expected);return decimalClose(readCell(cells[i],field.name),exact,field.decimals??defaultPlaces(exact));
+ });
+ return {correct:ok.every(Boolean),invalid:false,wrong:ok.flatMap((v,i)=>v?[]:[i]),names:fields.map(field=>field.name)};
+}
 function check(question,input){
  try{
   if(question.kind==='choice'){
    if(input===null||input===undefined||input==='')return {correct:false,invalid:true,message:'Choose an answer first.'};
    return {correct:String(input)===String(question.expected),invalid:false};
   }
+  if(question.kind==='matrix')return checkMatrix(question,input);
+  if(question.kind==='fields')return checkFields(question,input);
   if(!String(input||'').trim())return {correct:false,invalid:true,message:'Enter an answer first.'};
   if(question.kind==='vector'){
    const parts=splitVector(input);

@@ -1,6 +1,6 @@
 # Skill coverage
 
-Each week’s skills (from the UCSC catalog description and recent public Math 22 syllabi) and where every skill is practiced in a checked part (a, b, c) or a whiteboard checklist item.
+Each week’s skills (from the UCSC catalog description and recent public Math 22 syllabi) and where every skill is practiced: in a numbered step, or (weeks not yet written in steps) in a checked part (a, b, c) or a whiteboard checklist item.
 
 ## Week 2: Slopes, sunlight, and orbits
 
