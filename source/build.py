@@ -20,7 +20,7 @@ COURSE = f"Math {NUMBER} / Application Worksheets"
 DESIGNER = '<a href="https://abhinav_jha.codeberg.page/">Abhinav Jha</a>'
 DESC = f"{TITLE}: UCSC Math {NUMBER} ({SUBJECT}) application worksheets with real data from around the world, answer checks, hints, and worked solutions."
 CHECKED = "December 2026"
-PDF_NOTE = "<p>The web pages are the accessible version of every worksheet: they hold the same text, data, questions, hints, and worked steps. Use them rather than the PDFs with a screen reader.</p>"
+PDF_NOTE = "<p>The PDFs are tagged for screen readers: headings, lists, tables, and links are marked, figures have descriptions, and formulas are written out in words. Their answer spaces are for printing or for writing on a tablet, and cannot be filled in from the keyboard. The web pages hold the same work with boxes that you can type in, hints, and formulas that you can explore part by part, so they are the better choice with a screen reader.</p>"
 WEEKS = [import_module(f"week_{n:02d}").WEEK for n in range(2, 11)]
 
 # ----------------------------------------------------------------- content model
@@ -385,6 +385,7 @@ def ack_page():
         ("https://www.sympy.org/", "Python, SymPy, NumPy, and Matplotlib", "Their open-source communities", "Independent derivation of every checked answer and every model figure."),
         ("https://github.com/dequelabs/axe-core", "axe-core", "Deque Systems · Mozilla Public License 2.0", "Automated accessibility checks. It is used for testing and is not part of the site."),
         ("https://www.tug.org/texlive/", "LaTeX (TeX Live)", "Its authors and maintainers", "The worksheet and solution PDFs."),
+        ("https://github.com/Speech-Rule-Engine/speech-rule-engine", "Speech Rule Engine", "Volker Sorge and contributors", "The formulas of the PDFs in words."),
         ("https://pages.github.com/", "GitHub Pages", "GitHub", "Hosting.")]
     ul = lambda xs: '<ul class="ack-list">' + "".join(entry(*x) for x in xs) + "</ul>"
     body = (card("The course", f"<p>{COURSE_NOTE} The collection and this site were designed by {DESIGNER}. It is an independent practice companion, not an official course page.</p>")

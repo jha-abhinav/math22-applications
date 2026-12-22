@@ -35,7 +35,8 @@ Every number added in these passes is re-derived in `source/validate_math.py` (`
    - Figures were redrawn where labels touched lines, and captions now match the step after which they appear.
    - The first format, the unused visual math editor (MathLive), and the unused code for videos and picture hints were removed.
 5. **Accessibility.** The site was rebuilt to WCAG 2.1 AA. What was wrong before: formulas had no text for screen readers, answer boxes had no names that said which entry they were, several colors and most figure labels had too little contrast, some figures used color alone, and pages scrolled sideways at 320 px. `tests/browser_check.py` now tests all of this on every page.
-   - Still open: a test by someone who uses a screen reader, and tagged PDFs.
+   - The PDFs are now built with LuaLaTeX and tagged, with every formula in words. `tests/check_pdfs.py` reads all 18 by their tags, in the order of the website.
+   - Still open: a test by someone who uses a screen reader, on the pages and on the PDFs, and a run of a full PDF/UA validator (veraPDF or PAC).
 
 ## Open items for the designer
 - Titles, subtitles, region labels, and the choice of settings are first drafts for your approval.

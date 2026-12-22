@@ -51,7 +51,8 @@ The site is built to WCAG 2.1, Level AA, the standard in the rule on web accessi
 - `tests/browser_check.py` opens every page in Chrome, reveals every hint and worked step, answers every question, and runs axe-core (WCAG 2.1 A and AA, and its best practices). It also requires MathML in every formula, a distinct spoken name for every answer box, and no sideways scrolling at 320 px or with the text spacing of WCAG 1.4.12.
 - `spoken()` in `source/build.py` turns the short formulas in headings, options, and labels into words. Add a word to its table if a new label uses a new symbol; the browser check fails on names that still contain TeX.
 - In a figure, keep the colors at the top of `source/make_figures.py`, which have at least 4.5:1 contrast on white, and give lines that differ in color different dashes or a label. Every figure and photograph needs `alt` text that says what it shows.
-- The PDFs have a title and a language but no tags, because XeLaTeX cannot write them. The web pages hold the same work and are the version to give a student who uses a screen reader.
+- The PDFs are tagged. `source/build_pdfs.py` gives every heading, paragraph, list, table, link, figure, and formula its tag, and `tests/check_pdfs.py` reads each file by its tags and compares it with the course text, in order. Formulas are read from `source/speech.json`. If the PDF build reports a formula without words, run `npm install --prefix source && node source/speak_math.mjs`, and look at what it wrote.
+- That check covers only part of PDF/UA. For a formal statement of conformance, run veraPDF or PAC on the files as well.
 - A script cannot judge everything. Before a term starts, have someone use a page with a screen reader (NVDA or VoiceOver).
 
 ## Source and rebuild
@@ -70,12 +71,13 @@ python3 source/make_figures.py      # one model figure per problem (Matplotlib)
 python3 tests/check_figures.py      # render every figure in memory; check label size and overlaps
 python3 source/make_map.py          # home-page map (needs pyshp and the Natural Earth file bundled with geopandas 0.14)
 python3 source/build.py             # workbook.json, dist/ pages, CSVs, DATA_SOURCES.md, SKILL_COVERAGE.md
-python3 source/build_pdfs.py        # 18 PDFs with XeLaTeX (add week numbers to build only those)
-python3 tests/check_arithmetic.py    # recompute every chain of numbers printed in the problems
+python3 source/build_pdfs.py        # 18 tagged PDFs with LuaLaTeX, about 5 minutes (add week numbers to build only those)
+python3 tests/check_pdfs.py         # read every PDF by its tags and compare it with the course text
+python3 tests/check_arithmetic.py   # recompute every chain of numbers printed in the problems
 python3 tests/validate_site.py && node tests/checker.test.cjs && python3 tests/browser_check.py
 ```
 
-Requirements for rebuilding: Python 3 with SymPy, NumPy, Matplotlib, and pyshp; XeLaTeX with fontspec, tcolorbox, enumitem, booktabs, xurl; DejaVu fonts; Node.js; Chrome or Chromium for the browser check. The finished site needs none of these.
+Requirements for rebuilding: Python 3 with SymPy, NumPy, Matplotlib, and pyshp; pikepdf; LuaLaTeX (built with TeX Live 2023; on Ubuntu it needs `texlive-luatex`) with tagpdf, fontspec, tcolorbox, enumitem, booktabs, xurl; DejaVu fonts; Node.js; Chrome or Chromium for the browser check. The finished site needs none of these.
 
 ## Model figures
 
