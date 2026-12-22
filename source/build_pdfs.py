@@ -73,7 +73,7 @@ def week_tex(w, solutions):
         ms = p["modelSpec"]
         t += (r"\begin{panel}{Building the model}\textbf{From the real world}" + items(ms["data"]) + r"\textbf{We assume}" + items(ms["assume"])
               + r"\textbf{So the model is}" + items(ms["model"]) + r"{\footnotesize Sources: " + tex("; ".join(SOURCES[k]["title"] for k in p["sources"])) + r"}\end{panel}" + "\n")
-        t += (r"\begin{center}\includegraphics[width=0.86\linewidth,height=6.3cm,keepaspectratio]{" + str(PNG / (p["figure"]["file"] + ".png")) + r"}\\[-2pt]"
+        t += (r"\begin{center}\includegraphics[width=0.9\linewidth,height=7.2cm,keepaspectratio]{" + str(PNG / (p["figure"]["file"] + ".png")) + r"}\\[-2pt]"
               + r"{\footnotesize\itshape " + tex(p["figure"]["caption"]) + r"}\end{center}" + "\n")
         t += r"\textbf{First, on paper.}" + items(p["work"], "enumerate")
         for q in p["questions"]:
