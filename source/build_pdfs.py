@@ -69,6 +69,14 @@ def panel(kind, level, title, body):
     """A box whose title is a tagged heading. The title is set first, because the box itself is drawn after its contents."""
     return (r"\par\sbox\boxtitle{\sffamily\small\bfseries\color{white}\Open{" + level + "}" + tex(title) + r"\Close}\begin{" + kind + "}" + body + r"\end{" + kind + "}\n")
 
+# LaTeX names the large brackets, roots, and operators of its math font by size, so their Unicode characters are listed here
+BIG = {"paren": "0028 0029", "bracket": "005B 005D", "brace": "007B 007D", "angbracket": "27E8 27E9", "floor": "230A 230B", "ceiling": "2308 2309"}
+SIGNS = {"summation": "2211", "product": "220F", "integral": "222B", "union": "222A", "intersection": "2229"}
+GLYPHS = "".join(
+    [rf"\pdfglyphtounicode{{{name}{side}{size}}}{{{code}}}" for name, codes in BIG.items() for side, code in zip(("left", "right"), codes.split()) for size in ("big", "Big", "bigg", "Bigg")]
+    + [rf"\pdfglyphtounicode{{{name}{size}}}{{{code}}}" for name, code in SIGNS.items() for size in ("text", "display")]
+    + [rf"\pdfglyphtounicode{{{name}}}{{{code}}}" for name, code in [("radical" + size, "221A") for size in ("big", "Big", "bigg", "Bigg", "bt", "vertex", "tp")] + [("vextendsingle", "007C"), ("vextenddouble", "2016")]])
+
 PRE = r"""\DocumentMetadata{lang=en-US,pdfversion=1.7,testphase=phase-I}
 \documentclass[10.5pt]{article}
 \usepackage[margin=2cm,top=1.7cm,bottom=2cm]{geometry}
@@ -83,7 +91,8 @@ PRE = r"""\DocumentMetadata{lang=en-US,pdfversion=1.7,testphase=phase-I}
 \newcommand\Close{\tagmcend\tagstructend}
 \newcommand\Formula[2]{\tagmcend\Open[alt={#1}]{Formula}#2\Close\tagmcbegin{tag=Span}}
 \newcommand\Blank[1]{\tagmcend\Open[actualtext={blank}]{Span}\underline{\hspace{#1}}\Close\tagmcbegin{tag=Span}}
-\protected\def\pdfglyphtounicode{\pdfextension glyphtounicode }\input{glyphtounicode}\pdfvariable gentounicode=1  % the math fonts as text
+\protected\def\pdfglyphtounicode{\pdfextension glyphtounicode }\input{glyphtounicode}GLYPHS\pdfvariable gentounicode=1  % the math fonts as text
+\pdfvariable omitcidset=1  % LuaTeX fills this optional font table with other characters than the font holds
 \newsavebox\boxtitle
 \definecolor{ink}{HTML}{173d38}\definecolor{teal}{HTML}{1d7165}\definecolor{accent}{HTML}{a3431f}\definecolor{light}{HTML}{e4eee6}
 \setlist{leftmargin=1.4em,itemsep=1pt,topsep=2pt}
@@ -162,7 +171,7 @@ def steps_tex(p, solutions):
 def week_tex(w, solutions):
     n = w["week"]
     kicker, big = r"\sffamily\small\color{teal}", r"\Large\color{ink}"
-    t = PRE.replace("TITLE · Math NUMBER · Week WEEKNO", f"{TITLE} · Math {NUMBER} · Week {n}").replace("PDFTITLE", f"Math {NUMBER}, Week {n}: {plain(w['title'])}" + (" (solutions)" if solutions else ""))
+    t = PRE.replace("GLYPHS", GLYPHS).replace("TITLE · Math NUMBER · Week WEEKNO", f"{TITLE} · Math {NUMBER} · Week {n}").replace("PDFTITLE", f"Math {NUMBER}, Week {n}: {plain(w['title'])}" + (" (solutions)" if solutions else ""))
     t += (block("P", f"UCSC MATH {NUMBER} · APPLICATION WORKSHEET · WEEK {n:02d}" + (" · SOLUTIONS" if solutions else ""), kicker)
           + block("H1", tex(w["title"]), r"\LARGE\color{ink}") + paragraph(w["subtitle"], r"\large\itshape ") + r"\medskip" + "\n")
     t += panel("panel", "H2", "The idea this week", paragraph(w["overview"]))

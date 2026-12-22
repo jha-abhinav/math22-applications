@@ -6,9 +6,10 @@ either tagged or marked as decoration; tags and page contents refer to each othe
 header cells and equal rows; lists, links, figures, and formulas are complete; fonts can be read as text; and the text in tag
 order, with formulas in words, holds the text of workbook.json in the order of the website. Needs pikepdf.
 
-This covers the parts of PDF/UA-1 that a script of this size can judge. It is not a certificate.
+This covers the parts of PDF/UA-1 that a script of this size can judge. Where veraPDF is installed (the command verapdf, or
+the path in the variable VERAPDF), its PDF/UA-1 validation runs as well.
 """
-import json, re, sys
+import json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 import pikepdf
@@ -52,6 +53,7 @@ def read_page(page, complain):
                     if isinstance(s, pikepdf.String):
                         b = bytes(s); table, w = font
                         pieces[now] += "".join(table.get(int.from_bytes(b[i:i + w], "big"), "\ufffd") for i in range(0, len(b), w))
+    if any("\ufffd" in t for t in pieces.values()): complain("characters without Unicode")
     if loose: complain(f"{loose} painted objects are neither tagged nor decoration")
     return pieces
 
@@ -143,5 +145,19 @@ def main():
     if bad: sys.exit(f"FAIL: {bad} PDFs have problems.")
     print(f"PASS: {files} tagged PDFs read in the order of the website: {total['Formula']} formulas and {total['Figure']} figures in words, {total['Table']} tables with header cells, {total['Link']} links.")
 
+def validate():
+    """The PDF/UA-1 validation of veraPDF, https://verapdf.org."""
+    program = os.environ.get("VERAPDF") or shutil.which("verapdf")
+    if not program:
+        print("veraPDF is not installed, so its validation was not run.")
+        return
+    files = sorted((ROOT / "dist" / "downloads").glob("*.pdf"))
+    out = subprocess.run([program, "-f", "ua1", "--format", "text", *map(str, files)], capture_output=True, text=True).stdout
+    passed = len(re.findall(r"^PASS ", out, re.M))
+    if passed != len(files):
+        sys.exit(f"FAIL: veraPDF accepts {passed} of {len(files)} PDFs as PDF/UA-1.\n{out}")
+    print(f"PASS: veraPDF accepts all {passed} PDFs as PDF/UA-1.")
+
 if __name__ == "__main__":
     main()
+    validate()
