@@ -1,29 +1,34 @@
 (function(){
 'use strict';
 const data=window.WORKBOOK;if(!data)return;
-const questions=new Map(),weeks=new Map();
-for(const w of data.weeks){weeks.set(w.week,w);for(const p of w.problems)for(const q of p.questions)questions.set(q.id,q);}
+const questions=new Map(),weeks=new Map(),progress=[];
+for(const w of data.weeks){weeks.set(w.week,w);for(const p of w.problems)for(const q of p.questions)questions.set(q.id,q);
+ const labels=[...document.querySelectorAll('[data-week-progress="'+w.week+'"]')],bars=[...document.querySelectorAll('[data-progress-bar="'+w.week+'"]')];
+ if(labels.length||bars.length)progress.push({qs:w.problems.flatMap(p=>p.questions),labels,bars});
+}
 const key=document.documentElement.dataset.store,sections=['answers','hints'];let state={answers:{},hints:{}};
 const copy=value=>JSON.parse(JSON.stringify(value)),isMap=value=>value&&typeof value==='object'&&!Array.isArray(value);
+const dirty={answers:new Set(),hints:new Set()};
 try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(isMap(saved))for(const k of sections)if(isMap(saved[k]))state[k]=saved[k];}catch(e){}
 let baseline=copy(state);
-function save(){  // write only what changed on this page, so that two open tabs do not undo each other
+function save(section,id){  // write only what changed on this page, so that two open tabs do not undo each other
+ if(section)dirty[section].add(id);
  try{
   const stored=JSON.parse(localStorage.getItem(key)||'null'),merged={};
-  for(const section of sections){
-   merged[section]=isMap(stored?.[section])?{...stored[section]}:{};
-   for(const id of new Set([...Object.keys(baseline[section]),...Object.keys(state[section])])){
-    if(JSON.stringify(state[section][id])===JSON.stringify(baseline[section][id]))continue;
-    if(id in state[section])merged[section][id]=state[section][id];else delete merged[section][id];
+  for(const sec of sections){
+   merged[sec]=isMap(stored?.[sec])?{...stored[sec]}:{};
+   for(const qid of dirty[sec]){
+    if(JSON.stringify(state[sec][qid])===JSON.stringify(baseline[sec][qid]))continue;
+    if(qid in state[sec])merged[sec][qid]=state[sec][qid];else delete merged[sec][qid];
    }
   }
-  localStorage.setItem(key,JSON.stringify(merged));state=merged;
- }catch(e){}
- baseline=copy(state);
+  const text=JSON.stringify(merged);localStorage.setItem(key,text);state=merged;baseline=JSON.parse(text);
+ }catch(e){baseline=copy(state);}
+ dirty.answers.clear();dirty.hints.clear();
 }
 window.addEventListener('storage',event=>{
  if(event.key!==key)return;
- try{const latest=JSON.parse(event.newValue);if(isMap(latest?.answers)&&isMap(latest?.hints)){state=latest;baseline=copy(state);updateProgress();}}catch(e){}
+ try{const latest=JSON.parse(event.newValue);if(isMap(latest?.answers)&&isMap(latest?.hints)){state=latest;baseline=copy(state);dirty.answers.clear();dirty.hints.clear();updateProgress();}}catch(e){}
 });
 // An answer is a matrix (saved as rows of strings), a list of named boxes (saved as a list of strings), or a choice.
 function cells(root){return [...root.querySelectorAll('[data-cell]')];}
@@ -38,11 +43,13 @@ function writeAnswer(q,form,value){
  const flat=Array.isArray(value)?value.flat():[];cells(form).forEach((cell,i)=>{cell.value=String(flat[i]??'');});
 }
 function markCells(q,section,result){  // point to the box in a list, but only to the row in a matrix
- const wrong=new Set(result?.wrong||[]);
- cells(section).forEach((cell,i)=>{const bad=wrong.has(Math.floor(i/width(q)));cell.classList.toggle('cell-wrong',bad);if(bad)cell.setAttribute('aria-invalid','true');else cell.removeAttribute('aria-invalid');});
+ const wrong=new Set(result?.wrong||[]),w=width(q);
+ cells(section).forEach((cell,i)=>{const bad=wrong.has(Math.floor(i/w));cell.classList.toggle('cell-wrong',bad);if(bad)cell.setAttribute('aria-invalid','true');else cell.removeAttribute('aria-invalid');});
  const group=section.querySelector('[role=radiogroup]');if(group)group.setAttribute('aria-invalid',String(!!result&&!result.correct&&!result.invalid));
 }
 function listNames(names){return names.length<2?names.join(''):names.slice(0,-1).join(', ')+' and '+names[names.length-1];}
+const checks=new Map();  // latest check per question, so typing does not re-evaluate every saved answer
+function checked(q,value){const text=JSON.stringify(value),hit=checks.get(q.id);if(hit&&hit.text===text)return hit.result;const result=AnswerChecker.check(q,value);checks.set(q.id,{text,result});return result;}
 const attempts={};  // wrong tries per part in this visit, so a repeated wrong answer visibly registers
 function feedback(id,result,restoring){  // restoring: re-showing a saved check on page load (no attempt count, no animation)
  const section=document.querySelector('[data-question="'+id+'"]');if(!section)return;
@@ -62,9 +69,9 @@ function feedback(id,result,restoring){  // restoring: re-showing a saved check 
  }
 }
 function updateProgress(){
- for(const [n,w] of weeks){const qs=w.problems.flatMap(p=>p.questions);let count=0;for(const q of qs){const saved=state.answers[q.id];if(saved&&saved.checked&&window.AnswerChecker.check(q,saved.value).correct)count++;}
-  document.querySelectorAll('[data-week-progress="'+n+'"]').forEach(e=>e.textContent=count+' of '+qs.length+' checked');
-  document.querySelectorAll('[data-progress-bar="'+n+'"]').forEach(e=>{e.max=qs.length;e.value=count;});
+ for(const {qs,labels,bars} of progress){let count=0;for(const q of qs){const saved=state.answers[q.id];if(saved&&saved.checked&&checked(q,saved.value).correct)count++;}
+  for(const e of labels)e.textContent=count+' of '+qs.length+' checked';
+  for(const e of bars){e.max=qs.length;e.value=count;}
  }
 }
 function renderHints(id){
@@ -76,16 +83,16 @@ function renderHints(id){
 }
 for(const form of document.querySelectorAll('[data-answer-form]')){
  const id=form.dataset.answerForm,q=questions.get(id),saved=state.answers[id];
- if(saved){writeAnswer(q,form,saved.value);if(saved.checked)feedback(id,AnswerChecker.check(q,saved.value),true);}
- form.addEventListener('submit',event=>{event.preventDefault();const value=readAnswer(q,form),result=AnswerChecker.check(q,value);state.answers[id]={value,checked:!result.invalid};feedback(id,result);save();updateProgress();});
- form.addEventListener('input',()=>{state.answers[id]={value:readAnswer(q,form),checked:false};feedback(id,null);save();updateProgress();});
+ if(saved){writeAnswer(q,form,saved.value);if(saved.checked)feedback(id,checked(q,saved.value),true);}
+ form.addEventListener('submit',event=>{event.preventDefault();const value=readAnswer(q,form),result=checked(q,value);state.answers[id]={value,checked:!result.invalid};feedback(id,result);save('answers',id);updateProgress();});
+ form.addEventListener('input',()=>{state.answers[id]={value:readAnswer(q,form),checked:false};feedback(id,null);save('answers',id);updateProgress();});
 }
 for(const button of document.querySelectorAll('[data-hint]')){
- const id=button.dataset.hint;renderHints(id);button.addEventListener('click',()=>{if(button.getAttribute('aria-disabled')==='true')return;state.hints[id]=(Number(state.hints[id])||0)+1;renderHints(id);save();});
+ const id=button.dataset.hint;renderHints(id);button.addEventListener('click',()=>{if(button.getAttribute('aria-disabled')==='true')return;state.hints[id]=(Number(state.hints[id])||0)+1;renderHints(id);save('hints',id);});
 }
 for(const button of document.querySelectorAll('[data-reset-week]'))button.addEventListener('click',()=>{
  const n=Number(button.dataset.resetWeek),w=weeks.get(n);if(!window.confirm('Clear saved answers and hints for Week '+n+' on this browser?'))return;
- for(const p of w.problems){for(const q of p.questions){delete state.answers[q.id];delete state.hints[q.id];const form=document.querySelector('[data-answer-form="'+q.id+'"]');if(form)form.reset();feedback(q.id,null);renderHints(q.id);}for(const details of document.querySelectorAll('[data-solution^="'+p.id+'"],[data-picture^="'+p.id+'"]'))details.open=false;}
+ for(const p of w.problems){for(const q of p.questions){delete state.answers[q.id];delete state.hints[q.id];dirty.answers.add(q.id);dirty.hints.add(q.id);const form=document.querySelector('[data-answer-form="'+q.id+'"]');if(form)form.reset();feedback(q.id,null);renderHints(q.id);}for(const details of document.querySelectorAll('[data-solution^="'+p.id+'"],[data-picture^="'+p.id+'"]'))details.open=false;}
  save();updateProgress();const toast=document.querySelector('.toast');toast.textContent='Week '+n+' reset.';setTimeout(()=>toast.textContent='',2500);
 });
 updateProgress();

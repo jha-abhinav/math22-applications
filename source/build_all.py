@@ -3,18 +3,19 @@
 import subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
+PYTHON = sys.executable
 STEPS = [
-    ["python3", "source/validate_math.py"],
-    ["python3", "source/make_figures.py"],
-    ["python3", "tests/check_figures.py"],
-    ["python3", "source/make_map.py"],
-    ["python3", "source/build.py"],
-    ["python3", "tests/check_arithmetic.py"],
-    ["python3", "source/build_pdfs.py"],
-    ["python3", "tests/check_pdfs.py"],
-    ["python3", "tests/validate_site.py"],
+    [PYTHON, "source/validate_math.py"],
+    [PYTHON, "source/make_figures.py"],
+    [PYTHON, "tests/check_figures.py"],
+    [PYTHON, "source/make_map.py"],
+    [PYTHON, "source/build.py"],
+    [PYTHON, "tests/check_arithmetic.py"],
+    [PYTHON, "source/build_pdfs.py"],
+    [PYTHON, "tests/check_pdfs.py"],
+    [PYTHON, "tests/validate_site.py"],
     ["node", "tests/checker.test.cjs"],
-    ["python3", "tests/browser_check.py"],
+    [PYTHON, "tests/browser_check.py"],
 ]
 for step in STEPS:
     print("==>", " ".join(step), flush=True)
