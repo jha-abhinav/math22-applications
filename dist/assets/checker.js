@@ -64,25 +64,6 @@ function evaluate(input,env={}){
  if(peek()!=='end')throw Error('Check for extra symbols or unmatched parentheses.');
  if(!Number.isFinite(result))throw Error('The expression is not finite at the values being checked.');return result;
 }
-function splitVector(text){
- text=String(text).replace(/\\[,;:!]/g,' ').replace(/\\(?:left|right)(?![a-z])/gi,'').replace(/\\langle(?![a-z])/g,'<').replace(/\\rangle(?![a-z])/g,'>').trim();
- if((text[0]==='['&&text.at(-1)===']')||(text[0]==='<'&&text.at(-1)==='>'))text=text.slice(1,-1);
- if(text[0]==='('&&text.at(-1)===')'){
-  let d=0,wrap=true;for(let i=0;i<text.length-1;i++){if(text[i]==='(')d++;if(text[i]===')')d--;if(d===0){wrap=false;break;}}
-  if(wrap)text=text.slice(1,-1);
- }
- let d=0,current='',parts=[];
- for(const ch of text){if('({['.includes(ch))d++;if(')}]'.includes(ch))d--;if((ch===','||ch===';')&&d===0){parts.push(current.trim());current='';}else current+=ch;}
- parts.push(current.trim());if(d!==0)throw Error('Check your vector parentheses.');return parts;
-}
-const points=[
- {x:.31,y:.47,z:.61,u:.23,v:.37,w:.17,r:.41,t:.52,phi:.43,theta:.82,rho:.57,a:1.3,b:.7,h:2,c:3.7},
- {x:1.17,y:.83,z:.39,u:.71,v:1.31,w:.52,r:1.23,t:1.47,phi:1.12,theta:2.13,rho:.81,a:2.1,b:.9,h:3,c:3.7},
- {x:-.63,y:1.29,z:.72,u:1.41,v:.91,w:.34,r:.68,t:2.31,phi:.78,theta:3.14,rho:1.11,a:.9,b:1.2,h:1.5,c:3.7},
- {x:2.13,y:-.37,z:1.41,u:.43,v:2.17,w:.73,r:1.71,t:4.11,phi:2.11,theta:4.71,rho:1.39,a:1.7,b:1.1,h:2.4,c:3.7},
- {x:.79,y:2.31,z:-.53,u:2.37,v:.61,w:.91,r:2.11,t:5.37,phi:1.53,theta:5.29,rho:2.13,a:2.3,b:1.4,h:3.1,c:3.7}
-];
-function close(a,b,tol=1e-6){return Math.abs(a-b)<=Math.max(1e-7,tol*Math.abs(b));}
 // A numerical answer is correct when it agrees with the exact value to n decimal places,
 // i.e. lies within half a unit of the n-th decimal place (default n = 2; a question may override).
 function decimalClose(value,exact,places){
@@ -91,11 +72,38 @@ function decimalClose(value,exact,places){
 // Two decimal places, except that answers smaller than 0.1 need two significant digits
 // (otherwise 0 would count as correct for an answer like 0.002).
 function defaultPlaces(exact){const a=Math.abs(exact);return a>=0.1||a===0?2:1-Math.floor(Math.log10(a));}
-function isConstant(text){try{evaluate(text);return true;}catch(e){return false;}}
-function sameExpression(input,expected,kind,tol){
- const vals=points.map(env=>evaluate(input,env)),refs=points.map(env=>evaluate(expected,env));
- if(kind==='potential')return vals.every((x,i)=>close(x-vals[0],refs[i]-refs[0],tol));
- return vals.every((x,i)=>close(x,refs[i],tol));
+// Several boxes checked together. A cell that does not parse is reported by name and nothing is graded.
+function readCell(text,name,env){
+ try{return evaluate(text,env);}catch(error){throw Error(name+': '+error.message);}
+}
+// Matrices arrive as rows of strings. With compare 'rows', each row stands for an equation, so any nonzero
+// multiple of the expected row is the same equation and is accepted; otherwise entries are compared one by one.
+function checkMatrix(question,input){
+ const rows=question.expected,name=i=>'row '+(question.rows?.[i]??i+1);
+ const cells=rows.map((row,i)=>row.map((_,j)=>String(input?.[i]?.[j]??'').trim()));
+ if(cells.every(row=>row.every(cell=>!cell)))return {correct:false,invalid:true,message:'Enter an answer first.'};
+ if(cells.some(row=>row.some(cell=>!cell)))return {correct:false,invalid:true,message:'Fill in every entry; write 0 where a term is missing.'};
+ const got=cells.map((row,i)=>row.map((cell,j)=>readCell(cell,name(i)+', entry '+(j+1)))),want=rows.map(row=>row.map(cell=>evaluate(cell)));
+ const ok=want.map((row,i)=>{
+  if(question.compare!=='rows')return row.every((x,j)=>decimalClose(got[i][j],x,question.decimals??defaultPlaces(x)));
+  const k=row.reduce((best,x,j)=>Math.abs(x)>Math.abs(row[best])?j:best,0),scale=got[i][k]/row[k];
+  return Math.abs(scale)>1e-9&&row.every((x,j)=>Math.abs(got[i][j]-scale*x)<=1e-6*Math.abs(scale*row[k]));
+ });
+ return {correct:ok.every(Boolean),invalid:false,wrong:ok.flatMap((v,i)=>v?[]:[i]),names:rows.map((_,i)=>name(i))};
+}
+// Named boxes: a number, or (when the box lists sample points) a formula compared at those points.
+function checkFields(question,input){
+ const fields=question.fields,cells=fields.map((_,i)=>String(input?.[i]??'').trim());
+ if(cells.every(cell=>!cell))return {correct:false,invalid:true,message:'Enter an answer first.'};
+ if(cells.some(cell=>!cell))return {correct:false,invalid:true,message:'Fill in every box.'};
+ const ok=fields.map((field,i)=>{
+  if(field.at){
+   const at=field.at,want=at.map(env=>evaluate(field.expected,env)),size=Math.max(...want.map(Math.abs));
+   return at.map(env=>readCell(cells[i],field.name,env)).every((x,k)=>Math.abs(x-want[k])<=1e-3*size);
+  }
+  const exact=evaluate(field.expected);return decimalClose(readCell(cells[i],field.name),exact,field.decimals??defaultPlaces(exact));
+ });
+ return {correct:ok.every(Boolean),invalid:false,wrong:ok.flatMap((v,i)=>v?[]:[i]),names:fields.map(field=>field.name)};
 }
 function check(question,input){
  try{
@@ -103,27 +111,10 @@ function check(question,input){
    if(input===null||input===undefined||input==='')return {correct:false,invalid:true,message:'Choose an answer first.'};
    return {correct:String(input)===String(question.expected),invalid:false};
   }
-  if(!String(input||'').trim())return {correct:false,invalid:true,message:'Enter an answer first.'};
-  if(question.kind==='vector'){
-   const parts=splitVector(input);
-   if(parts.length!==question.expected.length)return {correct:false,invalid:true,message:'Enter '+question.expected.length+' components separated by commas.'};
-   if(question.semantic==='curl'){
-    const derivative=(expr,variable,env)=>{const h=1e-5*Math.max(1,Math.abs(env[variable]));return (evaluate(expr,{...env,[variable]:env[variable]+h})-evaluate(expr,{...env,[variable]:env[variable]-h}))/(2*h);};
-    const valid=points.every(env=>{
-     if(question.firstComponentZero&&!close(evaluate(parts[0],env),0))return false;
-     const actual=[derivative(parts[2],'y',env)-derivative(parts[1],'z',env),derivative(parts[0],'z',env)-derivative(parts[2],'x',env),derivative(parts[1],'x',env)-derivative(parts[0],'y',env)];
-     return actual.every((value,i)=>close(value,evaluate(question.curlTarget[i],env),3e-5));
-    });
-    return {correct:valid,invalid:false};
-   }
-   const places=e=>question.decimals??defaultPlaces(e);
-   const ok=parts.map((x,i)=>isConstant(question.expected[i])?decimalClose(evaluate(x),evaluate(question.expected[i]),places(evaluate(question.expected[i]))):sameExpression(x,question.expected[i],'expression',question.tolerance));
-   return {correct:ok.every(Boolean),invalid:false,wrongParts:ok.map((v,i)=>v?0:i+1).filter(Boolean)};
-  }
-  if(question.kind==='expression'||question.kind==='potential')return {correct:sameExpression(input,question.expected,question.kind,question.tolerance),invalid:false};
-  const value=evaluate(input),exact=evaluate(question.expected),correct=decimalClose(value,exact,question.decimals??defaultPlaces(exact));
-  return {correct,invalid:false,value,close:!correct&&Math.abs(value-exact)<=0.02*Math.max(Math.abs(exact),1e-12)};
+  if(question.kind==='matrix')return checkMatrix(question,input);
+  if(question.kind==='fields')return checkFields(question,input);
+  throw Error('Unknown kind of question.');
  }catch(error){return {correct:false,invalid:true,message:error.message};}
 }
-const api={evaluate,check,splitVector,normalize,decimalClose,defaultPlaces};root.AnswerChecker=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+const api={evaluate,check,defaultPlaces};root.AnswerChecker=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

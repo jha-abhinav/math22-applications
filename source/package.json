@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Only for source/speak_math.mjs, which puts the formulas of the PDFs into words",
+  "dependencies": {
+    "mathjax-full": "3.2.1",
+    "speech-rule-engine": "4.1.6"
+  }
+}

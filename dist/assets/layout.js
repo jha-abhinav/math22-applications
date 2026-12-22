@@ -1,7 +1,7 @@
 /* Collapsible weeks sidebar. Loaded in <head> (not deferred) so the saved state applies before the page paints. */
 (function(){
 'use strict';
-const KEY='math22-weeks-collapsed',root=document.documentElement;
+const root=document.documentElement,KEY=root.dataset.store+'-weeks-collapsed';
 let collapsed=false;
 try{collapsed=localStorage.getItem(KEY)==='1';}catch(e){}
 root.classList.toggle('weeks-collapsed',collapsed);

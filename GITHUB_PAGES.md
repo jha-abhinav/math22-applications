@@ -13,8 +13,8 @@ git remote add origin https://github.com/YOUR-USERNAME/math22-applications.git
 git push -u origin main
 ```
 
-All links are relative, so the site works under any project subpath. The workflow runs `tests/validate_site.py` and `tests/checker.test.cjs` before deploying.
+All links are relative, so the site works under any project subpath. The deploy workflow runs `tests/validate_site.py` and `tests/checker.test.cjs` first. On a pull request, `.github/workflows/check.yml` also recomputes the printed arithmetic and opens every page in Chrome and checks math, layout, and accessibility. Work on a branch and open a pull request; merging it to `main` is what puts a change on the live site.
 
 Simpler alternative: put only the contents of `dist/` at the root of a repository and choose **Deploy from a branch** (`main`, `/(root)`). Keep `.nojekyll`.
 
-The worksheet PDFs link to `https://jha-abhinav.github.io/math22-applications/`. If you publish under a different account or repository name, change that address in `source/build_pdfs.py` and rebuild the PDFs.
+The worksheet PDFs link to `https://jha-abhinav.github.io/math22-applications/`. If you publish under a different account or repository name, change `REPO` in `source/content/course.py` (and the account name in `source/build_pdfs.py`) and rebuild the PDFs.

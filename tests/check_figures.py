@@ -22,6 +22,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch
 from matplotlib.collections import LineCollection, PathCollection
 from matplotlib.text import Text
 
@@ -245,6 +246,20 @@ def audit_figure(name):
                 if smaller > 0 and area / smaller > OVERLAP_FRACTION:
                     fails.append(f"{name}: text overlap {area / smaller:.0%}: {k1} '{clip_fmt(t1.get_text())}'"
                                  f" x {k2} '{clip_fmt(t2.get_text())}'")
+
+    # 2b. Drawn arrows (not annotation leaders) crossing a label.
+    for ax in f.axes:
+        if ax.name == "3d":
+            continue
+        for patch in ax.patches:
+            if not isinstance(patch, FancyArrowPatch) or not patch.get_visible():
+                continue
+            track = patch.get_path().transformed(patch.get_transform()).interpolated(40).vertices
+            for t, b, _, kind, owner in texts:
+                if kind == "text" and owner is ax and not has_opaque_mask(t):
+                    inside = ((track[:, 0] > b.x0 + 1) & (track[:, 0] < b.x1 - 1) & (track[:, 1] > b.y0 + 1) & (track[:, 1] < b.y1 - 1))
+                    if inside.any():
+                        fails.append(f"{name}: an arrow crosses the label '{clip_fmt(t.get_text())}'")
 
     # 3. Annotations on data, legend over data/annotations.
     for ax in f.axes:

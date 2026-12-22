@@ -1,0 +1,25 @@
+name: Check the site
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Pages, links, data, and downloads
+        run: python3 tests/validate_site.py
+      - name: Arithmetic printed in the problems
+        run: python3 tests/check_arithmetic.py
+      - name: Answer checker
+        run: node tests/checker.test.cjs
+      - name: Tags and reading order of the PDFs
+        run: pip install pikepdf && python3 tests/check_pdfs.py
+      - name: Math, layout, and accessibility in Chrome
+        run: python3 tests/browser_check.py

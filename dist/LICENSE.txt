@@ -27,7 +27,7 @@ This site reuses the code and design of "Around the World in 80 Integrals"
 Third-party material included in this site keeps its own license:
 
 - MathJax (dist/assets/vendor/mathjax/): Apache License 2.0; see its LICENSE and NOTICE files.
-- MathLive (dist/assets/vendor/mathlive/): MIT License, Copyright (c) Arno Gourdol; see its LICENSE.txt.
+- axe-core (tests/vendor/axe.min.js, used only by the tests): Mozilla Public License 2.0.
 - Land outlines on the home-page map (dist/assets/world-map.svg): Natural Earth, public domain.
 - Published data values are facts from the cited sources; the source pages remain the property of
   their publishers.

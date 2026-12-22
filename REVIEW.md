@@ -12,8 +12,8 @@ Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Status of the fir
 - `source/validate_math.py`: every checked answer re-derived independently in SymPy from the model, plus sanity checks against published values (wind chill chart, CO₂ critical point, census total, NOAA’s Chimborazo statement, surface pressure, and others).
 - `tests/checker.test.cjs`: every expected answer accepted, a wrong answer rejected, rounded answers accepted at each part’s precision, coarser answers rejected, LaTeX and Unicode input.
 - `source/build_pdfs.py`: all 18 PDFs compile with no errors, overfull boxes, or missing glyphs.
-- `tests/validate_site.py`: pages, links, anchors, assets, PDFs, CSVs, MathJax and MathLive bundles, context length, model panels, figures, a storage key distinct from the Math 23B site, and GitHub project-subpath compatibility.
-- `tests/browser_math_check.py`: every page rendered in headless Chrome at phone width with every hint revealed: no MathJax errors and no sideways scrolling.
+- `tests/validate_site.py`: pages, links, anchors, assets, PDFs, CSVs, the MathJax bundle, context length, model panels, figures, a storage key distinct from the Math 23B site, and GitHub project-subpath compatibility.
+- `tests/browser_check.py`: every page rendered in headless Chrome at phone width with every hint revealed: no MathJax errors and no sideways scrolling.
 - Every figure was looked at and relabeled where text overlapped.
 - Prose was checked against the computed values; unsourced descriptive claims found in review were removed or replaced with sourced ones.
 
@@ -29,12 +29,22 @@ Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Status of the fir
 
 Every number added in these passes is re-derived in `source/validate_math.py` (`prose_checks`).
 
+## Revision log: linear steps (December 22, 2026)
+4. **One line of reasoning.** The designer found that a paper checklist beside separate answer boxes made the problems non-linear. All 27 problems are now written in steps, following `source/WRITING_GUIDE.md`: a short paragraph, then boxes that check that same work, then the step worked out. There are 169 checks (81 before). The former checklists, discussion questions, and reality checks became checked steps, or were cut where they only repeated something.
+   - `validate_math.py` derives all 169 answers again from the published values and re-derives the numbers in the prose.
+   - Figures were redrawn where labels touched lines, and captions now match the step after which they appear.
+   - The first format, the unused visual math editor (MathLive), and the unused code for videos and picture hints were removed.
+5. **Accessibility.** The site was rebuilt to WCAG 2.1 AA. What was wrong before: formulas had no text for screen readers, answer boxes had no names that said which entry they were, several colors and most figure labels had too little contrast, some figures used color alone, and pages scrolled sideways at 320 px. `tests/browser_check.py` now tests all of this on every page.
+   - The PDFs are now built with LuaLaTeX and tagged, with every formula in words. `tests/check_pdfs.py` reads all 18 by their tags, in the order of the website.
+   - veraPDF 1.30.4 accepts all 18 PDFs as PDF/UA-1. Its first run found two font problems, now fixed: an optional font table that LuaTeX fills wrongly, and large brackets, roots, and integral signs without Unicode characters.
+   - Still open: a test by someone who uses a screen reader, on the pages and on the PDFs.
+
 ## Open items for the designer
 - Titles, subtitles, region labels, and the choice of settings are first drafts for your approval.
-- Photographs, YouTube video cards, picture hints, and whiteboard kits are not included yet.
+- YouTube video cards, picture hints, and whiteboard kits are not included yet.
 - Some models rest on labeled assumptions that you may want to change: the California Aqueduct’s 2:1 side slopes (the source gives only width and depth), the symmetric Mauna Kea–Mauna Loa surface and its 20 km unit, the bowl width of Typhoon Tip, and the lodge’s position on Taranaki.
 - Published values that disagree between sources are noted on their cards (Fuji trailheads, Chimborazo’s height, the Colosseum arena, FAST’s panel count, CO₂’s critical temperature in the Max Planck article).
 
 ## Limits
 - The answer checker samples formulas numerically; it does not grade reasoning, sketches, or units on paper.
-- Models are teaching simplifications; every solution ends by comparing the model with published values.
+- Models are teaching simplifications; each problem compares its model with published values.
