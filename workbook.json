@@ -2782,7 +2782,7 @@
     "Compute partial derivatives by treating the other variables as constants",
     "Interpret a partial derivative through its sign and its units, and compare sensitivities",
     "Estimate a partial derivative from a table",
-    "Compute second partial derivatives, interpret them, and check that the mixed ones agree"
+    "Compute second partial derivatives, interpret them, and check that the mixed partial derivatives agree"
    ],
    "formulas": [
     "$f_x(a,b)$ is the derivative of $f$ in $x$ with $y$ held at $b$; its units are units of $f$ per unit of $x$",
@@ -3390,7 +3390,7 @@
       {
        "title": "Heating a dense gas",
        "scene": "Does heating raise the pressure more when the gas is dense, or when it is thin?",
-       "algebra": "Ask how $\\partial P/\\partial T$ changes with $V$. This is a *mixed* derivative. Clairaut’s theorem says that differentiating in the other order gives the same result.",
+       "algebra": "Ask how $\\partial P/\\partial T$ changes with $V$. This is a *mixed partial derivative*. Clairaut’s theorem says that differentiating in the other order gives the same result.",
        "worked": [
         "Both are $-\\dfrac{R}{(V-b)^2}\\approx-3.32$. The sign is negative, so $\\partial P/\\partial T$ falls as the volume grows. A dense gas is the one that reacts strongly to heat."
        ],
@@ -5547,7 +5547,7 @@
        "scene": "Could a point be the highest along the $x$-axis and along the $y$-axis, and still not be a summit?",
        "algebra": "Look at $g(x,y)=-x^2-y^2+4xy$ at the origin. Along both axes it has a maximum there. Now include $g_{xy}=4$.",
        "worked": [
-        "$D=4-16=-12<0$, a saddle, and $g(1,1)=2$ is above $g(0,0)=0$. Along the diagonal $y=x$ the land rises. The mixed derivative is what sees the diagonals."
+        "$D=4-16=-12<0$, a saddle, and $g(1,1)=2$ is above $g(0,0)=0$. Along the diagonal $y=x$ the land rises. The mixed partial derivative is what sees the diagonals."
        ],
        "picture": false,
        "space": 1.8,
@@ -6330,7 +6330,7 @@
        "scene": "The latitude $\\varphi$ on a map is the angle of the vertical, the direction of a hanging weight. The vertical is perpendicular to sea level, and on an ellipse it misses the center.",
        "algebra": "So we need the point of the ellipse whose normal has the direction $(\\cos\\varphi,\\sin\\varphi)$. That is the point where $f=x\\cos\\varphi+z\\sin\\varphi$ is largest.",
        "worked": [
-        "The level lines of $f$ are perpendicular to $(\\cos\\varphi,\\sin\\varphi)$. The last one that still meets the ellipse only touches it. There the ellipse has this direction as its normal."
+        "The level curves of $f$ are perpendicular to $(\\cos\\varphi,\\sin\\varphi)$. The last one that still meets the ellipse only touches it. There the ellipse has this direction as its normal."
        ],
        "picture": true,
        "space": 1.8,
@@ -6392,7 +6392,7 @@
      ],
      "figure": {
       "file": "w08-p2",
-      "alt": "A meridian cross-section of an exaggerated flattened ellipse with points at latitudes 8 degrees and 40 degrees, each with its outward normal arrow and a dotted radius to the center; dashed lines tangent to the ellipse at those points are level lines of f = x cos phi + z sin phi.",
+      "alt": "A meridian cross-section of an exaggerated flattened ellipse with points at latitudes 8 degrees and 40 degrees, each with its outward normal arrow and a dotted radius to the center; dashed lines tangent to the ellipse at those points are level curves of f = x cos phi + z sin phi.",
       "caption": "The flattening is exaggerated. The normal at a place does not point back to the center of Earth."
      },
      "photo": {

@@ -27,7 +27,7 @@ Each week’s skills (from the UCSC catalog description and recent public course
 | Compute partial derivatives by treating the other variables as constants | p1 steps 2 and 3; p2 steps 2 and 3; p3 steps 2 and 3 |
 | Interpret a partial derivative through its sign and its units, and compare sensitivities | p1 step 5; p2 steps 3 and 5; p3 steps 2 and 3 |
 | Estimate a partial derivative from a table | p1 step 4 |
-| Compute second partial derivatives, interpret them, and check that the mixed ones agree | p1 step 5; p2 step 4; p3 steps 4 and 5 |
+| Compute second partial derivatives, interpret them, and check that the mixed partial derivatives agree | p1 step 5; p2 step 4; p3 steps 4 and 5 |
 
 ## Week 5: Trees, pendulums, and weather balloons
 

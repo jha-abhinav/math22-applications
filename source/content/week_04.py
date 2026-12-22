@@ -10,7 +10,7 @@ WEEK = {
   r"Compute partial derivatives by treating the other variables as constants",
   r"Interpret a partial derivative through its sign and its units, and compare sensitivities",
   r"Estimate a partial derivative from a table",
-  r"Compute second partial derivatives, interpret them, and check that the mixed ones agree",
+  r"Compute second partial derivatives, interpret them, and check that the mixed partial derivatives agree",
  ],
  "formulas": [
   r"$f_x(a,b)$ is the derivative of $f$ in $x$ with $y$ held at $b$; its units are units of $f$ per unit of $x$",
@@ -153,7 +153,7 @@ P(
    worked=r"$-1137.6+898.0\approx-240$ atm per liter. The attraction cancels almost four fifths of the first term. Without it, the gas would be much harder to squeeze.", space=2.6),
   step("Heating a dense gas",
    r"Does heating raise the pressure more when the gas is dense, or when it is thin?",
-   r"Ask how $\partial P/\partial T$ changes with $V$. This is a *mixed* derivative. Clairaut’s theorem says that differentiating in the other order gives the same result.",
+   r"Ask how $\partial P/\partial T$ changes with $V$. This is a *mixed partial derivative*. Clairaut’s theorem says that differentiating in the other order gives the same result.",
    fields(r"Differentiate your formula from Step 2 with respect to $V$, at $V=0.2$. Then differentiate the formula for $\partial P/\partial V$ from Step 3 with respect to $T$.", [field("first T, then V", "-0.0820574/(0.2-0.04267)^2", "", "First $T$, then $V$:"), field("first V, then T", "-0.0820574/(0.2-0.04267)^2", "", "First $V$, then $T$:")], [r"The derivative of $\dfrac{R}{V-b}$ in $V$ is $-\dfrac{R}{(V-b)^2}$."]),
    worked=r"Both are $-\dfrac{R}{(V-b)^2}\approx-3.32$. The sign is negative, so $\partial P/\partial T$ falls as the volume grows. A dense gas is the one that reacts strongly to heat.", space=2.2),
   step("Where squeezing stops working",
