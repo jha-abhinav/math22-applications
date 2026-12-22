@@ -13,7 +13,7 @@ OUT = Path(__file__).resolve().parents[1] / "dist" / "assets" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 PNG = Path(__file__).resolve().parent / "figures_png"  # raster copies for the PDFs (not served)
 PNG.mkdir(exist_ok=True)
-INK, TEAL, ACC, MUTED, LIGHT, GOLD = "#173d38", "#1d7165", "#c55d40", "#60726a", "#e4eee6", "#b8892b"
+INK, TEAL, ACC, MUTED, LIGHT, GOLD = "#173d38", "#1d7165", "#b34a2c", "#566860", "#e4eee6", "#876110"
 MIN_FONT = 11.0  # smallest type allowed in any figure; anything smaller is raised in save()
 plt.rcParams.update({
     "font.size": 12.0, "axes.labelsize": 12.5, "axes.titlesize": 13.0,
@@ -127,7 +127,7 @@ def _():
     ax.text(0.62, 0.16, r"$i=51.6^\circ$", color=TEAL, fontsize=11.5, ha="center", va="center")
     ph = np.radians(45.6); pl = np.array([np.cos(ph), np.sin(ph)])
     ax.plot(*pl, "o", color=INK)
-    ax.annotate("place at latitude $\\varphi$", xy=(pl[0] + 0.01, pl[1] - 0.02), xytext=(0.82, 0.66),
+    ax.annotate("place at latitude $\\varphi$", xy=(pl[0] + 0.01, pl[1] - 0.02), xytext=(1.04, 0.80),
                 color=INK, fontsize=11.5, va="center", ha="left",
                 arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
     proj = pl - (pl @ np.array([np.cos(i), np.sin(i)])) * np.array([np.cos(i), np.sin(i)])
@@ -216,8 +216,7 @@ def _():
     ax.plot(V, W(-20, V), color=INK, lw=2, label="formula, T = −20 °C")
     ax.plot([20, 30, 40], [-30, -33, -34], "o", color=ACC, label="chart (rounded)")
     s = 0.16 * 30**-0.84 * (-11.37 + 0.3965 * -20); vv = np.linspace(15, 45, 10)
-    ax.plot(vv, W(-20, 30) + s * (vv - 30), color=TEAL, lw=1.6, label=f"tangent at 30 km/h, slope {s:.3f}")
-    ax.plot([20, 40], [-34, -36], color=ACC, lw=1.2, ls="--") if False else None
+    ax.plot(vv, W(-20, 30) + s * (vv - 30), color=TEAL, lw=1.6, label=f"tangent at 30 km/h, slope −{-s:.3f}")
     ax.plot([20, 40], [-30, -34], color=ACC, lw=1.4, ls="--", label="chart secant, slope −0.2")
     ax.set_xlabel("wind speed V (km/h)"); ax.set_ylabel("wind chill W (°C)")
     ax.set_xlim(5, 60); ax.set_ylim(-39, -21.5)
@@ -252,8 +251,8 @@ def _():
     P = lambda V, T: R * T / (V - b) - a / V**2
     f, ax = plt.subplots(figsize=(7.2, 4.6), constrained_layout=True)
     V = np.linspace(0.062, 0.5, 400)
-    for T, col, lab in ((280, MUTED, "280 K"), (303.96, ACC, "304 K (critical)"), (343.15, TEAL, "343 K (70 °C)")):
-        ax.plot(V, P(V, T), color=col, lw=2, label=lab)
+    for T, col, dash, lab in ((280, MUTED, "-.", "280 K"), (303.96, ACC, "-", "304 K (critical)"), (343.15, TEAL, (0, (7, 1.5)), "343 K (70 °C)")):
+        ax.plot(V, P(V, T), color=col, lw=2, ls=dash, label=lab)
     ax.plot(3 * b, P(3 * b, 303.96), "o", color=ACC)
     ax.annotate("critical point\n$P_V=P_{VV}=0$", (3 * b, P(3 * b, 303.96)), (0.17, 112), color=ACC, fontsize=11.5,
                 arrowprops=dict(arrowstyle="-", color=ACC))
@@ -321,13 +320,12 @@ def _():
     for k_, (px, py) in pos.items():
         a1.text(px, py, f"${k_}$", ha="center", va="center", fontsize=15, color=INK,
                 bbox=dict(boxstyle="circle", fc=LIGHT, ec=TEAL))
-    for a_, b_, lab in (("V", "T", r"$\partial V/\partial T$"), ("V", "p", r"$\partial V/\partial p$"),
-                        ("p", "T", r"$dp/dT$"), ("T", "h", r"$dT/dh$"), ("h", "t", r"$dh/dt$")):
-        (x1, y1), (x2, y2) = pos[a_], pos[b_]
-        a1.annotate("", (x2, y2 + 0.06 if y2 < y1 else y2), (x1, y1 - 0.06),
-                    arrowprops=dict(arrowstyle="-|>", color=MUTED))
-        a1.text((x1 + x2) / 2 + (0.07 if a_ == "p" else 0.03), (y1 + y2) / 2 + (0.05 if a_ == "p" else 0),
-                lab, color=TEAL, fontsize=11.5, ha="center", va="center")
+    for a_, b_, lab, at, ha in (("V", "T", r"$\partial V/\partial T$", (0.31, 0.80), "right"),
+                                ("V", "p", r"$\partial V/\partial p$", (0.69, 0.80), "left"),
+                                ("p", "T", r"$dp/dT$", (0.5, 0.665), "center"),
+                                ("T", "h", r"$dT/dh$", (0.31, 0.44), "right"), ("h", "t", r"$dh/dt$", (0.54, 0.19), "left")):
+        a1.annotate("", pos[b_], pos[a_], arrowprops=dict(arrowstyle="-|>", color=MUTED, shrinkA=14, shrinkB=14))
+        a1.text(*at, lab, color=TEAL, fontsize=11.5, ha=ha, va="center")
     a1.axis("off"); a1.set_xlim(0, 1); a1.set_ylim(-0.06, 1.04); a1.set_title("Tree diagram", color=INK, fontsize=12.5)
     h = np.linspace(0, 11000, 200); T = 15.04 - 0.00649 * h; p = 101.29 * ((T + 273.1) / 288.08)**5.256
     ratio = (T + 273.1) / 288.14 * (p[0] / p)
@@ -347,11 +345,9 @@ def _():
     Hh = 400 + 2118 * np.exp(-(X**2 + Y**2) / 8)
     cs = ax.contour(X, Y, Hh, levels=[600, 1000, 1500, 2000], colors=TEAL, linewidths=1.2)
     ax.clabel(cs, fmt="%d", fontsize=11.5, inline_spacing=12,
-              manual=[(3.07, -3.07), (-2.25, -2.25), (-1.62, 1.62), (-1.06, -1.06), (0, 0.677)])
+              manual=[(3.07, -3.07), (-2.25, -2.25), (1.62, -1.62), (0, -1.5)])
     ax.plot(0, 0, "^", color=INK, ms=9)
-    ax.annotate("summit", xy=(0, 0), xytext=(-0.20, 3.05), color=INK, fontsize=11.5,
-                ha="center", va="center", arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8),
-                bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.8))
+    ax.text(0, -0.55, "summit", color=INK, fontsize=11.5, ha="center", va="center")
     ax.plot(1, 2, "o", color=ACC)
     ax.annotate("lodge", xy=(1, 2), xytext=(1.32, 2.42), color=ACC, fontsize=11.5, ha="left", va="center",
                 arrowprops=dict(arrowstyle="-", color=ACC, lw=0.8),
@@ -360,11 +356,10 @@ def _():
     ax.text(0.90, 0.50, r"$\nabla h$", color=ACC, fontsize=13, ha="center", va="center",
             bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
     arrow(ax, (1, 2), (-0.2, 2), INK, lw=1.6)
-    ax.text(-2.6, 2.45, "heading west", color=INK, fontsize=11.5,
-            bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85))
+    ax.text(-0.3, 1.92, "west", color=INK, fontsize=11.5, ha="right", va="center", bbox=dict(boxstyle="round,pad=0.08", fc="white", ec="none"))
     t = np.array([2, -1]) / np.sqrt(5)
     ax.plot([1 - t[0] * 1.3, 1 + t[0] * 1.3], [2 - t[1] * 1.3, 2 + t[1] * 1.3], color=GOLD, ls="--", lw=1.4)
-    ax.text(2.32, 1.30, "level", color=GOLD, fontsize=11.5)
+    ax.text(2.32, 1.30, "level", color=GOLD, fontsize=11.5, bbox=dict(boxstyle="round,pad=0.08", fc="white", ec="none"))
     ax.set_aspect("equal"); ax.set_xlabel("x (km east)"); ax.set_ylabel("y (km north)")
     ax.set_xlim(-5.2, 5.2); ax.set_ylim(-5.2, 5.2)
     ax.set_title("Elevation h (m)", color=INK, fontsize=12.5)
@@ -460,7 +455,7 @@ def _():
     f, ax = plt.subplots(figsize=(6.4, 4.8), constrained_layout=True)
     x = np.linspace(-1.6, 1.6, 300); y = np.linspace(-1.1, 1.1, 300); X, Y = np.meshgrid(x, y)
     F = 2.021 + 2.186 * (2 * X**2 - X**4) - 1.5 * Y**2
-    ax.contourf(X, Y, F, levels=np.arange(-1, 4.6, 0.25), cmap="Greens", alpha=0.6)
+    ax.contourf(X, Y, F, levels=np.arange(-1, 4.6, 0.25), cmap="Greens", alpha=0.45)
     ax.contour(X, Y, F, levels=[1.5, 2.021, 2.5, 3.0, 3.5, 4.0], colors=TEAL, linewidths=1)
     ax.plot([-1, 1], [0, 0], "^", color=INK, ms=9)
     ax.text(-1.52, -0.34, "Mauna Loa", color=INK, fontsize=11.5)
@@ -611,11 +606,11 @@ def _():
     f, ax = plt.subplots(figsize=(7.4, 3.9), constrained_layout=True)
     x = np.linspace(0, 10, 300); y = np.linspace(0, 5, 200); X, Y = np.meshgrid(x, y)
     Rr = 3800 + 120 * X + 96 * Y * (5 - Y)
-    im = ax.contourf(X, Y, Rr, levels=np.arange(3800, 5700, 100), cmap="Greens")
+    im = ax.contourf(X, Y, Rr, levels=np.arange(3800, 5700, 100), cmap="Greens", vmin=3800, vmax=6800)  # pale enough for dark labels
     cb = f.colorbar(im, ax=ax, shrink=0.9, aspect=22); cb.set_label("stems per ha")
     cb.ax.tick_params(labelsize=11.5)
     cs = ax.contour(X, Y, Rr, levels=[4200, 4600, 5000, 5400], colors=INK, linewidths=0.9)
-    ax.clabel(cs, fmt="%d", fontsize=11.5, manual=[(2.2, 0.3), (3.98, 4.2), (6.8, 1.0), (9.0, 1.6)])
+    ax.clabel(cs, fmt="%d", fontsize=11.5, manual=[(2.2, 0.3), (3.98, 4.2), (6.8, 1.0), (8.8, 3.6)])
     ax.axvline(5, color=ACC, lw=2); ax.plot([2.5, 7.5], [2.5, 2.5], "o", color=ACC, mec="white")
     ax.annotate("(2.5, 2.5)", xy=(2.5, 2.5), xytext=(1.85, 1.95), color=ACC, fontsize=11.5,
                 ha="center", va="center", arrowprops=dict(arrowstyle="-", color=ACC, lw=0.8),
@@ -654,8 +649,8 @@ def _():
     f, ax = plt.subplots(figsize=(7.2, 4.2), constrained_layout=True)
     R, D = np.sqrt(54 / np.pi), 592; r = np.linspace(0, R, 300)
     ax.plot(r, -D * (1 - r**2 / R**2), color=TEAL, lw=2, label=r"paraboloid $d_1$")
-    ax.plot(r, -D * (1 - r**3 / R**3), color=ACC, lw=2, label=r"steeper walls $d_2$")
-    ax.plot(-r, -D * (1 - r**2 / R**2), color=TEAL, lw=2); ax.plot(-r, -D * (1 - r**3 / R**3), color=ACC, lw=2)
+    ax.plot(r, -D * (1 - r**3 / R**3), color=ACC, lw=2, ls="--", label=r"steeper walls $d_2$")
+    ax.plot(-r, -D * (1 - r**2 / R**2), color=TEAL, lw=2); ax.plot(-r, -D * (1 - r**3 / R**3), color=ACC, lw=2, ls="--")
     ax.axhline(0, color=INK, lw=1); ax.axhline(-350, color=MUTED, lw=0.8, ls=":")
     ax.text(0, -332, "NPS average depth 350 m", color=MUTED, fontsize=11.5, ha="center", va="bottom")
     ax.set_xlabel("distance from the center r (km)"); ax.set_ylabel("depth (m)")
