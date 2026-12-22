@@ -444,7 +444,7 @@ SKILL_MAP = {
  4: ["p1 steps 2 and 3; p2 steps 2 and 3; p3 steps 2 and 3", "p1 step 5; p2 steps 3 and 5; p3 steps 2 and 3", "p1 step 4", "p1 step 5; p2 step 4; p3 steps 4 and 5"],
  5: ["p1 steps 2 and 3", "p1 steps 3 to 5; p2 steps 2 to 5", "p3 steps 1 to 3", "p3 steps 2 and 3"],
  6: ["p1 step 1; p2 step 1; p3 step 1", "p1 steps 3 and 5; p2 step 2", "p1 steps 2 and 4; p2 step 3; p3 steps 3 and 4", "p2 step 2; p3 steps 2 to 5"],
- 7: ["p1 (a)(b), p2 checklist, p3 (a)", "p2 (a)(b); p1 checklist", "p1 (a)(b)(c)", "p3 (b)(c)"],
+ 7: ["p1 step 2; p2 step 1; p3 step 2", "p1 step 4; p2 steps 2, 3, and 5", "p1 steps 1 to 5", "p3 steps 3 to 5"],
  8: ["p1, p2, p3 setups", "p1 (a)(c), p2 (a)(b), p3 (a)(b)", "p1 (b)", "p2 checklist and solution; p3 figure"],
  9: ["p1 (c)", "p1 (a)(b)", "p2 (a)(b)(c)", "p3 (a)(b)(c)"],
  10: ["p1 (a)(b)(c)", "p2 (a)(b)(c)", "p3 (a)(b)(c)", "every problem’s reality-check step"],

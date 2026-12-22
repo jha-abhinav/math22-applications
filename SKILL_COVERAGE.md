@@ -51,10 +51,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Find critical points by solving $f_x=0$ and $f_y=0$ simultaneously | p1 (a)(b), p2 checklist, p3 (a) |
-| Classify critical points with the second derivative test, $D=f_{xx}f_{yy}-f_{xy}^2$ | p2 (a)(b); p1 checklist |
-| Fit a line to data by least squares, as the critical point of a sum of squared errors | p1 (a)(b)(c) |
-| Find absolute extrema on a closed, bounded region by checking interior critical points and the boundary | p3 (b)(c) |
+| Find critical points by solving $f_x=0$ and $f_y=0$ together | p1 step 2; p2 step 1; p3 step 2 |
+| Classify critical points with the second derivative test | p1 step 4; p2 steps 2, 3, and 5 |
+| Fit a line to data by least squares | p1 steps 1 to 5 |
+| Find the largest and smallest value on a closed, bounded region | p3 steps 3 to 5 |
 
 ## Week 8: Parcels, peaks, and cans
 

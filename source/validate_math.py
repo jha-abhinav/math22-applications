@@ -239,20 +239,20 @@ ts = [0, 5, 10, 15, 20]; Cs = [Q(36896, 100), Q(37898, 100), Q(38876, 100), Q(39
 mm, bb = symbols("m b"); E = sum((mm * ti + bb - ci)**2 for ti, ci in zip(ts, Cs))
 so = solve([diff(E, mm), diff(E, bb)], [mm, bb])
 assert diff(E, mm, 2) * diff(E, bb, 2) - diff(E, mm, bb)**2 > 0 and diff(E, mm, 2) > 0
-D["w07-p1-a"] = so[mm]; D["w07-p1-b"] = so[bb]; D["w07-p1-c"] = so[mm] * 25 + so[bb]
+known["w07-p1-a"] = so[mm]; known["w07-p1-b"] = so[bb]; known["w07-p1-c"] = so[mm] * 25 + so[bb]
 fS = Q(2021, 1000) + Q(2186, 1000) * (2 * x**2 - x**4) - Q(3, 2) * y**2
 crS = solve([diff(fS, x), diff(fS, y)], [x, y], dict=True)
 assert sorted(float(q[x]) for q in crS) == [-1.0, 0.0, 1.0]
 DD = diff(fS, x, 2) * diff(fS, y, 2) - diff(fS, x, y)**2
-D["w07-p2-a"] = DD.subs({x: 0, y: 0}); D["w07-p2-b"] = DD.subs({x: 1, y: 0})
-assert D["w07-p2-a"] < 0 and D["w07-p2-b"] > 0 and diff(fS, x, 2).subs(x, 1) < 0
+known["w07-p2-a"] = DD.subs({x: 0, y: 0}); known["w07-p2-b"] = DD.subs({x: 1, y: 0})
+assert known["w07-p2-a"] < 0 and known["w07-p2-b"] > 0 and diff(fS, x, 2).subs(x, 1) < 0
 xi = [q for q in solve(diff(fS, x, 2), x) if 0 < N(q) < 1][0]
-D["w07-p2-c"] = diff(fS, x).subs({x: xi, y: 0}) * 1000 / 20
+known["w07-p2-c"] = diff(fS, x).subs({x: xi, y: 0}) * 1000 / 20
 assert fS.subs({x: 1, y: 0}) == Q(4207, 1000) and fS.subs({x: 0, y: 0}) == Q(2021, 1000)
 yy, ms = symbols("yy ms", positive=True); A = (40 + 2 * 30) * 30
 Pw = A / yy - ms * yy + 2 * yy * sqrt(1 + ms**2)
 cr = solve([diff(Pw, ms), diff(Pw, yy)], [ms, yy], dict=True)[0]
-D["w07-p3-a"] = Pw.subs(cr)
+known["w07-p3-a"] = Pw.subs(cr)
 # closed region [25,35] x [2, 12/5]: no interior critical point; check all four edges
 assert not (2 <= N(cr[ms]) <= 2.4)
 cands = []
@@ -262,10 +262,29 @@ for mv in (2, Q(12, 5)):
 for yv in (25, 35):
     e = Pw.subs(yy, yv); cands += [e.subs(ms, q) for q in solve(diff(e, ms), ms) if 2 <= N(q) <= 2.4]
 vals = sorted(cands, key=lambda q: N(q))
-D["w07-p3-b"] = vals[0]; D["w07-p3-c"] = vals[-1]
+known["w07-p3-b"] = vals[0]; known["w07-p3-c"] = vals[-1]
 for yv in (25, 35):
     for mv in (2, Q(12, 5)):
         assert A / yv - mv * yv > 0  # bottom width stays positive on R
+# -- steps, week 7
+E0 = E.subs({mm: 2, bb: 370}); D["w07-p1-s1"] = [2*20 + 370 - Cs[4], E0]
+D["w07-p1-s2"] = Matrix([[diff(E, mm, 2)/2, diff(E, mm, bb)/2, -diff(E, mm).subs({mm: 0, bb: 0})/2], [diff(E, bb, mm)/2, diff(E, bb, 2)/2, -diff(E, bb).subs({mm: 0, bb: 0})/2]])
+D["w07-p1-s3"] = [so[mm], so[bb]]
+D["w07-p1-s4a"] = [diff(E, mm, 2)*diff(E, bb, 2) - diff(E, mm, bb)**2]; D["w07-p1-s4b"] = 0
+D["w07-p1-s5a"] = [so[mm]*23 + so[bb], Q(41931, 100) - so[mm]*23 - so[bb]]; D["w07-p1-s5b"] = 1
+assert [sign_ > 0 for sign_ in [so[mm]*ti + so[bb] - ci for ti, ci in zip(ts, Cs)]] == [False, True, True, True, False] and E.subs(so) < E0
+D["w07-p2-s1"] = [1, 0, fS.subs({x: 1, y: 0})]
+D["w07-p2-s2"] = [diff(fS, x, 2).subs({x: 0, y: 0}), diff(fS, y, 2)]
+D["w07-p2-s3a"] = [known["w07-p2-a"], known["w07-p2-b"]]; D["w07-p2-s3b"] = 1
+D["w07-p2-s4"] = [xi, known["w07-p2-c"]]
+g7 = -x**2 - y**2 + 4*x*y; D["w07-p2-s5"] = [diff(g7, x, 2)*diff(g7, y, 2) - diff(g7, x, y)**2, g7.subs({x: 1, y: 1})]
+D["w07-p3-s1"] = [Q(3000, 30) - 60, Pw.subs({yy: 30, ms: 2})]
+D["w07-p3-s2"] = [cr[ms], known["w07-p3-a"]]; assert np_ok([41.6], [N(cr[yy])], 0.05)
+D["w07-p3-s3"] = 1
+e7 = Pw.subs(ms, 2); y7 = [q for q in solve(diff(e7, yy), yy) if N(q) > 0][0]
+D["w07-p3-s4"] = [y7, known["w07-p3-b"]]; assert abs(N(e7.subs(yy, y7) - vals[0])) < 1e-12
+D["w07-p3-s5"] = [Pw.subs({ms: Q(12, 5), yy: 25}), Pw.subs({ms: Q(12, 5), yy: 35})]; assert D["w07-p3-s5"][0] == known["w07-p3-c"]
+# -- end steps
 
 # ---------------------------------------------------------------- Week 8
 Lb, Wb, Hb, lm = symbols("Lb Wb Hb lm", positive=True)
