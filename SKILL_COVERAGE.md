@@ -33,10 +33,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Find the tangent plane to the graph of $z=f(x,y)$ and use it as a linear approximation | p1 (a) |
-| Use the total differential to estimate changes and to bound the propagated error of a measurement | p1 (b)(c), p2 (b)(c) |
-| Apply the chain rule when the variables depend on one parameter: $\dfrac{dz}{dt}=f_x\dfrac{dx}{dt}+f_y\dfrac{dy}{dt}$ | p3 (a)(b)(c) |
-| Draw a tree diagram for a chain of dependencies and use it to organize the chain rule | p3 checklist (tree diagram) |
+| Find a tangent plane, and use it to estimate values | p1 steps 2 and 3 |
+| Use the differential to estimate changes and to bound errors | p1 steps 3 to 5; p2 steps 2 to 5 |
+| Apply the chain rule when the inputs depend on time | p3 steps 1 to 3 |
+| Follow a chain of dependencies, with one term for each path | p3 steps 2 and 3 |
 
 ## Week 6: Mountains, storms, and swimming bacteria
 

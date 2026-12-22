@@ -157,24 +157,44 @@ D["w04-p3-s5"] = [crit4[0][vl], crit4[0][tl]]; assert abs(crit4[0][tl] - Q(30418
 dd, hh = symbols("d h", positive=True); V0 = Q(14866, 10); d0, h0 = Q(111, 10), Q(838, 10)
 F = V0 / (pi / 4 * d0**2 * h0); Vol = F * pi / 4 * dd**2 * hh
 Lin = V0 + diff(Vol, dd).subs({dd: d0, hh: h0}) * (11 - d0) + diff(Vol, hh).subs({dd: d0, hh: h0}) * (85 - h0)
-D["w05-p1-a"] = Lin
-D["w05-p1-b"] = diff(Vol, dd).subs({dd: d0, hh: h0}) * Q(1, 100) * d0 + diff(Vol, hh).subs({dd: d0, hh: h0}) * Q(1, 100) * h0
+known["w05-p1-a"] = Lin
+known["w05-p1-b"] = diff(Vol, dd).subs({dd: d0, hh: h0}) * Q(1, 100) * d0 + diff(Vol, hh).subs({dd: d0, hh: h0}) * Q(1, 100) * h0
 oak = pi * Q(15, 10)**2 * 60 * Q(3048, 10000)**3
-D["w05-p1-c"] = 100 * oak / diff(Vol, dd).subs({dd: d0, hh: h0})
+known["w05-p1-c"] = 100 * oak / diff(Vol, dd).subs({dd: d0, hh: h0})
 Lp, Tp = symbols("L T_p", positive=True); gL = 4 * pi**2 * Lp / Tp**2
-D["w05-p2-a"] = gL.subs({Lp: 67, Tp: Q(165, 10)})
-D["w05-p2-b"] = gL.subs({Lp: 67, Tp: Q(165, 10)}) + diff(gL, Tp).subs({Lp: 67, Tp: Q(165, 10)}) * Q(-8, 100)
-D["w05-p2-c"] = 100 * (abs(diff(gL, Lp) / gL).subs({Lp: 67, Tp: Q(165, 10)}) * Q(5, 10)
+known["w05-p2-a"] = gL.subs({Lp: 67, Tp: Q(165, 10)})
+known["w05-p2-b"] = gL.subs({Lp: 67, Tp: Q(165, 10)}) + diff(gL, Tp).subs({Lp: 67, Tp: Q(165, 10)}) * Q(-8, 100)
+known["w05-p2-c"] = 100 * (abs(diff(gL, Lp) / gL).subs({Lp: 67, Tp: Q(165, 10)}) * Q(5, 10)
                        + abs(diff(gL, Tp) / gL).subs({Lp: 67, Tp: Q(165, 10)}) * Q(5, 100))
 hgt = symbols("hgt"); tmin = symbols("tmin")
 Tair = Q(1504, 100) - Q(649, 100000) * hgt
 pair = Q(10129, 100) * ((Tair + Q(2731, 10)) / Q(28808, 100))**Q(5256, 1000)
 H_of_t = 300 * tmin
-D["w05-p3-a"] = diff(Tair.subs(hgt, H_of_t), tmin)
-D["w05-p3-b"] = diff(pair.subs(hgt, H_of_t), tmin).subs(tmin, 0)
+known["w05-p3-a"] = diff(Tair.subs(hgt, H_of_t), tmin)
+known["w05-p3-b"] = diff(pair.subs(hgt, H_of_t), tmin).subs(tmin, 0)
 Vb0 = pi / 6 * Q(15, 10)**3
 Vbal = Vb0 * (Tair + Q(2731, 10)) / (Q(1504, 100) + Q(2731, 10)) * pair.subs(hgt, 0) / pair
-D["w05-p3-c"] = diff(Vbal.subs(hgt, H_of_t), tmin).subs(tmin, 0)
+known["w05-p3-c"] = diff(Vbal.subs(hgt, H_of_t), tmin).subs(tmin, 0)
+# -- steps, week 5
+vd, vh = [diff(Vol, q_).subs({dd: d0, hh: h0}) for q_ in (dd, hh)]
+D["w05-p1-s1"] = [pi/4*d0**2*h0, F]; D["w05-p1-s2"] = [vd, vh]
+D["w05-p1-s3"] = [vd*(11 - d0), vh*(85 - h0), known["w05-p1-a"]]; assert np_ok([1480.8], [N(Vol.subs({dd: 11, hh: 85}))], 0.05)
+D["w05-p1-s4a"] = [100*known["w05-p1-b"]/V0, known["w05-p1-b"]]; D["w05-p1-s4b"] = 1
+D["w05-p1-s5"] = [oak, known["w05-p1-c"]]
+pp = {Lp: 67, Tp: Q(165, 10)}
+D["w05-p2-s1"] = [known["w05-p2-a"]]; D["w05-p2-s2"] = [diff(gL, Tp).subs(pp), known["w05-p2-b"]]
+part = lambda v_, e_: 100*abs(diff(gL, v_)/gL).subs(pp)*e_
+D["w05-p2-s3"] = [part(Lp, Q(1, 2)), part(Tp, Q(5, 100)), known["w05-p2-c"]]
+D["w05-p2-s4a"] = [100*(1 - known["w05-p2-a"]/Q(982, 100))]; D["w05-p2-s4b"] = 1
+D["w05-p2-s5a"] = [part(Lp, Q(1, 2)) + part(Tp, Q(5, 1000))]; D["w05-p2-s5b"] = 2
+D["w05-p3-s1"] = [known["w05-p3-a"]]
+D["w05-p3-s2"] = [known["w05-p3-b"]/known["w05-p3-a"], known["w05-p3-b"]]
+assert np_ok([1.767, 101.40, -3.601], [N(Vb0), N(pair.subs(hgt, 0)), N(known["w05-p3-b"])], 5e-3)
+cool, press = Q("1.767")/Q("288.14")*known["w05-p3-a"], Q("1.767")/Q("101.40")*Q("3.601")
+D["w05-p3-s3a"] = [cool, press, cool + press]; D["w05-p3-s3b"] = 2; assert abs(N(cool + press - known["w05-p3-c"])) < 1e-4
+T11 = Tair.subs(hgt, 11000); p11 = pair.subs(hgt, 11000)
+D["w05-p3-s4a"] = [T11, p11, Q(3, 2)*((T11 + Q(2731, 10))/Q("288.14")*Q("101.40")/p11)**Q(1, 3)]; D["w05-p3-s4b"] = 2
+# -- end steps
 
 # ---------------------------------------------------------------- Week 6
 hT = 400 + 2118 * exp(-(x**2 + y**2) / 8)

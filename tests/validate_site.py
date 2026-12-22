@@ -25,7 +25,7 @@ def unshown(p, s, alone=False):
     """Numbers a stored answer is computed from that the student has not met: not published at the top of the problem, not in
     this step, not in an earlier one. With alone=True, only the step itself counts."""
     checks = [q for q in p['questions'] if q['id'] in s['checks']]
-    earlier = [t for e in p['steps'][:p['steps'].index(s)] for t in [text(e), *e['worked']]]
+    earlier = [t for e in p['steps'][:p['steps'].index(s)] for t in [text(e), *e['worked'], *(q['prompt'] for q in p['questions'] if q['id'] in e['checks'])]]
     before = [] if alone else [*p['modelSpec']['data'], *p['modelSpec']['assume'], *earlier]
     shown = numbers(' '.join([*before, text(s), *(q['prompt'] for q in checks)]))
     shown |= {x / 100 for x in shown} | {24.0, 100.0, 1000.0, 180.0}  # hours, percentages, unit conversions, degrees
