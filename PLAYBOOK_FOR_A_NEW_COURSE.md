@@ -1,144 +1,252 @@
-# Playbook: build an application-first course companion for any course
+# Guidelines for an application-based course website
 
-Give this file to an AI assistant (or a person) who will build a website and worksheets like **Around the World in 80 Integrals** (UCSC Math 23B, vector calculus), but for a different course and syllabus. It records what worked here, in the order to do it, including the research that comes first and the standard of writing to aim for.
+**A playbook for a new course.** Abhinav Jha. Collected from the Math 21 and Math 22 websites, December 2026.
 
-Worked example to study: the Math 23B project this file sits in. Its website is https://jha-abhinav.github.io/math23b-applications/. Its source is in `Application Worksheets/source/` (week modules in `source/weeks/`). Its writing standard is `source/weeks/EXPOSITION_GUIDE.md` and its format rules are `source/weeks/AUTHORING_GUIDE.md`. The original collection was designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/); credit it if you reuse its code or structure (MIT License).
+## How to use this file
 
-**Changed in December 2026.** The Math 21 and Math 22 sites no longer use the whiteboard checklist, the three lettered parts, or the separate solution and discussion described in sections 3 and 4. A problem is now a line of steps: a short paragraph, then boxes that check exactly that work, then the step worked out. The rules are in [`source/WRITING_GUIDE.md`](source/WRITING_GUIDE.md), and the README says how to write one. The advice below on roles, research, sources, verification, and pitfalls still holds. Build for WCAG 2.1 AA from the start; the README's Accessibility section lists what that took here.
+Fill in Part 1, then give the whole file to an AI assistant, or to a person, at the start of a new course. Attach the syllabus, the existing worksheets with solutions, and, if possible, a copy of the `math21-applications` repository, whose code can be reused.
+
+Working examples:
+
+- [The World in Rows and Columns](https://jha-abhinav.github.io/math21-applications/) (Math 21, linear algebra)
+- [Around the World in Several Variables](https://jha-abhinav.github.io/math22-applications/) (Math 22, several variables)
+
+Credit the original design if you reuse its code or structure (MIT License).
 
 ---
 
-## 0. Roles and ground rules
+## Part 1. About this course (fill in)
 
-- **The instructor decides; you research, write, build, and verify.** Ask before anything outward-facing (publishing, pushing, emailing). Topic choices, titles, tone, and anything about students are the instructor's call.
-- **Honesty over vividness.** Every published number comes from a source you actually opened and read. Never invent data, quotes, history, or superlatives. Simplifications are labeled as assumptions.
-- **Nothing lost.** The companion must cover every core skill of the course's existing (traditional) materials. Applications are added on top of the skills, never instead of them.
-- **Privacy (FERPA and similar).** The site collects nothing: no accounts, analytics, or external requests. Progress lives only in the student's browser. Anything identifiable (names, grades, submissions) goes through the institution's LMS, never the companion.
-- **Credit everyone.** Data sources, photographers, software, and teaching ideas are credited on the site (an Acknowledgements page plus per-item credits).
+- **Course, number, and level:**
+- **Who takes it (majors, background, prerequisites):**
+- **Weeks to cover:**
+- **Topic of each week:**
+- **Core skills of each week (or attach the worksheets that define them):**
+- **Free textbook to link to:**
+- **Problems per week (Math 21 and 22 have 3):**
+- **Name of the collection:**
+- **Places or topics to include, and to avoid:**
+- **Local place to include (for UCSC: Santa Cruz):**
+- **Precision for decimal answers:**
+- **PDF worksheets and solutions wanted (yes/no):**
+- **Where the site will be hosted:**
+- **Name and credit line:**
 
-## 1. Intake: questions to ask the instructor first
+---
 
-1. Course, level, and audience (majors? non-majors? prerequisites?). How is section run (in person, Zoom, group size, minutes per section)?
-2. The syllabus by week, and the traditional worksheets or problem sets (with solutions) that define the skills. Which items are "core" and which are "if time"?
-3. Shape per week, e.g. here: 4 core problems × 3 auto-checked parts + 1 optional extension, each with a written "show on paper" task.
-4. Answer checking: numeric precision (here: two decimal places; answers below 0.1 need two significant figures), whether formulas, vectors, multiple choice, or potentials are needed.
-5. Diversity goals (here: applications from all continents and oceans, plus one local anchor per week where natural), and places or topics to avoid.
-6. Name, credit line, license, hosting (here: GitHub Pages, MIT License, "Designed by …" linked to the designer's page).
-7. Whether PDFs (student and solutions) and whiteboard images for online groups are wanted.
+## Part 2. The main rules
 
-## 2. Research phase (do this before writing anything)
+1. The aim is complete understanding. Students should be able to say why the mathematics answers the question, not only get the answer.
+2. Every problem is one straight line of reasoning. Do not separate "work on paper" from "enter on the website". Write a short paragraph of paper work, then directly below it the boxes that check exactly that work. Then go to the next step.
+3. Ask for nothing on paper that the website cannot check, and ask for nothing on the website that the paragraph above did not prepare.
+4. Every question can be answered from what the page gives. If it needs a value, the question says where that value is: "use the published values" or "use your matrix from Step 1".
+5. No repetition. Say each thing once, in the place where it is needed.
+6. Be precise and short. Every sentence must add something to the explanation. Students should not feel overwhelmed; they should understand.
+7. Write the way people in the field talk about the problem: an agronomist, a ship's captain, a pharmacist. Then say what that idea is in the mathematics.
+8. Follow established good practice for explaining (Part 4).
+9. The website must be accessible under the ADA, and so must the PDFs (Part 7).
+10. Use real problems with real published data, and name every source (Part 5).
+11. Show me one finished week first. Do the rest only after I approve it.
+12. Show me work as a website that I can open and use, not as a description.
+13. Nothing goes live until I have reviewed it.
+14. When all weeks are done, review everything again and clean up the code.
+15. On GitHub, work like a good programmer (Part 9).
 
-### 2a. Skill inventory
-Read every traditional worksheet and its solutions. Build a table (here `SKILL_COVERAGE.md`): week, skill ID, skill, traditional problem, core or "if time". This table is the contract: later, every core skill maps to a required part or whiteboard task in a core problem (`SKILL_MAP` in each week module), and a validator checks the mapping.
+---
 
-### 2b. How others write this kind of material
-Find and actually read exemplary application-driven materials in the course's discipline and in general modeling education, and distill concrete writing principles. Start with interdisciplinary courses at strong universities; UCLA's Life Sciences 30 sequence is a model. Sources that shaped this project's writing:
+## Part 3. The shape of a problem
 
-- UCLA LS 30 (Garfinkel et al., "Teaching Dynamics to Biology Undergraduates: the UCLA Experience," *Bull. Math. Biol.* 2022): build models from plain questions ("what makes this go up or down?"); give terms names students can say aloud; the application is the motivation, not decoration.
-- GAIMME (SIAM/COMAP): explicit formulation at the start, explicit reconciliation with reality at the end; check sign, size, sensitivity.
-- *Calculus in Context* (Five College): every assumption with its reason; say openly when a simplification fails.
-- Dan Meyer, "The Three Acts of a Mathematical Story": open with a vivid question in few words; predict before computing.
-- COMAP HiMCM problem statements: short sourced scenario, numbered verb-led tasks, loaded terms defined.
-- SIMIODE scenarios: a few plain questions; report messy data honestly.
-- Active Calculus (Schlicker, Austin, Boelkins): motivating questions; what one small piece means before the whole; units.
-- MIT 18.02 (Mattuck's notes): name the physical quantity before the integral; sign conventions in words.
-- Harvard Math 21a (Knill, "Curl and Div"): tie each abstract object to an instrument you could hold.
-- Stull, *Practical Meteorology* exercises: apply → justify → "what if…".
-- MOSAIC Calculus (Kaplan): dimensions and units as a guide to thinking; "good enough" criteria.
+### Top of the problem
 
-For a different discipline, look for its equivalents (modeling courses, problem-based textbooks, contest problems, field-science problem sets). Record each source's URL and 2–4 quotable observations about *how it is written*. Then write your own writing guide (see section 4) and put the sources on the Acknowledgements page.
+- Title and place, with one openly licensed photograph.
+- Context, 30 to 70 words: the real place or object, why someone there cares, and the question a non-specialist would ask.
+- Published values: one fact per line, with units.
+- Assumptions: one simplification per line, labeled as an assumption.
+- Links to the sources.
 
-### 2c. Applications
-For each week, brainstorm several real settings per skill across world regions (Africa, Asia, Europe, Latin America, North America, Oceania, polar, space, global). Prefer settings where the mathematics is the natural way to answer a real question. Keep one per region per week where you can, and do not reuse a place across weeks. Then, for each chosen setting:
+### Then four to six steps. Each step has, in this order:
 
-- Find authoritative published values (government agencies, observatories, official sites, manufacturer datasheets, peer-reviewed papers, official rulebooks). **Open the page or PDF and read the exact row or sentence.** If a site blocks you, find another authoritative source; never cite what you could not read.
-- Record a source card: title, URL, kind, a note (who, when accessed, caveats; label secondary sources as secondary), and a table of the exact published values used. These cards become the "sources" page and per-source CSV downloads.
-- Look for an openly licensed photo of the real place or object (Wikimedia Commons: public domain, CC0, CC BY, CC BY-SA only). Look at the image before using it, and write accurate alt text and credit.
-- Think about what is *not* published (shapes, profiles, fields): those become labeled assumptions.
+1. A title that states the link between the two sides ("Each nutrient is a row"). It never gives away an answer.
+2. "In the field": how a specialist thinks about this step.
+3. "In the mathematics": the same idea in the language of the course. It must add something. Leave it out where the mathematics plays no part. Give both labels names that suit the problem, such as "On the river" and "In the matrix", or "At sea" and "In the calculus".
+4. The question, which names its data.
+5. The answer boxes, with units.
+6. Hints, shown one at a time. The first names the idea and the next gives a concrete start. No hint gives the answer.
+7. The step worked out, hidden until the student opens it. It shows the decisive lines and ends with what they mean.
 
-## 3. Architecture (what to build)
+### End of the problem
 
-One source of truth generates everything:
+- "What you have found": two or three sentences that answer the opening question, and say where the model and reality differ.
 
-```
-source/weeks/week_NN.py          # text, answers, hints, solutions, model panels, photos, captions, skill map, regions
-source/weeks/week_NN_math.py     # independent symbolic derivation of every checked answer (SymPy)
-source/weeks/week_NN_figures.py  # one model diagram per problem, drawn from the model equations (Matplotlib)
-author_workbook.py → workbook.json → build.py → website pages + LaTeX → PDFs; make_whiteboard_kits.py → 16:9 kit images
-validators: validate_week.py (per unit), validate_math.py, checker tests, build_pdfs.py checks, validate_site.py, browser math check
-build_all.py runs every step in order (slow steps in parallel) and stops at the first failure
-```
+### Further rules
 
-Per problem: `title`, `context` (story), `model` (one-line data-versus-model summary), `sources`, `work` (whiteboard checklist, a list of 3–6 steps), three `questions` (prompt, expected answer in calculator syntax, units, kind, two hints, a picture hint), `solution` steps with solution pictures, `reflection` (discussion prompt), discussion answer, a three-part model panel (`data` / `assume` / `model`), figure (alt + caption), photo (alt, credit, license, page), region.
+- Each step uses the result of an earlier step, so that the order matters.
+- Show the figure of the model only after the step in which students work it out, "to compare with yours". Never show the equations or the figure before that.
+- At least one question in each problem asks "why". Its wrong options must be ones a student could believe.
+- Check that no published value, figure, caption, title, or later question gives a result away.
 
-Website essentials: static pages; MathJax and an accessible answer box for every result; an answer checker that evaluates expressions numerically (so 3/2, 1.5, and 6/4 all pass; formulas are compared at sample points; decimals to the stated precision; LaTeX input accepted); hints revealed one at a time; full worked solutions behind a disclosure; progress in localStorage only; a sources page with every source card, image credits, and how the tools work; an Acknowledgements page; an instructor guide. PDFs: student worksheet and solutions per week, with source tables. Whiteboard kits: one 1920×1080 image of material per problem (figure, model equations, checklist, and the three parts; kept light, with no blank space and no crowding), for groups to paste or crop onto a shared whiteboard.
+### Example of one step (Math 21, Week 2)
 
-## 4. The writing standard (summary; the full version is `EXPOSITION_GUIDE.md`)
+> **Step 3. The agronomist's order of work is back substitution**
+>
+> **In the field.** Without the complex, all the phosphate must come from DAP, so DAP is settled early. It brings nitrogen too. The agronomist credits that nitrogen and lets urea supply the rest.
+>
+> **In the matrix.** Set $c = 0$ and solve the rows from the bottom up. Each row then contains one unknown that you have not yet found. This is *back substitution*.
+>
+> Use your matrix from Step 1 to find $m$, $d$, and $u$ when $c = 0$.
+>
+> `m = [    ] kg/ha     d = [    ] kg/ha     u = [    ] kg/ha`
+>
+> **Hint 1.** The last two rows read $0.60m = 50$ and $0.46d = 50$.
+>
+> **Hint 2.** The N row then reads $0.46u = 150 - 0.18d$. Urea supplies most of the nitrogen, but not all of it.
+>
+> **Worked out.** $m = 50/0.60 = 83.33$ and $d = 50/0.46 = 108.70$, rounded. That DAP carries $0.18 \times 108.70 = 19.57$ kg of N, so $u = (150 - 19.57)/0.46 = 283.55$.
 
-Audience: students working in small groups, and the TA. Plain words, short sentences, active voice, consistent spelling, one word for one thing.
+---
 
-- **Context (60–130 words).** Open with the concrete place or object and why someone there cares. Name quantities physically before naming the math ("how much spin the wind carries around a loop" before "circulation"). Define each technical term once. At most two or three numbers; the rest go in the data column. End with the question a non-specialist would ask. No hype.
-- **Model panel.** *Data:* one published fact per line, with units, flagged if rounded or derived. *Assume:* one simplification per line, with its reason or where it fails. *Model:* equations with every symbol glossed (meaning, units, domain), in the exact notation of the parts and figure. Never give away what students must construct or choose.
-- **Whiteboard checklist (3–6 items).** Verb-first, one task each, in working order. Item 1 is the picture: sketch and mark where the integrand (or quantity) is positive, negative, large, small. Include one prediction before a checked part ("bigger, smaller, or the same as (a)? why?"). Tag items "Before (b)" or "After (c)". Must fit a box on a 16:9 image.
-- **Parts (three, auto-checked).** Self-contained: the quantity, the object, orientation in words and symbols, units, and any conversion. One question each. The checked parts stay closed; openness lives in predictions and discussion.
-- **Hints (two per part).** Math goes in `$...$` and is typeset when the hint is revealed (never Unicode imitations like g_x). Hint 1 names the idea (often: what does one small piece mean?); hint 2 gives a concrete next step. Across each problem, one hint gives a units or order-of-magnitude check. No hint gives the answer.
-- **Solution.** Labeled steps ("Orientation:", "Area by Green's theorem:") in checklist order, words connecting equations, results with units. Close every prediction. Final step reconciles: sign, size against something real, which assumption matters most; say plainly where model and data disagree.
-- **Discussion.** One focused question, often "What if…" breaking an assumption; the answer opens with the direct answer, then 1–3 sentences of reasoning. Only ask what you can answer correctly.
-- **Videos.** For each problem, one video of the real setting (official agencies, operators, universities, museums) and one explaining the technique (Khan Academy, 3Blue1Brown, MIT OpenCourseWare, and similar). Take IDs only from real search results, confirm each through YouTube's oEmbed endpoint (exists, embeddable, exact title and channel), write an honest one-line "why", and embed as click-to-play cards so nothing loads before a student chooses to watch (use the standard youtube.com/embed URL: the youtube-nocookie.com domain produced "error 153" for visitors).
-- **Pictures that help solve.** Besides the model figure, give every checked part a *picture hint* (revealed after the written hints: the region with bounds and a slice, the oriented curve, the surface with its normal, the small piece labeled; never the answer) and give every solution one or two *solution pictures* (the worked setup with values labeled, boundary pieces with their contributions, model versus data).
-- **Figures.** Drawn from the model equations; text at least 9–11 pt; wide aspect (about 2:1) so it survives shrinking onto the kit; no overlapping labels; model notation; never label an answer.
+## Part 4. How to write
 
-## 5. Verification (every change, every time)
+1. Go from the concrete to the abstract, and say how the two are linked.
+2. Begin a sentence with what the reader already knows. End with what is new. The next sentence can then start there.
+3. One idea in each step.
+4. Explain a technical word once, where it first appears, in italics. Then use that same word every time. Do not switch between synonyms.
+5. Say why, not only what: "DAP brings nitrogen too, so it is settled first."
+6. Cut any sentence that a student could lose without losing understanding.
+7. Choose the exact statement over the smooth one. If something is true only under a condition, give the condition.
+8. Never write "clearly", "obviously", "easy", "just", or "simply".
+9. Name the physical quantity and its units before the formula.
+10. Use plain words, active voice, and one spelling (American).
+11. No hype, and no "largest" or "first" unless a source says so.
+12. The introduction to a week is 30 to 80 words: the one idea that the problems share.
 
-1. Re-derive every checked answer independently in a CAS from the model, never by copying the expected string; add `assert`s for sanity checks (a parametrization satisfies its surface; a model value matches the published one).
-2. Checker tests: every expected answer accepted, a plausible wrong answer rejected, rounded decimals accepted, equivalent forms accepted.
-3. Per-unit validator: structure (counts, hints, steps), model panels present, text safe for LaTeX, sources and photo licenses complete, skill map complete, figures drawn.
-4. Build all PDFs; fail on errors, overfull boxes, or a kit page that spills onto a second page.
-5. Site validator: every page, link, anchor, asset, PDF, CSV, and credit; works under a project subpath.
-6. Render every page in a headless browser with every hint revealed: no math errors anywhere, no sideways scrolling at phone width.
-7. **Look at every generated image** (figures, kits, map) and fix anything hard to read.
-8. Giveaway scan: for every multiple-choice part, check the model panel, figure labels, caption, checklist, and other parts' prompts for the answer.
-9. Re-read changed prose against the answers: reworded prompts must ask for exactly the same quantity (a "factor by which it falls" versus a ratio of 1/2 is a real bug).
+When the style is not settled, write the same step in several versions, of different length and tone, and let me choose.
 
-## 6. Improvement loops (how this project raised its writing)
+**Sources behind these rules**
 
-Run at least three passes over all units, one reviewer per unit in parallel:
+- Pashler et al., *Organizing Instruction and Study to Improve Student Learning* (Institute of Education Sciences, 2007)
+- Fyfe, McNeil, Son, and Goldstone, "Concreteness fading in mathematics and science instruction" (*Educational Psychology Review*, 2014)
+- Gopen and Swan, "The Science of Scientific Writing" (*American Scientist*, 1990)
+- Mayer, *Multimedia Learning*, 3rd ed. (Cambridge, 2021)
 
-1. **Cleanup pass:** bring everything to the writing guide; convert paragraphs to checklists; fix spelling and consistency; remove unsupported claims; report (do not silently change) any error in an answer, model number, or data.
-2. **Research-informed pass:** apply the principles from section 2b (question-first contexts, glossed parameters, assumptions with limits, picture-and-signs first, one prediction, size-check hints, reconciliation, "what if" discussions); improve figure readability.
-3. **Fresh-eyes pass:** a new reviewer re-derives every number and claim the previous pass added, closes every prediction, removes giveaways, trims what got wordy, and checks figures on the actual kits and PDFs.
+---
 
-Rules that kept parallel reviewers safe: each edits only its own unit's files; each uses a private scratch folder (shared folders caused overwrites here); answers, data, titles, sources, and licenses are frozen and verified by a script diff against a baseline snapshot; after each pass, rebuild everything, rerun every validator, and run a cross-check that no text landed in the wrong problem. A reviewer that only handles the specific item you flagged should be sent back to do the full brief.
+## Part 5. Topics, data, and sources
 
-## 7. Pitfalls this project actually hit
+1. List the core skills of the course first. Every core skill must be practiced in a required step. Applications are added to the skills; they do not replace them.
+2. Choose settings in which the mathematics is the natural way to answer a real question. Do not decorate a routine exercise.
+3. Spread the settings over the world and over fields. Do not use the same place twice.
+4. Take values from authoritative sources: agencies, observatories, manufacturers, peer-reviewed papers, official rules.
+5. Open the source and read the exact row or sentence. Never cite something you could not open. Never invent data, quotations, or history.
+6. For each source, record the title, address, who published it, the date it was read, a note on its limits, and the values used. These become the "Data and sources" page and the CSV downloads.
+7. What is not published is an assumption, and is labeled as one.
+8. Use only photographs in the public domain or under CC0, CC BY, or CC BY-SA. Look at each one, and give its author, license, and link.
+9. Credit data, photographs, software, textbooks, and teaching ideas on an Acknowledgements page.
 
-- A prompt asked "by what factor does it fall" while the answer was the ratio 1/2.
-- Figure labels, model panels, and checklists revealed multiple-choice answers.
-- A physics slip: adding a floating ship's mass on top of a full basin ignores Archimedes (a floating ship displaces its own weight).
-- Unsourced superlatives ("tallest", "the only") and charming asides not in any source.
-- Rounded values truncated instead of rounded; intermediate integrals mistyped while final answers were right.
-- British and American spellings mixed; units missing.
-- Hints that gave the final number.
-- Figure text unreadable once shrunk onto a whiteboard kit; tall figures wasted kit space.
-- Long display math overflowing narrow boxes; stale LaTeX aux files shifting layouts.
-- Slow builds: thousands of individually drawn TikZ dots made each kit page take seconds (one dashed path per row with round caps draws the same dots in a fraction of the time); sequential compiles that could run in parallel; dead legacy code still computing results nobody used.
-- Page weight: shipping all content as JSON to every page when the browser only needs answers and hints.
+---
 
-## 8. Definition of done
+## Part 6. The website
 
-- Every core skill mapped and required; every unit validator passes.
-- Every checked answer independently derived; checker tests pass.
-- All PDFs and kits build cleanly; site validator passes; pages render without errors at desktop and phone widths.
-- Every image looked at; every multiple-choice part checked for giveaways.
-- Sources page, image credits, Acknowledgements page, instructor guide, data provenance, and skill coverage regenerated.
-- The instructor has reviewed and approved before anything is published.
+1. Plain static pages that work without a server: a home page, one page for each week, Data and sources, Acknowledgements, and Accessibility.
+2. Privacy: no accounts, no tracking, nothing sent anywhere, and nothing loaded from other sites. Progress stays in the student's browser.
+3. The answer checker accepts any correct form: 3/2, 1.5, and 6/4 are the same. Formulas are compared at sample points. A row of a matrix that stands for an equation may be multiplied by any nonzero number. If a box needs a certain precision, it says so.
+4. A wrong answer gets a message that says which boxes to look at again.
+5. Kinds of answer: a matrix of boxes, one or more boxes with units, a formula, or a choice.
+6. One source for each week produces the page, the data, and the PDFs, so that they always agree.
+7. What belongs to one course alone (name, readings, credits) is in one file. The rest of the code is the same for every course.
+8. PDFs for each week: a student worksheet with room to work, and solutions. Both follow the order of the website.
+9. Figures are drawn from the equations of the model, with large labels, no overlapping text, and the notation of the problem.
 
-## 9. Prompt templates for helper agents
+---
 
-**Research (applications):** "For Week N (skills: …), propose 6–8 real settings across at least four world regions where [skill] answers a real question. For each, find and open an authoritative source, quote the exact published values with units and URL, note what must be assumed, and find an openly licensed photo. Do not cite anything you could not open."
+## Part 7. Accessibility (ADA)
 
-**Research (writing):** "Find and read exemplary application-driven materials for [discipline] (start with interdisciplinary courses at UCLA and similar universities, modeling-education guidelines, contest problems, open textbooks). For each: URL and 2–4 quotable observations about how it is written. Then give 10–15 actionable writing principles for our problem format, each tied to its source, plus conflicts with our constraints."
+Meet WCAG 2.1, Level AA, from the start. For the PDFs, meet PDF/UA-1.
 
-**Author:** "Write Week N following AUTHORING_GUIDE.md and EXPOSITION_GUIDE.md: 4 core + 1 extension, three checked parts each, model panels, checklist, figures, independent CAS derivations; validate until PASS; report sources with exact quotes."
+### Pages
 
-**Review pass:** "Review Week N against EXPOSITION_GUIDE.md (hard rules bind you). Edit only your unit's files; private scratch folder; answers, data, titles, sources frozen. Re-derive every number you touch; no new factual claims; look at every figure. Validate until PASS. Report changes, errors found, claims removed."
+1. Everything works with the keyboard alone, and the focus is visible.
+2. Formulas carry MathML, so that screen readers can read them.
+3. Every answer box has a spoken name that says which entry it is. Results and hints are announced.
+4. Contrast is at least 4.5:1 for text, including text in figures, and 3:1 for the edges of boxes.
+5. Color is never the only sign. Lines in a figure also differ in their dashes or have a label.
+6. Every figure and photograph has a description in words.
+7. Pages work at a width of 320 px and with wider text spacing, without sideways scrolling. Long formulas may scroll by themselves.
+8. An Accessibility page says how to use the site, what is not yet perfect, and whom to contact.
+
+### PDFs
+
+9. Tag headings, paragraphs, lists, tables with header cells, links, and figures. Write every formula out in words.
+10. Set the title and the language, and add an outline.
+
+### Testing
+
+11. Run axe-core on every page and veraPDF (PDF/UA-1) on every PDF.
+12. Software finds only part of the problems. Before the term, have a person use some pages and one PDF with a screen reader. Do not claim full compliance before that.
+
+---
+
+## Part 8. Checking
+
+1. Derive every answer again, independently, in a computer algebra system from the published values. Never copy the expected answer.
+2. Recompute the arithmetic printed in the text, and check the rounding.
+3. Test the answer checker: it accepts every right answer and its rounded form, and rejects wrong ones.
+4. Check by script that every question names its data, that no text is too long, and that every link, image, file, and credit works.
+5. Open every page in a browser with all hints and steps shown. There are no formula errors.
+6. Look at every figure, and at sample pages of the website and the PDFs.
+7. Read all problems from start to finish as a student would.
+8. Report honestly what was tested, what was not, and what is uncertain. If an argument or a value is wrong, say so. Correct is better than agreeable.
+
+---
+
+## Part 9. GitHub and clean code
+
+1. Work on a branch, never directly on main.
+2. Make small commits. Each has one purpose and a clear message that says what changed and why, and each has been tested.
+3. Open a pull request for my review. The checks run on it automatically.
+4. Only merging to main changes the live site, and only I do that.
+5. Remove unused code, old formats, and leftover files.
+6. Keep these files up to date: README (how to build and change the site), a writing guide, a review log (what was checked and what is open), data sources, and which step practices which skill.
+
+---
+
+## Part 10. Order of work
+
+1. Read the course materials. Ask me about anything in Part 1 that is missing.
+2. List the skills of each week. Propose settings and sources. I choose.
+3. Build one week completely, and give it to me as a website.
+4. Revise it until I approve it. That week is the standard.
+5. Write the other weeks to that standard, and check each one as it is finished.
+6. Check the whole site, including accessibility, and read it all again.
+7. Clean up the code and the documents.
+8. Give me the finished site to review.
+9. Open the pull request when I approve. I merge it.
+
+**Done means:**
+
+- every core skill is practiced in a required step
+- every answer has been derived independently
+- every question names its data, and nothing is said twice
+- every page and PDF passes its accessibility check
+- a person has tried it with a screen reader
+- I have reviewed it
+
+---
+
+## Part 11. Mistakes to avoid (these happened)
+
+- A checklist for paper beside separate answer boxes. Students cannot tell what belongs to what.
+- A question that needs a value the student cannot find.
+- The same fact in the context, the data, the hint, and the solution.
+- Figures, captions, or data that show the answer before it is asked for.
+- Asking "by what factor does it fall" when the answer is the ratio 1/2.
+- Correct final answers with a wrong last digit in the steps before them.
+- Claims that no source supports.
+- Long formulas cut off in narrow boxes, and labels on top of lines.
+- Formulas that a screen reader cannot read, and figures that depend on color.
+
+---
+
+## Short prompt to start with
+
+> "Read the attached guidelines and my course materials. First list the core skills of each week, and ask me about anything missing in Part 1. Then propose problems and sources for one week. After I choose, build that week completely as a website that I can open. Do not start the other weeks until I approve it, and publish nothing without asking me."
