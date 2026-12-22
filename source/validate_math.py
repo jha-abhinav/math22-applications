@@ -26,30 +26,46 @@ D = {}  # id -> derived value (number, list, or choice index)
 # ---------------------------------------------------------------- Week 2
 L, Hc = 1740, 744
 d = Matrix([sqrt(L**2 - Hc**2), Hc]); i_ = Matrix([1, 0])
-D["w02-p1-a"] = acos(d.dot(i_) / d.norm()) / deg
+known["w02-p1-a"] = acos(d.dot(i_) / d.norm()) / deg
 m = 136 * 75; g = Q(981, 100); W = Matrix([0, -m * g]); u = Matrix([1, Q(11, 10)]); u = u / u.norm()
-D["w02-p1-b"] = W.dot(-u) / 1000
-D["w02-p1-c"] = W.dot(d) / 10**6
+known["w02-p1-b"] = W.dot(-u) / 1000
+known["w02-p1-c"] = W.dot(d) / 10**6
 assert abs(N(atan(Q(11, 10)) / deg) - 47.73) < 0.01  # published 47.73 degrees
 Pp, Qp, Rp = Matrix([0, 0, 2]), Matrix([Q(16, 10), 0, 2]), Matrix([0, -Q(9, 10), Q(16, 10)])
 Nn = (Rp - Pp).cross(Qp - Pp)
 assert Nn[2] > 0
-D["w02-p2-a"] = Nn.norm()
+known["w02-p2-a"] = Nn.norm()
 alpha = (90 - Q(369583, 10000) + Q(2344, 100)) * deg
 sv = Matrix([0, -cos(alpha), sin(alpha)])
-D["w02-p2-b"] = acos(Nn.dot(sv) / Nn.norm()) / deg
-D["w02-p2-c"] = 1000 * Nn.dot(sv)
-assert abs(N(D["w02-p2-a"]) - N(Q(16, 10) * sqrt(Q(97, 100)))) < 1e-12  # rectangle check
+known["w02-p2-b"] = acos(Nn.dot(sv) / Nn.norm()) / deg
+known["w02-p2-c"] = 1000 * Nn.dot(sv)
+assert abs(N(known["w02-p2-a"]) - N(Q(16, 10) * sqrt(Q(97, 100)))) < 1e-12  # rectangle check
 inc = Q(516, 10) * deg; Re = 6371; nrm = Matrix([0, -sin(inc), cos(inc)])
 def place(phi, lam): return Re * Matrix([cos(phi) * cos(lam), cos(phi) * sin(lam), sin(phi)])
-D["w02-p3-a"] = abs(place(Q(456, 10) * deg, 0).dot(nrm))
+known["w02-p3-a"] = abs(place(Q(456, 10) * deg, 0).dot(nrm))
 lam = symbols("lam")
 sol = [v for v in solve(place(Q(456, 10) * deg, lam).dot(nrm), lam) if 0 < N(v) < N(pi / 2)]
-D["w02-p3-b"] = sol[0] / deg
+known["w02-p3-b"] = sol[0] / deg
 f60 = place(pi / 3, lam).dot(nrm)
 crit = solve(diff(f60, lam), lam)
-D["w02-p3-c"] = min(abs(N(f60.subs(lam, c))) for c in crit + [0, pi / 2])
-assert abs(N(D["w02-p3-c"]) - N(Re * sin(pi / 3 - inc))) < 1e-9
+known["w02-p3-c"] = min(abs(N(f60.subs(lam, c))) for c in crit + [0, pi / 2])
+assert abs(N(known["w02-p3-c"]) - N(Re * sin(pi / 3 - inc))) < 1e-9
+# -- steps, week 2
+D["w02-p1-s1"] = [d[0], known["w02-p1-a"]]
+D["w02-p1-s2"] = u.T
+D["w02-p1-s3a"] = [m*g/1000, known["w02-p1-b"]]; D["w02-p1-s3b"] = 1
+D["w02-p1-s4a"] = [known["w02-p1-c"]]; D["w02-p1-s4b"] = 2
+D["w02-p2-s1"] = Matrix.vstack((Qp - Pp).T, (Rp - Pp).T); assert (Qp - Pp).dot(Rp - Pp) == 0
+D["w02-p2-s2a"] = Nn.T; D["w02-p2-s2b"] = 2; assert (Qp - Pp).cross(Rp - Pp)[2] < 0
+D["w02-p2-s3a"] = [alpha/deg]; D["w02-p2-s3b"] = sv.T
+D["w02-p2-s4"] = [known["w02-p2-b"], known["w02-p2-c"]]; assert abs(N(cos(known["w02-p2-b"]*deg)) - 0.983) < 0.001
+dec = 90 - Q(369583, 10000) - Q(2344, 100); D["w02-p2-s5"] = [dec, 90 - dec]
+assert np_ok([24.0], [N(acos(Nn[2]/Nn.norm())/deg)], 0.05)
+D["w02-p3-s1"] = Matrix([1, 0, 0]).cross(Matrix([0, cos(inc), sin(inc)])).T; assert D["w02-p3-s1"].T == nrm
+D["w02-p3-s2a"] = [known["w02-p3-a"]]; D["w02-p3-s2b"] = 1
+D["w02-p3-s3"] = [known["w02-p3-b"]]
+D["w02-p3-s4a"] = [known["w02-p3-c"]]; D["w02-p3-s4b"] = 1
+# -- end steps
 
 # ---------------------------------------------------------------- Week 3
 h, w = symbols("h w", positive=True); B = w / h**2

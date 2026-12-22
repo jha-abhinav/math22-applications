@@ -6,10 +6,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Represent displacements and forces as vectors in the plane and in space; find lengths and unit vectors | p1 (a), p2 (a), p3 (a) |
-| Use the dot product to find angles, scalar projections (components), and the work done by a constant force | p1 (a)(b)(c), p2 (b)(c) |
-| Use the cross product to find a vector normal to two given vectors and the area of a parallelogram | p2 (a); p2 checklist |
-| Write the equation of a plane from a point and a normal vector, and find the distance from a point to a plane | p3 (a)(b)(c) |
+| Write displacements and forces in components, and find lengths and unit vectors | p1 steps 1 and 2; p2 step 1 |
+| Use the dot product to find angles, components along a direction, and work | p1 steps 1, 3, and 4; p2 step 4 |
+| Use the cross product to find a perpendicular vector and an area | p2 step 2; p3 step 1 |
+| Describe a plane by a normal vector, and find the distance from a point to it | p3 steps 1 to 4 |
 
 ## Week 3: Charts, contours, and greenness
 
