@@ -5,10 +5,10 @@ Each derivation starts from the model in the problem (not from the expected stri
 compared with the expected string as the site's answer checker would read it. Sanity checks
 (model values against published values) are asserted too.
 """
-import sys, re
+import sys
 from pathlib import Path
-from sympy import (symbols, sqrt, pi, exp, log, sin, cos, tan, asin, acos, atan, Rational as Q, Matrix,
-                   diff, integrate, solve, oo, N, simplify, sympify, nsimplify)
+from sympy import (symbols, sqrt, pi, exp, log, sin, cos, asin, acos, atan, Rational as Q, Matrix,
+                   diff, integrate, solve, oo, N, simplify, sympify)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "content"))
@@ -71,18 +71,15 @@ D["w02-p3-s4a"] = [known["w02-p3-c"]]; D["w02-p3-s4b"] = 1
 h, w = symbols("h w", positive=True); B = w / h**2
 known["w03-p1-a"] = B.subs({h: Q(175, 100), w: 70})
 known["w03-p1-b"] = solve(B.subs(h, Q(18, 10)) - 25, w)[0]
-known["w03-p1-c"] = solve(B.subs(h, Q(16, 10)) - 25, w)[0] - solve(B.subs(h, Q(16, 10)) - Q(185, 10), w)[0]
 fuji = 3776 * exp(-r / 7)
 rad = lambda c: solve(fuji - c, r)[0]
 known["w03-p2-a"] = rad(2400)
-known["w03-p2-b"] = rad(2000) - rad(3000)
 known["w03-p2-c"] = (3776 - 2305) / rad(2305)
 assert N(rad(1440)) < 10.5 and N(rad(2400)) < 4.3 and N(rad(2305)) < 6.8  # horizontal < trail length
 R_, N_ = symbols("R N", nonnegative=True); ndvi = (N_ - R_) / (N_ + R_)
 known["w03-p3-a"] = ndvi.subs({N_: Q(45, 100), R_: Q(5, 100)})
 k = symbols("k"); known["w03-p3-b"] = solve(ndvi.subs(N_, k * R_) - Q(6, 10), k)[0]
 paths = {simplify(ndvi.subs(N_, kk * R_)) for kk in (0, 1, 4)}
-known["w03-p3-c"] = 3 if len(paths) > 1 else None
 # -- steps, week 3
 hh = symbols("h", positive=True)
 D["w03-p1-s1"] = [known["w03-p1-a"]]
@@ -119,13 +116,12 @@ Tm, Sm, Dm = symbols("T S D")
 c = (Q(144896, 100) + Q(4591, 1000) * Tm - Q(5304, 10**5) * Tm**2 + Q(2374, 10**7) * Tm**3 + Q(134, 100) * (Sm - 35)
      + Q(163, 10**4) * Dm + Q(1675, 10**10) * Dm**2 - Q(1025, 10**5) * Tm * (Sm - 35) - Q(7139, 10**16) * Tm * Dm**3)
 st = {Tm: 10, Sm: 35, Dm: 1000}
-known["w04-p2-a"] = diff(c, Tm).subs(st); known["w04-p2-b"] = diff(c, Dm).subs(st); known["w04-p2-c"] = diff(c, Tm, 2).subs(st)
+known["w04-p2-c"] = diff(c, Tm, 2).subs(st)
 assert diff(c, Tm, Sm) == diff(c, Sm, Tm)
 Rg = Q(8314462618, 10**9) / Q(101325, 1000); a_ = Q(3592, 1000); b_ = Q(4267, 100000)
 Vv, Tv = symbols("Vv Tv", positive=True)
 Pv = Rg * Tv / (Vv - b_) - a_ / Vv**2
 st = {Vv: Q(2, 10), Tv: Q(34315, 100)}
-known["w04-p3-a"] = diff(Pv, Tv).subs(st); known["w04-p3-b"] = diff(Pv, Vv).subs(st)
 cs = solve([diff(Pv, Vv), diff(Pv, Vv, 2)], [Vv, Tv], dict=True)
 cs = [q for q in cs if N(q[Vv]) > N(b_)]
 known["w04-p3-c"] = cs[0][Tv]
@@ -199,17 +195,15 @@ D["w05-p3-s4a"] = [T11, p11, Q(3, 2)*((T11 + Q(2731, 10))/Q("288.14")*Q("101.40"
 # ---------------------------------------------------------------- Week 6
 hT = 400 + 2118 * exp(-(x**2 + y**2) / 8)
 gT = [diff(hT, x).subs({x: 1, y: 2}), diff(hT, y).subs({x: 1, y: 2})]
-known["w06-p1-a"] = gT
 known["w06-p1-b"] = Matrix(gT).dot(Matrix([-1, 0]))
 known["w06-p1-c"] = atan(Matrix(gT).norm() / 1000) / deg
 pT = 1010 - 140 * exp(-(x**2 + y**2) / 2500)
 gp = [diff(pT, x).subs({x: 40, y: 30}), diff(pT, y).subs({x: 40, y: 30})]
-known["w06-p2-a"] = gp; known["w06-p2-b"] = Matrix(gp).dot(Matrix([-1, 0]))
+known["w06-p2-b"] = Matrix(gp).dot(Matrix([-1, 0]))
 known["w06-p2-c"] = Matrix(gp).norm() * Q(1, 10) / Q(115, 100)  # hPa/km -> Pa/m, then / rho
 assert pT.subs({x: 0, y: 0}) == 870  # published central pressure
 Tc_ = 27 + 2 * x + Q(3, 10) * y**2
 gE = [diff(Tc_, x).subs({x: Q(3, 2), y: 1}), diff(Tc_, y).subs({x: Q(3, 2), y: 1})]
-known["w06-p3-a"] = gE
 vel = Q(3, 100) * Matrix([cos(pi / 3), sin(pi / 3)])
 known["w06-p3-b"] = Matrix(gE).dot(vel)
 known["w06-p3-c"] = Q(3, 100) * Matrix(gE).norm()
@@ -239,7 +233,6 @@ ts = [0, 5, 10, 15, 20]; Cs = [Q(36896, 100), Q(37898, 100), Q(38876, 100), Q(39
 mm, bb = symbols("m b"); E = sum((mm * ti + bb - ci)**2 for ti, ci in zip(ts, Cs))
 so = solve([diff(E, mm), diff(E, bb)], [mm, bb])
 assert diff(E, mm, 2) * diff(E, bb, 2) - diff(E, mm, bb)**2 > 0 and diff(E, mm, 2) > 0
-known["w07-p1-a"] = so[mm]; known["w07-p1-b"] = so[bb]; known["w07-p1-c"] = so[mm] * 25 + so[bb]
 fS = Q(2021, 1000) + Q(2186, 1000) * (2 * x**2 - x**4) - Q(3, 2) * y**2
 crS = solve([diff(fS, x), diff(fS, y)], [x, y], dict=True)
 assert sorted(float(q[x]) for q in crS) == [-1.0, 0.0, 1.0]
@@ -305,7 +298,6 @@ def summit(phi_deg, elev):
     sub = {cph: cos(ph), sph: sin(ph)}
     X, Z = _best[xs].subs(sub) + elev * cos(ph), _best[zs].subs(sub) + elev * sin(ph)
     return sqrt(X**2 + Z**2)
-known["w08-p2-a"] = summit(Q(1464, 1000), 0)
 known["w08-p2-b"] = summit(Q(1464, 1000), Q(6268, 1000))
 known["w08-p2-c"] = 1000 * (known["w08-p2-b"] - summit(27 + Q(59, 60), Q(8849, 1000)))
 assert N(known["w08-p2-c"]) > 2072  # NOAA: "over 2,072 meters"
@@ -348,10 +340,8 @@ known["w09-p1-b"] = integrate(rho, (y, 0, 5), (x, 5, 10)) / 25
 known["w09-p1-c"] = 25 * (rho.subs({x: Q(5, 2), y: Q(5, 2)}) + rho.subs({x: Q(15, 2), y: Q(5, 2)}))
 Ad = integrate(integrate(1, (x, -Q(3, 4) * y, Q(3, 4) * y)), (y, 0, 160))
 assert Ad == 2 * integrate(160 - Q(4, 3) * x, (x, 0, 120))
-known["w09-p2-a"] = Ad
 near = integrate(integrate(1, (x, -Q(3, 4) * y, Q(3, 4) * y)), (y, 140, 160))
 assert near == 2 * (integrate(20, (x, 0, 105)) + integrate(160 - Q(4, 3) * x, (x, 105, 120)))
-known["w09-p2-b"] = near
 known["w09-p2-c"] = integrate(integrate(160 - y, (x, -Q(3, 4) * y, Q(3, 4) * y)), (y, 0, 160)) / Ad
 Rl = sqrt(54 / pi); Dl = Q(592, 1000)
 known["w09-p3-a"] = integrate(integrate(Dl * (1 - r**2 / Rl**2) * r, (r, 0, Rl)), (th, 0, 2 * pi))
@@ -383,7 +373,7 @@ pol = simplify(integrand.subs({x: r * cos(th), y: r * sin(th)}))
 for rv, tv in ((50, 0.3), (120, 1.7), (249, 4.0)):
     assert abs(N(pol.subs({r: rv, th: tv})) - N(Rs / sqrt(Rs**2 - rv**2))) < 1e-12
 cap = lambda c_: integrate(integrate(Rs / sqrt(Rs**2 - r**2) * r, (r, 0, c_)), (th, 0, 2 * pi))
-known["w10-p1-a"] = cap(250); known["w10-p1-b"] = cap(150); known["w10-p1-c"] = cap(250) / 4500
+known["w10-p1-c"] = cap(250) / 4500
 assert abs(N(pi * 150**2) - 7e4) / 7e4 < 0.02  # paper: illuminated area ~7e4 m^2
 d0a, Ha, Ra = Q(1217, 1000), 8500, 6371000
 rr, ph = symbols("rr ph", positive=True)
@@ -398,7 +388,6 @@ def ell(a, b, f):
     J = Matrix([[a * cos(th), -a * r * sin(th)], [b * sin(th), b * r * cos(th)]]).det()
     return integrate(integrate(f(a * r * cos(th), b * r * sin(th)) * simplify(J), (r, 0, 1)), (th, 0, 2 * pi))
 Aout = ell(ae, be, lambda X, Y: 1); Ain = ell(ai, bi, lambda X, Y: 1)
-known["w10-p3-a"] = Aout; known["w10-p3-b"] = Aout - Ain
 known["w10-p3-c"] = sqrt((ell(ae, be, lambda X, Y: X**2 + Y**2) - ell(ai, bi, lambda X, Y: X**2 + Y**2)) / (Aout - Ain))
 # -- steps, week 10
 D["w10-p1-s1"] = [pol.subs({r: 0, th: 1}), N(pol.subs({r: 250, th: 1}))]
@@ -426,38 +415,33 @@ def as_number(expr, point={}):
     return N(sympify(e, locals={"log": log, "ln": log, "pi": pi, "e": exp(1), "sqrt": sqrt, "exp": exp,
                                 "asin": asin, "acos": acos, "atan": atan} | {k: sympify(v) for k, v in point.items()}), 15)
 
-# ---- Numbers quoted in solutions and discussions (exposition passes) ----
 def prose_checks():
-    """Re-derive numbers stated in prose; each assert names the problem it belongs to."""
+    """Re-derive the numbers in the prose that are not answers. Each group names its problem. The arithmetic that is written
+    out in the text is recomputed by tests/check_arithmetic.py."""
     import math
-    from sympy import Rational, integrate, nsolve
-    x = symbols("x", real=True)
-    # W05-P2: 9.716 is about 1.1% below 9.820; worst case 1.35%
-    g = 4 * math.pi**2 * 67 / 16.5**2
-    assert abs((1 - g / 9.820) * 100 - 1.06) < 0.01 and abs(100 * (0.5 / 67 + 0.1 / 16.5) - 1.352) < 0.001
-    # W05-P2 discussion: 0.98% and 1.05%
-    assert abs(100 * (0.25 / 67 + 0.1 / 16.5) - 0.979) < 0.001 and abs(100 * (0.5 / 67 + 0.05 / 16.5) - 1.049) < 0.001
-    # W06-P1: track incline arcsin(1026/2300) ~ 26.5 deg
-    assert abs(math.degrees(math.asin(1026 / 2300)) - 26.49) < 0.01
-    # W06-P2: Coriolis 2*Omega*sin(16.73 deg)*v ~ 0.004 m/s^2, ~2% of 0.179
-    v = math.sqrt(50000 * 0.1791)
-    cor = 2 * 7.292e-5 * math.sin(math.radians(16.73)) * v
-    assert abs(v - 94.6) < 0.1 and abs(cor - 0.0040) < 0.0002 and 0.02 < cor / 0.1791 < 0.025
-    # W09-P2 discussion: parabolic bulge of 20 km
-    B = 20 * (1 - x**2 / 120**2)
-    total = Rational(3, 4) * 160**2 + integrate(B, (x, -120, 120))
-    xs = nsolve(Rational(4, 3) * x - (140 + B), x, 107)
-    band = 2 * (20 * xs + integrate(160 + B - Rational(4, 3) * x, (x, xs, 120)))
-    assert total == 22400 and abs(band - 4558.4) < 0.1 and abs(band / total - 0.2035) < 0.0005
-    # W10-P2 discussion: half-mass height with curvature ~ 5.91 km (16 m above H ln 2)
-    R_, H_ = 6.371e6, 8500.0
-    F = lambda t: -H_ * math.exp(-t / H_) * ((R_ + t)**2 + 2 * H_ * (R_ + t) + 2 * H_**2)
-    lo, hi = 5000.0, 7000.0
-    for _ in range(80):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if (F(mid) - F(0)) < -F(0) / 2 else (lo, mid)
-    assert abs(lo - 5907.5) < 0.5 and abs(lo - H_ * math.log(2) - 15.7) < 0.5
-    print("PASS: numbers added to solutions and discussions re-derived.")
+    close = lambda got, want, places: abs(got - want) <= 0.51 * 10**-places
+    # W04-P1: the three terms of the wind chill, and the central difference without rounding
+    chill = lambda V: [0.6215*-20, -11.37*V**0.16, 0.3965*-20*V**0.16]
+    assert all(close(g, w, 2) for g, w in zip(chill(30), (-12.43, -19.59, -13.67))) and close((sum(chill(40)) - sum(chill(20)))/20, -0.183, 3)
+    # W04-P2: the terms of the sound speed at 10 degrees and 1000 m
+    terms = [4.591*10, -5.304e-2*10**2, 2.374e-4*10**3, 1.630e-2*1000, 1.675e-7*1000**2, -7.139e-13*10*1000**3]
+    assert all(close(g, w, 2) for g, w in zip(terms, (45.91, -5.30, 0.24, 16.30, 0.17, -0.01)))
+    # W05-P1: the volume from the formula itself, 1480.8
+    assert close(1486.6*(11.0/11.1)**2*85.0/83.8, 1480.8, 1)
+    # W05-P2: the measured g is 1.1% low; its range is 9.58 to 9.85
+    g = 4*math.pi**2*67/16.5**2; share = 0.5/67 + 0.1/16.5
+    assert close(100*(1 - g/9.820), 1.1, 1) and close(g*(1 - share), 9.58, 2) and close(g*(1 + share), 9.85, 2)
+    # W05-P3: temperature, pressure, and volume of the balloon at 11 km
+    T = 15.04 - 0.00649*11000; pr = lambda t: 101.29*((t + 273.1)/288.08)**5.256
+    assert close((T + 273.1)/288.14, 0.752, 3) and close(101.40/round(pr(T), 2), 4.465, 3) and close(pr(15.04), 101.40, 2)
+    # W06-P2: 95 m/s is about 340 km per hour
+    assert close(math.sqrt(50000*0.179)*3.6/10, 34, 0)
+    # W10-P1: the depth of the dish and its area compared with the floor
+    depth = 300 - math.sqrt(300**2 - 250**2); assert close(depth, 134.17, 2) and close(100*(2*300*depth/250**2 - 1), 29, 0)
+    # W10-P3: seats and stairs per person, and the two second moments
+    I = lambda a, b: math.pi/4*a*b*(a*a + b*b)
+    assert close(math.pi*(7371 - 1196.25)/50000, 0.39, 2) and close(I(94.5, 78)/1e7, 8.692, 3) and close(I(43.5, 27.5)/1e6, 2.49, 2)
+    print("PASS: numbers quoted in the prose re-derived.")
 
 def same(got, want, point={}):
     return abs(N(got, 15) - as_number(want, point)) <= 1e-9 * max(1, abs(N(got, 15)))
@@ -466,18 +450,14 @@ def matches(q, dv):
     """Does an independently derived value agree with the stored answer, as the site would read it?"""
     if q["kind"] == "choice":
         return str(dv) == str(q["expected"])
-    if q["kind"] == "vector":
-        return all(same(a_, b_) for a_, b_ in zip(dv, q["expected"], strict=True))
     if q["kind"] == "matrix":
         want = q["expected"]
         return dv.shape == (len(want), len(want[0])) and all(same(dv[i, j], want[i][j]) for i in range(dv.rows) for j in range(dv.cols))
-    if q["kind"] == "fields":
-        for a_, f_ in zip(dv, q["fields"], strict=True):
-            for point in f_.get("at", [{}]):  # a formula is compared at each of its sample points
-                if not same(sympify(a_).subs({v: point[v.name] for v in sympify(a_).free_symbols}), f_["expected"], point):
-                    return False
-        return True
-    return same(dv, q["expected"])
+    for a_, f_ in zip(dv, q["fields"], strict=True):
+        for point in f_.get("at", [{}]):  # a formula is compared at each of its sample points
+            if not same(sympify(a_).subs({v: point[v.name] for v in sympify(a_).free_symbols}), f_["expected"], point):
+                return False
+    return True
 
 def main():
     seen = set()
