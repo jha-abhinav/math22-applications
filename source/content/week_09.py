@@ -69,8 +69,8 @@ P(
  closing=r"A density is a promise about small areas, and the double integral collects on it. The two samples were honest, and the way they were placed was not.",
  model="The plot’s size and the first census total are published; the smooth density pattern is a model, not census data.",
  sources=["forestgeo_bci"],
- figure={"file": "w09-p1", "alt": "The 10 by 5 hectometer plot shaded by the model stem density, from about 3,800 stems per hectare at the west edge to 5,600 in the middle of the east edge, with contour lines, a vertical line dividing the two 25-hectare cells, and dots at the cell centers (2.5, 2.5) and (7.5, 2.5).",
-         "caption": r"The model $\rho=3800+120x+96y(5-y)$ stems/ha over the 50 ha plot, with the two cells and midpoints used in (c)."},
+ figure={"file": "w09-p1", "alt": "The plot, 1000 by 500 meters, shaded by the model density, from about 3,800 stems per hectare at the west edge to 5,600 in the middle of the east edge, with contour lines, a vertical line between the two halves, and dots at the two sample points on the middle line.",
+         "caption": r"The density of stems in the model. Both sample points lie on the middle line, where it is highest."},
  photo={"file": "w09-p1.jpg", "alt": "Forest vegetation on Barro Colorado Island, Panama", "credit": "Katja Schulz", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "page": "https://commons.wikimedia.org/wiki/File:BCI_Forest_-_Flickr_-_treegrow.jpg"},
 ),
 P(
@@ -117,7 +117,7 @@ P(
  model="The length, coastline, and area are published; the triangular shape and measuring distance to the sea straight north are the model.",
  sources=["brit_nile"],
  figure={"file": "w09-p2", "alt": "The triangular model delta with its apex at Cairo at the origin and the coastline at y = 160 from x = -120 to 120; the strip from y = 140 to 160 is shaded, a horizontal slice of width 3y/2 is drawn, and dashed vertical lines at x = plus and minus 105 show where the type I description must be split.",
-         "caption": r"The model: the delta as a triangle with the coast at $y=160$. The shaded strip lies within 20 km of the sea; in the type I order it splits at $|x|=105$."},
+         "caption": r"The model delta. A vertical slice of the coastal strip changes its lower end at $|x|=105$."},
  photo={"file": "w09-p2.jpg", "alt": "Egypt's Nile Delta and the Nile River photographed from the International Space Station in March 2025", "credit": "NASA Johnson Space Center", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Egypt%27s_Nile_Delta_region_(iss072e905240).jpg"},
 ),
 P(
@@ -164,7 +164,7 @@ P(
  model="The depth, area, average depth, width, and volume are published by the NPS; the circular outline and the two bowl profiles are models.",
  sources=["nps_crla", "nps_crla_vol"],
  figure={"file": "w09-p3", "alt": "Cross-sections of the two model bowls against distance from the center out to 4.15 km: the paraboloid curve from 592 m depth at the center rising gradually to 0 at the shore, and the steeper-walled cubic curve that stays deep longer and rises sharply near the shore; a thin polar box is sketched in an inset.",
-         "caption": r"The model: depth profiles $d_1=D(1-r^2/R^2)$ and $d_2=D(1-r^3/R^3)$ with $D=592$ m and $R\approx4.15$ km. The steeper walls of $d_2$ hold more water."},
+         "caption": r"The two shapes in cross-section. The steeper walls leave room for more water."},
  photo={"file": "w09-p3.jpg", "alt": "Crater Lake in Crater Lake National Park, Oregon, in October 2019", "credit": "King of Hearts", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Crater_Lake_October_2019_005.jpg"},
 ),
  ],

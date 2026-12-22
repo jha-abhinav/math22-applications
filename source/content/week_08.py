@@ -67,8 +67,8 @@ P(
  closing=r"In both problems the best length is a third of the limit, and the shape of the cross-section decides only how much that length holds. The multiplier turned an equation of geometry into the price of an inch.",
  model="The size limits and the definitions of length and girth are published; perfectly rectangular boxes and perfectly round tubes are the model.",
  sources=["usps_size"],
- figure={"file": "w08-p1", "alt": "Left: a box with length L and a dashed loop around its thickest part labeled girth 2W + 2H, and the optimal 36 by 18 by 18 inch box. Right: in the (W, L) plane with W = H, the constraint line L + 4W = 108 and level curves of V = L W squared, with the tangent point at W = 18, L = 36.",
-         "caption": r"The model: length and girth of a box (left). With $W=H$, the best box is where a level curve of $V=LW^2$ touches the constraint $L+4W=108$ (right)."},
+ figure={"file": "w08-p1", "alt": "Left: the best box, 36 by 18 by 18 inches, with a dashed loop around it labeled girth, 72 inches. Right: in the plane of width and length, the constraint line L + 4W = 108 and level curves of the volume L times W squared; the curve for 11,664 touches the line at width 18 and length 36.",
+         "caption": r"Left: the best box. Right: with $H=W$, the level curve of $V$ through the best box just touches the constraint."},
  photo={"file": "w08-p1.jpg", "alt": "A Grumman LLV mail truck used by the United States Postal Service", "credit": "IFCAR", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:USPS-Mail-Truck.jpg"},
 ),
 P(
@@ -120,7 +120,7 @@ P(
  model="Earth’s radii, the latitudes, and the summit elevations are published; the ellipse model of sea level is standard; adding the elevation along the local vertical is the model’s simplification.",
  sources=["noaa_chimborazo", "gvp_chimborazo", "brit_everest", "nasa_earth"],
  figure={"file": "w08-p2", "alt": "A meridian cross-section of an exaggerated flattened ellipse with points at latitudes 8 degrees and 40 degrees, each with its outward normal arrow and a dotted radius to the center; dashed lines tangent to the ellipse at those points are level lines of f = x cos phi + z sin phi.",
-         "caption": r"The model (flattening exaggerated): the level line of $f=x\cos\varphi+z\sin\varphi$ that touches the ellipse picks the point whose normal points at latitude $\varphi$."},
+         "caption": r"The flattening is exaggerated. The normal at a place does not point back to the center of Earth."},
  photo={"file": "w08-p2.jpg", "alt": "The snow-covered volcano Chimborazo in Ecuador", "credit": "Bernard Gagnon", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Chimborazo_04.jpg"},
 ),
 P(
@@ -170,7 +170,7 @@ P(
  model="The can’s volume and dimensions are published by its manufacturer; treating it as a plain cylinder with uniform walls is the model.",
  sources=["crown_can"],
  figure={"file": "w08-p3", "alt": "Left: the constraint curve h = 330 over pi r squared in the (r, h) plane with level curves of the area 2 pi r squared plus 2 pi r h, touching at r = 3.75, h = 7.49, and the real can's point at r = 3.3. Right: the area of a 330 cubic-centimeter cylinder against its diameter, a flat-bottomed curve with its minimum at 7.49 cm and the 6.6 cm point only slightly higher.",
-         "caption": r"The model: the constraint $\pi r^2h=330$ touches a level curve of the area at $h=2r$ (left); along the constraint the area is flat near its minimum (right)."},
+         "caption": r"Left: the constraint touches a level curve of the area at $h=2r$. Right: the area hardly changes near its minimum."},
  photo={"file": "w08-p3.jpg", "alt": "A 330 ml aluminium can of Chang Classic beer", "credit": "Donarius", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Chang_Classic_Beer_330_ml_can.jpg"},
 ),
  ],

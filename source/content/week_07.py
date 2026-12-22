@@ -68,7 +68,7 @@ P(
  model="The five annual means are published by NOAA; describing them with a straight line is the model.",
  sources=["noaa_co2gl"],
  figure={"file": "w07-p1", "alt": "Left: the five global CO2 values from 2000 to 2020 with the least-squares line, its vertical misses drawn as short segments, and the 2023 value above the extended line. Right: level curves of the squared error E(m, b), nested ellipses around the minimum at m = 2.15, b = 368.2.",
-         "caption": r"The model: the least-squares line through NOAA’s global means (left), and the level curves of $E(m,b)$, a bowl with one critical point (right)."},
+         "caption": r"Left: the least-squares line, and the year 2023 that was kept aside. Right: level curves of $E(m,b)$ around its lowest point."},
  photo={"file": "w07-p1.jpg", "alt": "The NOAA Mauna Loa Observatory on the north flank of Mauna Loa, Hawaiʻi", "credit": "Christine Smith / NOAA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:NOAA_Mauna_Loa_Observatory.png"},
 ),
 P(
@@ -118,7 +118,7 @@ P(
  model="The summit and crest elevations are published; the symmetric two-peaked surface and its horizontal scale are a model.",
  sources=["usgs_kea", "usgs_loa", "wiki_saddle"],
  figure={"file": "w07-p2", "alt": "Contour map of the model land: two peaks at (-1, 0) and (1, 0) with closed contours, a saddle at the origin where figure-eight contours cross, the road crossing the saddle vertically, and the ridge line y = 0 with the steepest points at x = plus and minus 0.577 marked.",
-         "caption": r"The model $f=2.021+2.186(2x^2-x^4)-1.5y^2$ (km): two summits and the saddle between them. The road crosses the saddle; the ridge is steepest at $x=\pm1/\sqrt3$."},
+         "caption": r"Contours of the model land. The road climbs to the saddle, and the ridge comes down to it from both summits."},
  photo={"file": "w07-p2.jpg", "alt": "View of Mauna Kea from Hawaii State Route 200 (Saddle Road) in the Hamakua District of Hawaiʻi County", "credit": "Famartin", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:2021-10-09_08_49_42_View_of_Mauna_Kea_from_Hawaii_State_Route_200_(Saddle_Road)_just_west_of_Mauna_Kea_State_Recreation_Area_in_Hamakua_District,_Hawaii_County,_Hawaii.jpg"},
 ),
 P(
@@ -167,8 +167,8 @@ P(
  closing=r"Without limits the answer was at a critical point. With limits it moved to the boundary, as close to the ideal shape as the ground allows. Most real designs end up on a boundary.",
  model="The typical width and depth and the side-slope guidance are published; the fixed flow area, the side slope of the typical section, and the design region are assumptions.",
  sources=["brit_aqueduct", "usbr_slopes"],
- figure={"file": "w07-p3", "alt": "Left: the trapezoidal channel with bottom width w, depth y, side slope m to 1, and a side of length y times the square root of 1 plus m squared. Right: level curves of the wetted perimeter P over the design rectangle from depth 25 to 35 ft and side slope 2 to 2.4, with the minimum on the bottom edge at depth 34.8 and the maximum at the corner (25, 2.4), and the typical section at (30, 2).",
-         "caption": r"The model: the trapezoidal section (left) and level curves of $P(y,m)$ on the design region $R$ (right), with the absolute minimum, the absolute maximum, and the typical section."},
+ figure={"file": "w07-p3", "alt": "Left: the trapezoidal channel with the bottom width w, the depth y, and slanted sides of length y times the square root of 1 plus m squared. Right: level curves of the wetted perimeter for depths from 25 to 35 feet and slopes from 2 to 2.4, with the smallest value, 172.24, on the lower edge at depth 34.8, the largest, 190, at the corner with depth 25 and slope 2.4, and the typical section at depth 30 and slope 2.",
+         "caption": r"Left: the cross-section of the channel. Right: level curves of $P$ over the allowed designs. The smallest value lies on the lower edge."},
  photo={"file": "w07-p3.jpg", "alt": "Aerial photograph of the California Aqueduct at its crossing with Interstate 205", "credit": "Ikluft", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Kluft-Photo-Aerial-I205-California-Aqueduct-Img_0038.jpg"},
 ),
  ],

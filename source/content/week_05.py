@@ -70,7 +70,7 @@ P(
  model="The height, base diameter, trunk volume, and growth comparison are published by the NPS; the form-factor formula fitted to them is the model.",
  sources=["nps_sherman"],
  figure={"file": "w05-p1", "alt": "Two panels. Left: a side view of a tapering trunk inside a dashed bounding cylinder of the same base diameter and height, showing why the form factor is less than 1. Right: level curves of the volume V(d, h) from 1400 to 1580 cubic meters in the (d, h) plane near the labeled base point (11.1, 83.8) and the point (11.0, 85.0).",
-         "caption": r"The model $V=F\frac{\pi}{4}d^2h$: the trunk holds about 18% of its bounding cylinder (left); near $(11.1,83.8)$ the level curves of $V$ are nearly straight and evenly spaced, the sign of a function close to its tangent plane (right)."},
+         "caption": r"Left: the trunk fills less than a fifth of its cylinder. Right: near General Sherman the level curves of $V$ are almost straight and evenly spaced, as on a plane."},
  photo={"file": "w05-p1.jpg", "alt": "The General Sherman Tree, a giant sequoia in Sequoia National Park, California", "credit": "m01229", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "page": "https://commons.wikimedia.org/wiki/File:The_General_Sherman_tree_-_Sequoia_National_Park_(33241877800).jpg"},
 ),
 P(
@@ -122,7 +122,7 @@ P(
  model="The wire length and the period are published; the simple-pendulum formula (small swings, a point mass, no air resistance) is the model.",
  sources=["brit_foucault", "lemonde_foucault", "nasa_earth"],
  figure={"file": "w05-p2", "alt": "Level curves of g = 4 pi squared L over T squared in the (L, T) plane near L = 67 m and T = 16.5 s, labeled from 9.5 to 10.0 meters per second squared, with the published point, the point at T = 16.42 s, and a small rectangle of width 1 m and height 0.1 s around the published point showing the measurement uncertainty.",
-         "caption": r"The model $g(L,T)=4\pi^2L/T^2$ near the published values: the uncertainty box ($\pm0.5$ m, $\pm0.05$ s) spans level curves from about 9.6 to 9.85 m/s²."},
+         "caption": r"Level curves of $g(L,T)$. The box shows all lengths and periods that the rounding allows."},
  photo={"file": "w05-p2.jpg", "alt": "The Foucault pendulum inside the Panthéon in Paris", "credit": "Guillaume Baviere", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Foucault_pendulum_at_Panth%C3%A9on_de_Paris_(26126608674).jpg"},
 ),
 P(
@@ -169,7 +169,7 @@ P(
  model="The ascent rate, balloon sizes, and NASA’s atmosphere formulas are published; the ideal-gas balloon is a model.",
  sources=["nws_radiosonde", "nasa_atmos"],
  figure={"file": "w05-p3", "alt": "Left: a tree diagram with V at the top branching to T and p, p also depending on T, T depending on h, and h on t, each edge labeled with its derivative. Right: the model balloon's volume relative to its release volume against altitude from 0 to 11 km, rising from 1 to about 3.4, with the slope at release marked.",
-         "caption": r"The chain $t\to h\to(T,p)\to V$ (left) and the model balloon’s relative volume $V/V_0$ in the troposphere (right)."},
+         "caption": r"Left: every path from $V$ down to $t$ gives one term of the chain rule. Right: the volume of the balloon, compared with its volume at release."},
  photo={"file": "w05-p3.jpg", "alt": "Crews inflate a weather balloon with helium before launch at the Mishawaka Pilots Club in Elkhart, Indiana", "credit": "Indiana University South Bend", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "page": "https://commons.wikimedia.org/wiki/File:2024-07-02_Weather_Balloon_Launch_019.jpg"},
 ),
  ],

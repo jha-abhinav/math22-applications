@@ -107,7 +107,8 @@ def _():
     al = np.radians(90 - 36.9583 + 23.44); sv = np.array([0, -np.cos(al), np.sin(al)]) * 0.95
     ax.quiver(*c, *sv, color=ACC, lw=2.5, arrow_length_ratio=0.15); ax.text(*(c + sv * 1.1 + np.array([0, -0.1, 0])), "toward\nthe sun", color=ACC, fontsize=11.5)
     ax.quiver(*P, *(Q - P), color=INK, lw=1.2, arrow_length_ratio=0.08); ax.quiver(*P, *(R - P), color=INK, lw=1.2, arrow_length_ratio=0.12)
-    ax.set_xlabel("x (east, m)"); ax.set_ylabel("y (north, m)"); ax.set_zlabel("z (up, m)")
+    ax.set_xlabel("east (m)"); ax.set_ylabel("north (m)"); ax.set_zlabel("up (m)")
+    ax.set_xticks([0, 0.8, 1.6]); ax.set_yticks([-0.9, 0]); ax.set_zticks([1.6, 2, 2.4, 2.8])
     ax.set_xlim(-0.2, 1.8); ax.set_ylim(-1.4, 0.4); ax.set_zlim(1.4, 3.1); ax.view_init(elev=18, azim=-58)
     ax.set_box_aspect((2, 1.8, 1.7))
     save(f, "w02-p2")
@@ -344,7 +345,7 @@ def _():
     f, ax = plt.subplots(figsize=(6.4, 4.9), constrained_layout=True)
     x = np.linspace(-5, 5, 300); X, Y = np.meshgrid(x, x)
     Hh = 400 + 2118 * np.exp(-(X**2 + Y**2) / 8)
-    cs = ax.contour(X, Y, Hh, levels=[600, 1000, 1500, 2000, 2400], colors=TEAL, linewidths=1.2)
+    cs = ax.contour(X, Y, Hh, levels=[600, 1000, 1500, 2000], colors=TEAL, linewidths=1.2)
     ax.clabel(cs, fmt="%d", fontsize=11.5, inline_spacing=12,
               manual=[(3.07, -3.07), (-2.25, -2.25), (-1.62, 1.62), (-1.06, -1.06), (0, 0.677)])
     ax.plot(0, 0, "^", color=INK, ms=9)
@@ -386,7 +387,7 @@ def _():
     a1.text(-27, 36, "west", color=INK, fontsize=11.5, ha="center", va="center",
             bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85))
     a1.set_aspect("equal"); a1.set_xlabel("x (km east of the eye)"); a1.set_ylabel("y (km north)")
-    a1.set_title("Isobars (hPa)", color=INK, fontsize=12.5)
+    a1.set_title("Contours of pressure (hPa)", color=INK, fontsize=12.5)
     a1.set_xlim(-115, 115); a1.set_ylim(-115, 115)
     a1.set_xticks([-100, -50, 0, 50, 100]); a1.set_yticks([-100, -50, 0, 50, 100])
     rr = np.linspace(0, 150, 300); a2.plot(rr, 1010 - 140 * np.exp(-rr**2 / 2500), color=INK, lw=2)
@@ -491,10 +492,8 @@ def _():
     a1.annotate("", (wv / 2 + mv * yv + 4, yv), (wv / 2 + mv * yv + 4, 0),
                 arrowprops=dict(arrowstyle="<->", color=INK))
     a1.text(90, 16, "depth\ny", color=INK, fontsize=11.5, va="center", ha="left")
-    a1.text(44, 7.0, r"side $y\sqrt{1+m^2}$", color=ACC, fontsize=11.5, va="center", ha="left")
-    a1.annotate(r"slope $m:1$", xy=(-50, 15), xytext=(-96, 32.5), color=MUTED, fontsize=11.5,
-                va="center", ha="left", arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
-    a1.set_xlim(-104, 152); a1.set_ylim(-14, 37); a1.axis("off")
+    a1.text(-52, 8.0, "side\n" + r"$y\sqrt{1+m^2}$", color=ACC, fontsize=11.5, va="center", ha="right")
+    a1.set_xlim(-128, 128); a1.set_ylim(-14, 37); a1.axis("off")
     a1.set_title("Typical section (40 ft base, 30 ft deep)", color=INK, fontsize=12.5)
     y = np.linspace(25, 35, 200); m = np.linspace(2, 2.4, 200); Y, M = np.meshgrid(y, m)
     P = A / Y - M * Y + 2 * Y * np.sqrt(1 + M**2)
@@ -510,7 +509,7 @@ def _():
     a2.annotate("typical", xy=(30, 2), xytext=(28.4, 1.93), color=GOLD, fontsize=11.5,
                 ha="center", va="top", arrowprops=dict(arrowstyle="-", color=GOLD, lw=0.8))
     a2.set_xlabel("depth y (ft)"); a2.set_ylabel("side slope m")
-    a2.set_title("Wetted perimeter P on R (ft)", color=INK, fontsize=12.5)
+    a2.set_title("Wetted perimeter P (ft)", color=INK, fontsize=12.5)
     a2.set_xlim(23.8, 36.0); a2.set_ylim(1.86, 2.52)
     a2.set_xticks([25, 30, 35]); a2.set_yticks([2.0, 2.2, 2.4])
     save(f, "w07-p3")
@@ -538,7 +537,7 @@ def _():
     for t in labs:
         t.set_bbox(dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.9))
     a2.plot(18, 36, "o", color=INK)
-    a2.annotate("tangent\n(18, 36)", xy=(18, 36), xytext=(16.8, 45.0), color=INK, fontsize=11.5,
+    a2.annotate("best box\n(18, 36)", xy=(18, 36), xytext=(22.8, 74.0), color=INK, fontsize=11.5,
                 ha="center", va="center", arrowprops=dict(arrowstyle="-", color=INK, lw=0.8),
                 bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
     a2.text(0.8, 105.5, r"constraint $L+4W=108$", color=ACC, fontsize=11.5, ha="left", va="center")
@@ -624,7 +623,7 @@ def _():
     ax.annotate("(7.5, 2.5)", xy=(7.5, 2.5), xytext=(8.15, 2.05), color=ACC, fontsize=11.5,
                 ha="center", va="center", arrowprops=dict(arrowstyle="-", color=ACC, lw=0.8),
                 bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85))
-    ax.set_xlabel("x (hectometers east)"); ax.set_ylabel("y (hm north)"); ax.set_aspect("equal")
+    ax.set_xlabel("x (in 100 m, east)"); ax.set_ylabel("y (in 100 m, north)"); ax.set_aspect("equal")
     ax.set_xlim(0, 10); ax.set_ylim(0, 5)
     ax.set_xticks([0, 2, 4, 6, 8, 10]); ax.set_yticks([0, 1, 2, 3, 4, 5])
     save(f, "w09-p1")
@@ -694,8 +693,8 @@ def _():
     s = np.linspace(0, 40, 300); a1.plot(s, 1.217 * np.exp(-s / 8.5), color=INK, lw=2)
     ss = np.linspace(0, 11, 100); a1.fill_between(ss, 0, 1.217 * np.exp(-ss / 8.5), color=LIGHT)
     a1.axvline(8.5, color=ACC, ls="--", lw=1)
-    a1.text(9.2, 0.84, "8.5 km: density / e", color=ACC, fontsize=11.5, va="center", ha="left")
-    a1.annotate("below 11 km\n≈ 72% of the mass", xy=(4.0, 0.95), xytext=(16.5, 0.58), color=TEAL,
+    a1.text(9.2, 0.84, "8.5 km: density divided by e", color=ACC, fontsize=11.5, va="center", ha="left")
+    a1.annotate("below 11 km:\n73% of the mass", xy=(6.5, 0.12), xytext=(16.5, 0.50), color=TEAL,
                 fontsize=11.5, va="center", ha="left", arrowprops=dict(arrowstyle="-", color=TEAL, lw=0.8))
     a1.set_xlabel("height above the surface (km)"); a1.set_ylabel("density (kg/m³)")
     a1.set_xlim(0, 40); a1.set_ylim(0, 1.35)

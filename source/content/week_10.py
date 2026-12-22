@@ -72,7 +72,7 @@ P(
  model="The radius of curvature, the apertures, and the panel count are published; treating the whole reflector as an exact piece of the sphere is the model.",
  sources=["fast_li"],
  figure={"file": "w10-p1", "alt": "Cross-section of the FAST reflector: an arc of the circle of radius 300 m from horizontal radius -250 to 250 m, 134 m deep, with the central 300 m-wide part highlighted and the sphere's center marked 300 m above the bottom; the flat disk it covers is shown as a horizontal line.",
-         "caption": r"The model: the reflector as the bottom of a sphere of radius 300 m. The curved surface over the 500 m disk is 29% larger than the disk; over the central 300 m it is only 7% larger."},
+         "caption": r"The dish from the side. The part in use, 300 m across, is much flatter than the rim."},
  photo={"file": "w10-p1.jpg", "alt": "The Five-hundred-meter Aperture Spherical radio Telescope (FAST) in Guizhou Province, China", "credit": "SCJiang", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:202508_FAST_(Five-hundred-meter_Aperture_Spherical_radio_Telescope).jpg"},
 ),
 P(
@@ -124,7 +124,7 @@ P(
  model="The surface density, scale height, radius, total mass, and surface pressure are published by NASA; an exponential density over a smooth sphere is the model.",
  sources=["nasa_earth"],
  figure={"file": "w10-p2", "alt": "Left: density against height from 0 to 40 km, an exponential decay from 1.217 kilograms per cubic meter, with 8.5 km marked where it has fallen by a factor e, and the region below 11 km shaded. Right: a wedge of a thin spherical shell with a small spherical box of sides d rho, rho d phi, and rho sin phi d theta.",
-         "caption": r"The model: density $\delta_0e^{-s/H}$ against height (left; about 72% of the mass lies in the shaded part below 11 km), and the spherical volume element (right)."},
+         "caption": r"Left: the density of the air against height. Right: a small box in the thin shell of air around Earth."},
  photo={"file": "w10-p2.jpg", "alt": "The Moon above Earth's limb and thin blue atmosphere, photographed from the International Space Station during Expedition 51", "credit": "NASA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:ISS-51_Moon,_Earth%27s_limb_and_the_thin_blue_atmosphere.jpg"},
 ),
 P(
@@ -174,7 +174,7 @@ P(
  model="The outer size, the capacity, the ground area, and the arena size are published; treating the outline and the arena as exact ellipses and spreading spectators evenly are the model.",
  sources=["brit_colosseum", "turismo_colosseo", "structurae_colosseum"],
  figure={"file": "w10-p3", "alt": "Left: the unit disk in the (r, theta) description with a small polar box. Right: the outer ellipse, 189 by 156 m, and the inner arena ellipse, 87 by 55 m, with the seating ring between them shaded and the image of the small box drawn as a stretched curved box.",
-         "caption": r"The model: the map $T(r,\theta)=(ar\cos\theta,\,br\sin\theta)$ stretches a disk onto an ellipse with Jacobian $abr$. Seating fills the ring between the arena and the outline."},
+         "caption": r"The map stretches a disk into the outline of the Colosseum, and each small piece grows by the same factor."},
  photo={"file": "w10-p3.jpg", "alt": "The Colosseum in Rome at dusk", "credit": "Diliff", "license": "CC BY-SA 2.5", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/", "page": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg"},
 ),
  ],

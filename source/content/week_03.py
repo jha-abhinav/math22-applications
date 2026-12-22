@@ -71,7 +71,7 @@ P(
  model="The formula and the category boundaries are published by the CDC; the example heights and weights are chosen for the problem.",
  sources=["cdc_bmi"],
  figure={"file": "w03-p1", "alt": "The (height, weight) plane from 1.4 to 2.0 meters with three parabolas through the origin for BMI 18.5, 25, and 30; the healthy band between 18.5 and 25 is shaded, a dot marks the person at 1.75 m and 70 kg, and vertical brackets show the band is wider at 1.90 m than at 1.60 m.",
-         "caption": r"The model: level curves $w=ch^2$ of $B(h,w)=w/h^2$ for the CDC boundaries $c=18.5,\,25,\,30$. The dot is the example person."},
+         "caption": r"The level curves $B=18.5$, $25$, and $30$. The healthy band is wider at 1.90 m than at 1.60 m."},
  photo={"file": "w03-p1.jpg", "alt": "Body-mass-index chart for adults showing WHO categories across heights and weights in metric and imperial units", "credit": "nagualdesign", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:BMI_chart.png"},
 ),
 P(
@@ -120,7 +120,7 @@ P(
  model="The summit height and the trailhead elevations and trail lengths are published; the circular, exponential shape is a model.",
  sources=["unesco_fuji", "fuji_trails"],
  figure={"file": "w03-p2", "alt": "Left: a contour map of the model mountain, concentric circles at 1,000, 2,000, and 3,000 meters with the 2,305 m Yoshida contour dashed; the circles crowd near the summit and spread out lower down. Right: the trace y = 0, a peaked profile that is steep near the top and gentler lower down.",
-         "caption": r"The model $f=3776e^{-r/7}$: contours are circles that spread apart downhill (left), matching the flattening profile of the trace $y=0$ (right)."},
+         "caption": r"The same mountain from above and from the side. Where the contours crowd together, the profile is steep."},
  photo={"file": "w03-p2.jpg", "alt": "Mount Fuji seen at sunset in March 2025", "credit": "Romain Guy", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg"},
 ),
 P(
@@ -171,7 +171,7 @@ P(
  model="The NDVI formula and its typical range are published; the pixel reflectances are illustrative model inputs, not measurements.",
  sources=["unesco_okavango", "usgs_ndvi", "nasa_ndvi"],
  figure={"file": "w03-p3", "alt": "The first quadrant of the (R, N) plane with straight rays from the origin labeled NDVI = -0.5, 0, 0.6, and 0.8, an open circle at the excluded origin, a dot for the reed-bed pixel at (0.05, 0.45) on the 0.8 ray, and a shaded wedge below the diagonal for water.",
-         "caption": r"The model: every level curve of NDVI is a ray $N=kR$ from the origin, which is excluded. The rays crowd together near the origin."},
+         "caption": r"Level curves of NDVI are rays. All of them meet at the origin, which does not belong to the domain."},
  photo={"file": "w03-p3.jpg", "alt": "The Okavango Delta in Botswana photographed from the International Space Station", "credit": "NASA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:ISS-48_Okavango_Delta,_Botswana.jpg"},
 ),
  ],

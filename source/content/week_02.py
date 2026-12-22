@@ -70,7 +70,7 @@ P(
  model="The length, climb, steepest gradient, and capacity are published; treating the ride as one straight displacement and the passengers’ average mass are modeling choices.",
  sources=["stoos_st", "stoos_lu"],
  figure={"file": "w02-p1", "alt": "Side view of the ride: a straight chord from the valley station at the origin to the mountain station 1,573 m across and 744 m up, at an angle theta to the horizontal; an inset of the steepest section shows the unit vector u at 47.7 degrees and the weight W split into a part along the track and a part perpendicular to it.",
-         "caption": r"The model: the chord $\mathbf d$ of the whole ride and, on the steepest section, the unit vector $\mathbf u$ and the weight $\mathbf W$ split along and across the track. The profile is schematic."},
+         "caption": r"Left: the whole ride as one displacement. Right: on the steepest part, the weight splits into a pull along the track and a push across it."},
  photo={"file": "w02-p1.jpg", "alt": "The new Stoosbahn funicular on its steep track between Schwyz and Stoos, Switzerland", "credit": "Nix-dorf", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Neue_Stoosbahn.jpg"},
 ),
 P(
@@ -124,7 +124,7 @@ P(
  model="The latitude, Earth’s tilt, and the reference irradiance are published; the panel’s corners and a perfectly clear sky are modeling choices.",
  sources=["noaa_sc", "nasa_earth", "astm_e1036"],
  figure={"file": "w02-p2", "alt": "A 3D sketch of the tilted rectangular panel with corners P, Q, and R, the edge vectors PQ along the top and PR down the slope toward the south, the upward normal N, and the unit vector s pointing toward the noon sun high in the southern sky, with the angle of incidence theta between N and s.",
-         "caption": r"The model: edge vectors from $P$, the normal $\mathbf N=\overrightarrow{PR}\times\overrightarrow{PQ}$, and the noon sun direction $\mathbf s$ on the June solstice. Lengths are in meters."},
+         "caption": r"The panel with its normal $\mathbf N$ and the direction of the noon Sun. The angle between them is small in June."},
  photo={"file": "w02-p2.jpg", "alt": "Rooftop solar panels on a house in Los Angeles, California", "credit": "Downtowngal", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:527_N_Gramercy_Solar_panels_on_roof.jpg"},
 ),
 P(
@@ -173,7 +173,7 @@ P(
  model="The inclination, altitude range, Baikonur’s latitude, and Earth’s radius are published; a spherical Earth and a perfectly fixed orbital plane are modeling choices.",
  sources=["esa_iss", "esa_baikonur", "nasa_soyuz", "nasa_earth"],
  figure={"file": "w02-p3", "alt": "Earth as a circle seen edge-on with the equatorial plane as a horizontal line and the orbital plane as a line through the center tilted 51.6 degrees, its unit normal n perpendicular to it, and Baikonur on the surface at latitude 45.6 degrees with a dashed segment showing its distance to the orbital plane.",
-         "caption": r"The model, seen along the $x$-axis: the orbital plane through Earth’s center, its normal $\mathbf n$, and a place on the surface with its distance $|\mathbf p\cdot\mathbf n|$ to the plane. Not to scale."},
+         "caption": r"Earth seen from the side. The orbital plane is the slanted line, $\mathbf n$ is perpendicular to it, and the distance of a place is measured along $\mathbf n$. Not to scale."},
  photo={"file": "w02-p3.jpg", "alt": "The Soyuz TMA-03M spacecraft rolled out by train to the launch pad at Baikonur Cosmodrome, Kazakhstan", "credit": "Carla Cioffi / NASA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Soyuz_TMA-03M_rollout_in_Baikonur_03.jpg"},
 ),
  ],

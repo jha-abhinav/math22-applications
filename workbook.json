@@ -1327,7 +1327,7 @@
      "figure": {
       "file": "w02-p1",
       "alt": "Side view of the ride: a straight chord from the valley station at the origin to the mountain station 1,573 m across and 744 m up, at an angle theta to the horizontal; an inset of the steepest section shows the unit vector u at 47.7 degrees and the weight W split into a part along the track and a part perpendicular to it.",
-      "caption": "The model: the chord $\\mathbf d$ of the whole ride and, on the steepest section, the unit vector $\\mathbf u$ and the weight $\\mathbf W$ split along and across the track. The profile is schematic."
+      "caption": "Left: the whole ride as one displacement. Right: on the steepest part, the weight splits into a pull along the track and a push across it."
      },
      "photo": {
       "file": "w02-p1.jpg",
@@ -1586,7 +1586,7 @@
      "figure": {
       "file": "w02-p2",
       "alt": "A 3D sketch of the tilted rectangular panel with corners P, Q, and R, the edge vectors PQ along the top and PR down the slope toward the south, the upward normal N, and the unit vector s pointing toward the noon sun high in the southern sky, with the angle of incidence theta between N and s.",
-      "caption": "The model: edge vectors from $P$, the normal $\\mathbf N=\\overrightarrow{PR}\\times\\overrightarrow{PQ}$, and the noon sun direction $\\mathbf s$ on the June solstice. Lengths are in meters."
+      "caption": "The panel with its normal $\\mathbf N$ and the direction of the noon Sun. The angle between them is small in June."
      },
      "photo": {
       "file": "w02-p2.jpg",
@@ -1879,7 +1879,7 @@
      "figure": {
       "file": "w02-p3",
       "alt": "Earth as a circle seen edge-on with the equatorial plane as a horizontal line and the orbital plane as a line through the center tilted 51.6 degrees, its unit normal n perpendicular to it, and Baikonur on the surface at latitude 45.6 degrees with a dashed segment showing its distance to the orbital plane.",
-      "caption": "The model, seen along the $x$-axis: the orbital plane through Earth’s center, its normal $\\mathbf n$, and a place on the surface with its distance $|\\mathbf p\\cdot\\mathbf n|$ to the plane. Not to scale."
+      "caption": "Earth seen from the side. The orbital plane is the slanted line, $\\mathbf n$ is perpendicular to it, and the distance of a place is measured along $\\mathbf n$. Not to scale."
      },
      "photo": {
       "file": "w02-p3.jpg",
@@ -2160,7 +2160,7 @@
      "figure": {
       "file": "w03-p1",
       "alt": "The (height, weight) plane from 1.4 to 2.0 meters with three parabolas through the origin for BMI 18.5, 25, and 30; the healthy band between 18.5 and 25 is shaded, a dot marks the person at 1.75 m and 70 kg, and vertical brackets show the band is wider at 1.90 m than at 1.60 m.",
-      "caption": "The model: level curves $w=ch^2$ of $B(h,w)=w/h^2$ for the CDC boundaries $c=18.5,\\,25,\\,30$. The dot is the example person."
+      "caption": "The level curves $B=18.5$, $25$, and $30$. The healthy band is wider at 1.90 m than at 1.60 m."
      },
      "photo": {
       "file": "w03-p1.jpg",
@@ -2419,7 +2419,7 @@
      "figure": {
       "file": "w03-p2",
       "alt": "Left: a contour map of the model mountain, concentric circles at 1,000, 2,000, and 3,000 meters with the 2,305 m Yoshida contour dashed; the circles crowd near the summit and spread out lower down. Right: the trace y = 0, a peaked profile that is steep near the top and gentler lower down.",
-      "caption": "The model $f=3776e^{-r/7}$: contours are circles that spread apart downhill (left), matching the flattening profile of the trace $y=0$ (right)."
+      "caption": "The same mountain from above and from the side. Where the contours crowd together, the profile is steep."
      },
      "photo": {
       "file": "w03-p2.jpg",
@@ -2680,7 +2680,7 @@
      "figure": {
       "file": "w03-p3",
       "alt": "The first quadrant of the (R, N) plane with straight rays from the origin labeled NDVI = -0.5, 0, 0.6, and 0.8, an open circle at the excluded origin, a dot for the reed-bed pixel at (0.05, 0.45) on the 0.8 ray, and a shaded wedge below the diagonal for water.",
-      "caption": "The model: every level curve of NDVI is a ray $N=kR$ from the origin, which is excluded. The rays crowd together near the origin."
+      "caption": "Level curves of NDVI are rays. All of them meet at the origin, which does not belong to the domain."
      },
      "photo": {
       "file": "w03-p3.jpg",
@@ -2998,7 +2998,7 @@
      "figure": {
       "file": "w04-p1",
       "alt": "The trace T = -20: wind chill against wind speed from 5 to 60 km/h, a decreasing, concave-up curve from the formula, with the chart's rounded values at 20, 30, and 40 km/h as dots, the tangent line at 30 km/h with slope about -0.18, and the dashed secant through the 20 and 40 km/h chart values with slope -0.2.",
-      "caption": "The trace $T=-20$ °C: the formula (curve), the chart’s rounded entries (dots), the tangent at 30 km/h with slope $W_V$, and the chart’s secant estimate (dashed)."
+      "caption": "Wind chill at $-20$ °C. The slope of the tangent is $W_V$; the dashed line through two chart values estimates it."
      },
      "photo": {
       "file": "w04-p1.jpg",
@@ -3273,7 +3273,7 @@
      "figure": {
       "file": "w04-p2",
       "alt": "Two panels. Left: sound speed against temperature at S = 35 and D = 1000 m, a rising, slightly concave-down curve with the tangent at 10 degrees of slope about 3.6. Right: sound speed against depth at T = 10 and S = 35, a nearly straight rising line with slope about 0.017 at 1,000 m.",
-      "caption": "Traces of the Mackenzie formula through the example state: speed against temperature (left) and against depth (right), with tangent lines whose slopes are $c_T$ and $c_D$."
+      "caption": "Speed of sound against temperature and against depth. The slopes at the dots are $c_T$ and $c_D$."
      },
      "photo": {
       "file": "w04-p2.jpg",
@@ -3548,7 +3548,7 @@
      "figure": {
       "file": "w04-p3",
       "alt": "Isotherms of the van der Waals model for CO2: pressure against molar volume from 0.06 to 0.5 liters per mole for 280, 304, and 343 kelvin. The 304 K curve has a horizontal inflection point at about 0.128 L/mol and 73 atm, marked as the critical point; the 343 K curve has a dot at the example state 0.2 L/mol and its tangent line.",
-      "caption": "The model: van der Waals isotherms $P(V)$ for CO₂. The critical isotherm has a horizontal inflection point ($P_V=P_{VV}=0$); the dot is the example state with its tangent of slope $\\partial P/\\partial V$."
+      "caption": "Pressure against volume at three temperatures. At the critical temperature the curve is flat at one point."
      },
      "photo": {
       "file": "w04-p3.jpg",
@@ -3857,7 +3857,7 @@
      "figure": {
       "file": "w05-p1",
       "alt": "Two panels. Left: a side view of a tapering trunk inside a dashed bounding cylinder of the same base diameter and height, showing why the form factor is less than 1. Right: level curves of the volume V(d, h) from 1400 to 1580 cubic meters in the (d, h) plane near the labeled base point (11.1, 83.8) and the point (11.0, 85.0).",
-      "caption": "The model $V=F\\frac{\\pi}{4}d^2h$: the trunk holds about 18% of its bounding cylinder (left); near $(11.1,83.8)$ the level curves of $V$ are nearly straight and evenly spaced, the sign of a function close to its tangent plane (right)."
+      "caption": "Left: the trunk fills less than a fifth of its cylinder. Right: near General Sherman the level curves of $V$ are almost straight and evenly spaced, as on a plane."
      },
      "photo": {
       "file": "w05-p1.jpg",
@@ -4142,7 +4142,7 @@
      "figure": {
       "file": "w05-p2",
       "alt": "Level curves of g = 4 pi squared L over T squared in the (L, T) plane near L = 67 m and T = 16.5 s, labeled from 9.5 to 10.0 meters per second squared, with the published point, the point at T = 16.42 s, and a small rectangle of width 1 m and height 0.1 s around the published point showing the measurement uncertainty.",
-      "caption": "The model $g(L,T)=4\\pi^2L/T^2$ near the published values: the uncertainty box ($\\pm0.5$ m, $\\pm0.05$ s) spans level curves from about 9.6 to 9.85 m/s²."
+      "caption": "Level curves of $g(L,T)$. The box shows all lengths and periods that the rounding allows."
      },
      "photo": {
       "file": "w05-p2.jpg",
@@ -4403,7 +4403,7 @@
      "figure": {
       "file": "w05-p3",
       "alt": "Left: a tree diagram with V at the top branching to T and p, p also depending on T, T depending on h, and h on t, each edge labeled with its derivative. Right: the model balloon's volume relative to its release volume against altitude from 0 to 11 km, rising from 1 to about 3.4, with the slope at release marked.",
-      "caption": "The chain $t\\to h\\to(T,p)\\to V$ (left) and the model balloon’s relative volume $V/V_0$ in the troposphere (right)."
+      "caption": "Left: every path from $V$ down to $t$ gives one term of the chain rule. Right: the volume of the balloon, compared with its volume at release."
      },
      "photo": {
       "file": "w05-p3.jpg",
@@ -4706,8 +4706,8 @@
      ],
      "figure": {
       "file": "w06-p1",
-      "alt": "Contour map of the model mountain: concentric circles at 600, 1,000, 1,500, 2,000, and 2,400 meters around the summit, with the lodge at (1, 2) km, the gradient arrow pointing from the lodge toward the summit, a westward heading arrow, and a dashed line along the contour through the lodge.",
-      "caption": "The model $h=400+2118e^{-(x^2+y^2)/8}$: at the lodge, $\\nabla h$ points toward the summit, perpendicular to the contour; heading west still climbs."
+      "alt": "Contour map of the model mountain: circles at 600, 1,000, 1,500, and 2,000 meters around the summit, with the lodge 1 km east and 2 km north, the gradient arrow pointing from the lodge toward the summit, an arrow heading west, and a dashed level line through the lodge.",
+      "caption": "At the lodge, $\\nabla h$ points to the summit and is perpendicular to the contour. A walker who heads west still climbs."
      },
      "photo": {
       "file": "w06-p1.jpg",
@@ -4959,8 +4959,8 @@
      ],
      "figure": {
       "file": "w06-p2",
-      "alt": "Left: circular isobars of the model storm from 880 to 1000 hPa around the eye at the origin, the ship at (40, 30) km, the gradient arrow pointing away from the eye, and a westward heading arrow. Right: pressure against distance from the eye, a bowl from 870 hPa rising to about 1010 hPa, with the tangent at 50 km.",
-      "caption": "The model $p=1010-140e^{-(x^2+y^2)/2500}$: isobars and $\\nabla p$ at the ship (left), and the pressure bowl with its slope at 50 km (right)."
+      "alt": "Left: circular contours of pressure from 880 to 1000 hPa around the eye at the origin, the ship at 40 km east and 30 km north, the gradient arrow pointing away from the eye, and an arrow heading west. Right: pressure against distance from the eye, rising from 870 hPa to about 1010 hPa, with the tangent at 50 km.",
+      "caption": "Left: $\\nabla p$ at the ship points away from the eye. Right: the pressure along a line through the eye, with its slope at 50 km."
      },
      "photo": {
       "file": "w06-p2.jpg",
@@ -5250,7 +5250,7 @@
      "figure": {
       "file": "w06-p3",
       "alt": "The chamber near the cell: isotherm curves at 29, 30, and 31 degrees opening to the left, the cell at (1.5, 1) mm, the gradient arrow (2, 0.6), the velocity arrow at 60 degrees, and a dashed segment along the isotherm through the cell where the felt change is zero.",
-      "caption": "The model $T=27+2x+0.3y^2$: isotherms, $\\nabla T$, and a swimming direction $\\mathbf v$ at the cell. The felt rate is $\\nabla T\\cdot\\mathbf v$."
+      "caption": "What the cell feels depends on the angle between its velocity $\\mathbf v$ and the gradient. Along the dashed line it feels nothing."
      },
      "photo": {
       "file": "w06-p3.jpg",
@@ -5515,7 +5515,7 @@
      "figure": {
       "file": "w07-p1",
       "alt": "Left: the five global CO2 values from 2000 to 2020 with the least-squares line, its vertical misses drawn as short segments, and the 2023 value above the extended line. Right: level curves of the squared error E(m, b), nested ellipses around the minimum at m = 2.15, b = 368.2.",
-      "caption": "The model: the least-squares line through NOAA’s global means (left), and the level curves of $E(m,b)$, a bowl with one critical point (right)."
+      "caption": "Left: the least-squares line, and the year 2023 that was kept aside. Right: level curves of $E(m,b)$ around its lowest point."
      },
      "photo": {
       "file": "w07-p1.jpg",
@@ -5805,7 +5805,7 @@
      "figure": {
       "file": "w07-p2",
       "alt": "Contour map of the model land: two peaks at (-1, 0) and (1, 0) with closed contours, a saddle at the origin where figure-eight contours cross, the road crossing the saddle vertically, and the ridge line y = 0 with the steepest points at x = plus and minus 0.577 marked.",
-      "caption": "The model $f=2.021+2.186(2x^2-x^4)-1.5y^2$ (km): two summits and the saddle between them. The road crosses the saddle; the ridge is steepest at $x=\\pm1/\\sqrt3$."
+      "caption": "Contours of the model land. The road climbs to the saddle, and the ridge comes down to it from both summits."
      },
      "photo": {
       "file": "w07-p2.jpg",
@@ -6081,8 +6081,8 @@
      ],
      "figure": {
       "file": "w07-p3",
-      "alt": "Left: the trapezoidal channel with bottom width w, depth y, side slope m to 1, and a side of length y times the square root of 1 plus m squared. Right: level curves of the wetted perimeter P over the design rectangle from depth 25 to 35 ft and side slope 2 to 2.4, with the minimum on the bottom edge at depth 34.8 and the maximum at the corner (25, 2.4), and the typical section at (30, 2).",
-      "caption": "The model: the trapezoidal section (left) and level curves of $P(y,m)$ on the design region $R$ (right), with the absolute minimum, the absolute maximum, and the typical section."
+      "alt": "Left: the trapezoidal channel with the bottom width w, the depth y, and slanted sides of length y times the square root of 1 plus m squared. Right: level curves of the wetted perimeter for depths from 25 to 35 feet and slopes from 2 to 2.4, with the smallest value, 172.24, on the lower edge at depth 34.8, the largest, 190, at the corner with depth 25 and slope 2.4, and the typical section at depth 30 and slope 2.",
+      "caption": "Left: the cross-section of the channel. Right: level curves of $P$ over the allowed designs. The smallest value lies on the lower edge."
      },
      "photo": {
       "file": "w07-p3.jpg",
@@ -6362,8 +6362,8 @@
      ],
      "figure": {
       "file": "w08-p1",
-      "alt": "Left: a box with length L and a dashed loop around its thickest part labeled girth 2W + 2H, and the optimal 36 by 18 by 18 inch box. Right: in the (W, L) plane with W = H, the constraint line L + 4W = 108 and level curves of V = L W squared, with the tangent point at W = 18, L = 36.",
-      "caption": "The model: length and girth of a box (left). With $W=H$, the best box is where a level curve of $V=LW^2$ touches the constraint $L+4W=108$ (right)."
+      "alt": "Left: the best box, 36 by 18 by 18 inches, with a dashed loop around it labeled girth, 72 inches. Right: in the plane of width and length, the constraint line L + 4W = 108 and level curves of the volume L times W squared; the curve for 11,664 touches the line at width 18 and length 36.",
+      "caption": "Left: the best box. Right: with $H=W$, the level curve of $V$ through the best box just touches the constraint."
      },
      "photo": {
       "file": "w08-p1.jpg",
@@ -6674,7 +6674,7 @@
      "figure": {
       "file": "w08-p2",
       "alt": "A meridian cross-section of an exaggerated flattened ellipse with points at latitudes 8 degrees and 40 degrees, each with its outward normal arrow and a dotted radius to the center; dashed lines tangent to the ellipse at those points are level lines of f = x cos phi + z sin phi.",
-      "caption": "The model (flattening exaggerated): the level line of $f=x\\cos\\varphi+z\\sin\\varphi$ that touches the ellipse picks the point whose normal points at latitude $\\varphi$."
+      "caption": "The flattening is exaggerated. The normal at a place does not point back to the center of Earth."
      },
      "photo": {
       "file": "w08-p2.jpg",
@@ -6938,7 +6938,7 @@
      "figure": {
       "file": "w08-p3",
       "alt": "Left: the constraint curve h = 330 over pi r squared in the (r, h) plane with level curves of the area 2 pi r squared plus 2 pi r h, touching at r = 3.75, h = 7.49, and the real can's point at r = 3.3. Right: the area of a 330 cubic-centimeter cylinder against its diameter, a flat-bottomed curve with its minimum at 7.49 cm and the 6.6 cm point only slightly higher.",
-      "caption": "The model: the constraint $\\pi r^2h=330$ touches a level curve of the area at $h=2r$ (left); along the constraint the area is flat near its minimum (right)."
+      "caption": "Left: the constraint touches a level curve of the area at $h=2r$. Right: the area hardly changes near its minimum."
      },
      "photo": {
       "file": "w08-p3.jpg",
@@ -7258,8 +7258,8 @@
      ],
      "figure": {
       "file": "w09-p1",
-      "alt": "The 10 by 5 hectometer plot shaded by the model stem density, from about 3,800 stems per hectare at the west edge to 5,600 in the middle of the east edge, with contour lines, a vertical line dividing the two 25-hectare cells, and dots at the cell centers (2.5, 2.5) and (7.5, 2.5).",
-      "caption": "The model $\\rho=3800+120x+96y(5-y)$ stems/ha over the 50 ha plot, with the two cells and midpoints used in (c)."
+      "alt": "The plot, 1000 by 500 meters, shaded by the model density, from about 3,800 stems per hectare at the west edge to 5,600 in the middle of the east edge, with contour lines, a vertical line between the two halves, and dots at the two sample points on the middle line.",
+      "caption": "The density of stems in the model. Both sample points lie on the middle line, where it is highest."
      },
      "photo": {
       "file": "w09-p1.jpg",
@@ -7498,7 +7498,7 @@
      "figure": {
       "file": "w09-p2",
       "alt": "The triangular model delta with its apex at Cairo at the origin and the coastline at y = 160 from x = -120 to 120; the strip from y = 140 to 160 is shaded, a horizontal slice of width 3y/2 is drawn, and dashed vertical lines at x = plus and minus 105 show where the type I description must be split.",
-      "caption": "The model: the delta as a triangle with the coast at $y=160$. The shaded strip lies within 20 km of the sea; in the type I order it splits at $|x|=105$."
+      "caption": "The model delta. A vertical slice of the coastal strip changes its lower end at $|x|=105$."
      },
      "photo": {
       "file": "w09-p2.jpg",
@@ -7738,7 +7738,7 @@
      "figure": {
       "file": "w09-p3",
       "alt": "Cross-sections of the two model bowls against distance from the center out to 4.15 km: the paraboloid curve from 592 m depth at the center rising gradually to 0 at the shore, and the steeper-walled cubic curve that stays deep longer and rises sharply near the shore; a thin polar box is sketched in an inset.",
-      "caption": "The model: depth profiles $d_1=D(1-r^2/R^2)$ and $d_2=D(1-r^3/R^3)$ with $D=592$ m and $R\\approx4.15$ km. The steeper walls of $d_2$ hold more water."
+      "caption": "The two shapes in cross-section. The steeper walls leave room for more water."
      },
      "photo": {
       "file": "w09-p3.jpg",
@@ -8042,7 +8042,7 @@
      "figure": {
       "file": "w10-p1",
       "alt": "Cross-section of the FAST reflector: an arc of the circle of radius 300 m from horizontal radius -250 to 250 m, 134 m deep, with the central 300 m-wide part highlighted and the sphere's center marked 300 m above the bottom; the flat disk it covers is shown as a horizontal line.",
-      "caption": "The model: the reflector as the bottom of a sphere of radius 300 m. The curved surface over the 500 m disk is 29% larger than the disk; over the central 300 m it is only 7% larger."
+      "caption": "The dish from the side. The part in use, 300 m across, is much flatter than the rim."
      },
      "photo": {
       "file": "w10-p1.jpg",
@@ -8316,7 +8316,7 @@
      "figure": {
       "file": "w10-p2",
       "alt": "Left: density against height from 0 to 40 km, an exponential decay from 1.217 kilograms per cubic meter, with 8.5 km marked where it has fallen by a factor e, and the region below 11 km shaded. Right: a wedge of a thin spherical shell with a small spherical box of sides d rho, rho d phi, and rho sin phi d theta.",
-      "caption": "The model: density $\\delta_0e^{-s/H}$ against height (left; about 72% of the mass lies in the shaded part below 11 km), and the spherical volume element (right)."
+      "caption": "Left: the density of the air against height. Right: a small box in the thin shell of air around Earth."
      },
      "photo": {
       "file": "w10-p2.jpg",
@@ -8595,7 +8595,7 @@
      "figure": {
       "file": "w10-p3",
       "alt": "Left: the unit disk in the (r, theta) description with a small polar box. Right: the outer ellipse, 189 by 156 m, and the inner arena ellipse, 87 by 55 m, with the seating ring between them shaded and the image of the small box drawn as a stretched curved box.",
-      "caption": "The model: the map $T(r,\\theta)=(ar\\cos\\theta,\\,br\\sin\\theta)$ stretches a disk onto an ellipse with Jacobian $abr$. Seating fills the ring between the arena and the outline."
+      "caption": "The map stretches a disk into the outline of the Colosseum, and each small piece grows by the same factor."
      },
      "photo": {
       "file": "w10-p3.jpg",
