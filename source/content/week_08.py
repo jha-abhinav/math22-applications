@@ -131,7 +131,7 @@ P(
  ],
  reflection=r"Earth’s ellipse in this model has $a-b\approx21.4$ km. If Earth were a perfect sphere, which summit would be farther from the center, and by how much?",
  discussionSolution=r"Everest, by $8.849-6.268\approx2.58$ km. On a sphere every sea-level point is the same distance from the center, so only elevation above sea level counts. Chimborazo wins on the real Earth only because sea level at the equator is about 4.7 km farther out than at Everest’s latitude.",
- figure={"file": "w08-p2", "alt": "A meridian cross-section of an exaggerated flattened ellipse with a point near the equator and a point at 28 degrees, each with its outward normal at angle phi and a dashed line to the center, and parallel level lines of f = x cos phi + z sin phi with one touching the ellipse at the point.",
+ figure={"file": "w08-p2", "alt": "A meridian cross-section of an exaggerated flattened ellipse with points at latitudes 8 degrees and 40 degrees, each with its outward normal arrow and a dotted radius to the center; dashed lines tangent to the ellipse at those points are level lines of f = x cos phi + z sin phi.",
          "caption": r"The model (flattening exaggerated): the level line of $f=x\cos\varphi+z\sin\varphi$ that touches the ellipse picks the point whose normal points at latitude $\varphi$."},
  photo={"file": "w08-p2.jpg", "alt": "The snow-covered volcano Chimborazo in Ecuador", "credit": "Bernard Gagnon", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Chimborazo_04.jpg"},
 ),

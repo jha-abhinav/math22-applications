@@ -2371,7 +2371,7 @@
      "discussionSolution": "Only about two or three. A 1% measurement error in each dimension already allows an error of about 45 m³, so the volume is known to within roughly ±3%: about 1,490 ± 45 m³. The extra digits come from arithmetic, not from measurement.",
      "figure": {
       "file": "w05-p1",
-      "alt": "Two panels. Left: a side view of a tapering trunk inside a dashed cylinder of the same base diameter and height, showing why the form factor is less than 1. Right: the surface V(d, h) near General Sherman's measurements drawn as level curves in the (d, h) plane, with the base point and the point (11.0, 85.0), and arrows showing the gradient pointing mostly in the d direction.",
+      "alt": "Two panels. Left: a side view of a tapering trunk inside a dashed bounding cylinder of the same base diameter and height, showing why the form factor is less than 1. Right: level curves of the volume V(d, h) from 1400 to 1580 cubic meters in the (d, h) plane near the labeled base point (11.1, 83.8) and the point (11.0, 85.0).",
       "caption": "The model $V=F\\frac{\\pi}{4}d^2h$: the trunk holds about 18% of its bounding cylinder (left); near $(11.1,83.8)$ the level curves of $V$ are nearly straight and evenly spaced, the sign of a function close to its tangent plane (right)."
      },
      "photo": {
@@ -2472,7 +2472,7 @@
      "discussionSolution": "Neither change alone halves it, because the bound is a sum of two contributions: $0.746\\%$ from the length and $0.606\\%$ from the period. Halving the length error gives $0.373\\%+0.606\\%\\approx0.98\\%$, and halving the timing error gives $0.746\\%+0.303\\%\\approx1.05\\%$. So the length is the slightly better single target here, even though each percent of timing error counts double: the length’s relative error is larger to begin with. To halve the total you must improve both. Timing many swings and dividing by their number is a practical way to shrink the period error.",
      "figure": {
       "file": "w05-p2",
-      "alt": "Level curves of g = 4 pi squared L over T squared in the (L, T) plane near L = 67 m and T = 16.5 s, labeled from 9.6 to 9.9 meters per second squared, with the published point, the point at T = 16.42 s, and a small rectangle of width 1 m and height 0.1 s around the published point showing the measurement uncertainty.",
+      "alt": "Level curves of g = 4 pi squared L over T squared in the (L, T) plane near L = 67 m and T = 16.5 s, labeled from 9.5 to 10.0 meters per second squared, with the published point, the point at T = 16.42 s, and a small rectangle of width 1 m and height 0.1 s around the published point showing the measurement uncertainty.",
       "caption": "The model $g(L,T)=4\\pi^2L/T^2$ near the published values: the uncertainty box ($\\pm0.5$ m, $\\pm0.05$ s) spans level curves from about 9.6 to 9.85 m/s²."
      },
      "photo": {
@@ -3497,7 +3497,7 @@
      "discussionSolution": "Everest, by $8.849-6.268\\approx2.58$ km. On a sphere every sea-level point is the same distance from the center, so only elevation above sea level counts. Chimborazo wins on the real Earth only because sea level at the equator is about 4.7 km farther out than at Everest’s latitude.",
      "figure": {
       "file": "w08-p2",
-      "alt": "A meridian cross-section of an exaggerated flattened ellipse with a point near the equator and a point at 28 degrees, each with its outward normal at angle phi and a dashed line to the center, and parallel level lines of f = x cos phi + z sin phi with one touching the ellipse at the point.",
+      "alt": "A meridian cross-section of an exaggerated flattened ellipse with points at latitudes 8 degrees and 40 degrees, each with its outward normal arrow and a dotted radius to the center; dashed lines tangent to the ellipse at those points are level lines of f = x cos phi + z sin phi.",
       "caption": "The model (flattening exaggerated): the level line of $f=x\\cos\\varphi+z\\sin\\varphi$ that touches the ellipse picks the point whose normal points at latitude $\\varphi$."
      },
      "photo": {
