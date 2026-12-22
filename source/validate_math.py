@@ -69,20 +69,41 @@ D["w02-p3-s4a"] = [known["w02-p3-c"]]; D["w02-p3-s4b"] = 1
 
 # ---------------------------------------------------------------- Week 3
 h, w = symbols("h w", positive=True); B = w / h**2
-D["w03-p1-a"] = B.subs({h: Q(175, 100), w: 70})
-D["w03-p1-b"] = solve(B.subs(h, Q(18, 10)) - 25, w)[0]
-D["w03-p1-c"] = solve(B.subs(h, Q(16, 10)) - 25, w)[0] - solve(B.subs(h, Q(16, 10)) - Q(185, 10), w)[0]
+known["w03-p1-a"] = B.subs({h: Q(175, 100), w: 70})
+known["w03-p1-b"] = solve(B.subs(h, Q(18, 10)) - 25, w)[0]
+known["w03-p1-c"] = solve(B.subs(h, Q(16, 10)) - 25, w)[0] - solve(B.subs(h, Q(16, 10)) - Q(185, 10), w)[0]
 fuji = 3776 * exp(-r / 7)
 rad = lambda c: solve(fuji - c, r)[0]
-D["w03-p2-a"] = rad(2400)
-D["w03-p2-b"] = rad(2000) - rad(3000)
-D["w03-p2-c"] = (3776 - 2305) / rad(2305)
+known["w03-p2-a"] = rad(2400)
+known["w03-p2-b"] = rad(2000) - rad(3000)
+known["w03-p2-c"] = (3776 - 2305) / rad(2305)
 assert N(rad(1440)) < 10.5 and N(rad(2400)) < 4.3 and N(rad(2305)) < 6.8  # horizontal < trail length
 R_, N_ = symbols("R N", nonnegative=True); ndvi = (N_ - R_) / (N_ + R_)
-D["w03-p3-a"] = ndvi.subs({N_: Q(45, 100), R_: Q(5, 100)})
-k = symbols("k"); D["w03-p3-b"] = solve(ndvi.subs(N_, k * R_) - Q(6, 10), k)[0]
+known["w03-p3-a"] = ndvi.subs({N_: Q(45, 100), R_: Q(5, 100)})
+k = symbols("k"); known["w03-p3-b"] = solve(ndvi.subs(N_, k * R_) - Q(6, 10), k)[0]
 paths = {simplify(ndvi.subs(N_, kk * R_)) for kk in (0, 1, 4)}
-D["w03-p3-c"] = 3 if len(paths) > 1 else None
+known["w03-p3-c"] = 3 if len(paths) > 1 else None
+# -- steps, week 3
+hh = symbols("h", positive=True)
+D["w03-p1-s1"] = [known["w03-p1-a"]]
+D["w03-p1-s2"] = [solve(B - 25, w)[0], known["w03-p1-b"]]
+D["w03-p1-s3"] = [B.subs({h: Q(16, 10), w: 70}), B.subs({h: Q(18, 10), w: 70})]
+band = lambda hv: solve(B.subs(h, hv) - 25, w)[0] - solve(B.subs(h, hv) - Q(185, 10), w)[0]
+D["w03-p1-s4a"] = [band(Q(16, 10)), band(Q(19, 10))]; D["w03-p1-s4b"] = 1
+D["w03-p1-s5"] = 2
+cc = symbols("c", positive=True)
+D["w03-p2-s1"] = [solve(fuji - cc, r)[0], known["w03-p2-a"]]
+D["w03-p2-s2a"] = [rad(2000) - rad(3000), rad(1000) - rad(2000)]; D["w03-p2-s2b"] = 1
+D["w03-p2-s3a"] = [known["w03-p2-c"]]; D["w03-p2-s3b"] = 1; assert np_ok([216], [Q(1471*10, 68)], 0.5)
+D["w03-p2-s4"] = 1
+nd = lambda R0, N0: ndvi.subs({R_: R0, N_: N0})
+D["w03-p3-s1"] = [known["w03-p3-a"]]
+D["w03-p3-s2"] = [known["w03-p3-b"], solve(ndvi.subs(N_, k*R_), k)[0]]
+D["w03-p3-s3a"] = [simplify(ndvi.subs(N_, kk*R_)) for kk in (1, 4, 0)]; D["w03-p3-s3b"] = 3
+D["w03-p3-s4"] = 1
+e3 = Q(5, 1000); D["w03-p3-s5a"] = [nd(Q(1, 100), Q(2, 100)), nd(Q(1, 100) + e3, Q(2, 100) - e3), nd(Q(5, 100) + e3, Q(45, 100) - e3)]
+D["w03-p3-s5b"] = 2
+# -- end steps
 
 # ---------------------------------------------------------------- Week 4
 T, V = symbols("T V", positive=True)

@@ -15,10 +15,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Evaluate and interpret functions of two variables, with units, and describe their domains | p1 (a), p3 (a); p1 and p3 checklists (domains) |
-| Draw and read level curves and contour maps, and relate the spacing of contours to steepness | p1 (b)(c), p2 (a)(b)(c), p3 (b) |
-| Use traces (cross-sections) to describe the graph of $z=f(x,y)$ | p1 and p2 checklists (traces) |
-| Show that a limit does not exist by approaching a point along different paths, and say where a function is continuous | p3 (c); p3 checklist (continuity) |
+| Evaluate a function of two variables, and state its domain | p1 steps 1 and 3; p3 step 1 |
+| Find level curves, and read steepness from their spacing | p1 steps 2 and 4; p2 steps 1, 2, and 4; p3 step 2 |
+| Hold one variable fixed and describe the resulting trace | p1 step 3; p2 step 3 |
+| Show that a limit does not exist by comparing paths, and say where a function is continuous | p3 steps 3 to 5 |
 
 ## Week 4: Wind, sound, and supercritical coffee
 
