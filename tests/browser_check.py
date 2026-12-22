@@ -11,7 +11,7 @@ one wrong answer everywhere and one right answer, and then requires that
 * at 320 px (which is 400% zoom on a 1280 px screen) and with the wider text spacing of WCAG 1.4.12, nothing scrolls
   sideways and no text is cut off.
 """
-import http.server, json, re, shutil, subprocess, sys, tempfile, threading
+import http.server, json, os, re, shutil, subprocess, sys, tempfile, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -96,7 +96,7 @@ def main():
                 pass
 
         def check(name):
-            dom = subprocess.run([browser, '--headless=new', '--disable-gpu', '--no-sandbox', '--window-size=1000,1000', f'--user-data-dir={tmp}/{name}', '--virtual-time-budget=120000',
+            dom = subprocess.run([browser, '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--window-size=1000,1000', f'--user-data-dir={tmp}/{name}', '--virtual-time-budget=120000',
                                   '--dump-dom', f'http://127.0.0.1:{port}/run-{name}'], capture_output=True, text=True, timeout=400).stdout
             found = re.search(r'PROBE(\{.*?\})END', dom, re.S)
             import html
@@ -106,7 +106,7 @@ def main():
         with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as httpd:
             threading.Thread(target=httpd.serve_forever, daemon=True).start()
             port = httpd.server_address[1]
-            with ThreadPoolExecutor(max_workers=2) as pool:
+            with ThreadPoolExecutor(max_workers=min(6, os.cpu_count() or 1, len(pages))) as pool:
                 for name, out in pool.map(check, pages):
                     bad = faults(out, name.startswith('week-'))
                     failed |= bool(bad)

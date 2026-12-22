@@ -147,12 +147,12 @@ def heard(s):
     return f'<span aria-hidden="true">{rich(s)}</span><span class="sr-only">{esc(spoken(s))}</span>' if "$" in s else rich(s)
 
 # ----------------------------------------------------------------- page chrome
-def version():
+def version(slimmed):
     h = hashlib.sha1()
     for folder in ("", "figures", "photos"):
         for f in sorted((DIST / "assets" / folder).glob("*.*")):
             if f.is_file(): h.update(f.read_bytes())
-    h.update(json.dumps(slim(DATA)).encode())
+    h.update(json.dumps(slimmed).encode())
     return h.hexdigest()[:10]
 
 def arrow(c):
@@ -220,7 +220,8 @@ def matrix_html(q):
 def fields_html(q):
     out = ""
     for i, f in enumerate(q["fields"]):
-        note = PRECISION[f["decimals"]] if "decimals" in f and numeric(f["expected"]) != round(numeric(f["expected"]), f["decimals"]) else ""
+        value = numeric(f["expected"]) if "decimals" in f else None
+        note = PRECISION[f["decimals"]] if value is not None and value != round(value, f["decimals"]) else ""
         about = f'<span class="field-about" id="about-{q["id"]}-{i}">' + (f'<span class="answer-unit">{rich(f["units"])}</span>' if f["units"] else "") + (f" <small>{note}</small>" if note else "") + "</span>" if f["units"] or note else ""
         out += (f'<label class="field{" field-formula" if "at" in f else ""}"><span class="field-lead">{rich(f["lead"])}</span>'
                 + cell_html(q, box_name(f), f'about-{q["id"]}-{i} ' if about else "") + about + "</label>")
@@ -436,9 +437,10 @@ def skill_md():
 def main():
     global DATA, VER
     DATA = workbook()
+    slimmed = slim(DATA)
     (ROOT / "workbook.json").write_text(json.dumps(DATA, ensure_ascii=False, indent=1))
-    (DIST / "assets/workbook.js").write_text("window.WORKBOOK=" + json.dumps(slim(DATA), ensure_ascii=False, separators=(",", ":")) + ";")
-    VER = version()
+    (DIST / "assets/workbook.js").write_text("window.WORKBOOK=" + json.dumps(slimmed, ensure_ascii=False, separators=(",", ":")) + ";")
+    VER = version(slimmed)
     weeks = [w["week"] for w in DATA["weeks"]]
     for j, w in enumerate(DATA["weeks"]):
         (DIST / f"week-{w['week']:02d}.html").write_text(week_page(w, weeks[j - 1] if j else None, weeks[j + 1] if j + 1 < len(weeks) else None))
