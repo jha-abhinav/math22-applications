@@ -289,12 +289,12 @@ D["w07-p3-s5"] = [Pw.subs({ms: Q(12, 5), yy: 25}), Pw.subs({ms: Q(12, 5), yy: 35
 # ---------------------------------------------------------------- Week 8
 Lb, Wb, Hb, lm = symbols("Lb Wb Hb lm", positive=True)
 so = solve([Wb * Hb - lm, Lb * Hb - 2 * lm, Lb * Wb - 2 * lm, Lb + 2 * Wb + 2 * Hb - 108], [Lb, Wb, Hb, lm], dict=True)[0]
-D["w08-p1-a"] = (Lb * Wb * Hb).subs(so); D["w08-p1-b"] = so[lm]
+known["w08-p1-a"] = (Lb * Wb * Hb).subs(so); known["w08-p1-b"] = so[lm]
 cc = symbols("cc", positive=True); Mc = (cc / 3) * (cc / 6)**2
 assert diff(Mc, cc).subs(cc, 108) == so[lm]  # lambda = dM/dc
 dt_, Lt, lt = symbols("dt Lt lt", positive=True)
 so = solve([pi / 2 * dt_ * Lt - lt * pi, pi / 4 * dt_**2 - lt, Lt + pi * dt_ - 108], [dt_, Lt, lt], dict=True)[0]
-D["w08-p1-c"] = (pi / 4 * dt_**2 * Lt).subs(so)
+known["w08-p1-c"] = (pi / 4 * dt_**2 * Lt).subs(so)
 a_e, b_e = Q(6378137, 1000), Q(6356752, 1000)
 xs, zs, lg = symbols("xs zs lg", real=True)
 cph, sph = symbols("cph sph", positive=True)
@@ -305,16 +305,40 @@ def summit(phi_deg, elev):
     sub = {cph: cos(ph), sph: sin(ph)}
     X, Z = _best[xs].subs(sub) + elev * cos(ph), _best[zs].subs(sub) + elev * sin(ph)
     return sqrt(X**2 + Z**2)
-D["w08-p2-a"] = summit(Q(1464, 1000), 0)
-D["w08-p2-b"] = summit(Q(1464, 1000), Q(6268, 1000))
-D["w08-p2-c"] = 1000 * (D["w08-p2-b"] - summit(27 + Q(59, 60), Q(8849, 1000)))
-assert N(D["w08-p2-c"]) > 2072  # NOAA: "over 2,072 meters"
+known["w08-p2-a"] = summit(Q(1464, 1000), 0)
+known["w08-p2-b"] = summit(Q(1464, 1000), Q(6268, 1000))
+known["w08-p2-c"] = 1000 * (known["w08-p2-b"] - summit(27 + Q(59, 60), Q(8849, 1000)))
+assert N(known["w08-p2-c"]) > 2072  # NOAA: "over 2,072 meters"
 rc, hc_, lc = symbols("rc hc lc", positive=True)
 so = solve([4 * pi * rc + 2 * pi * hc_ - lc * 2 * pi * rc * hc_, 2 * pi * rc - lc * pi * rc**2, pi * rc**2 * hc_ - 330], [rc, hc_, lc], dict=True)[0]
-D["w08-p3-a"] = 2 * so[rc]; D["w08-p3-b"] = (2 * pi * rc**2 + 2 * pi * rc * hc_).subs(so)
+known["w08-p3-a"] = 2 * so[rc]; known["w08-p3-b"] = (2 * pi * rc**2 + 2 * pi * rc * hc_).subs(so)
 kk = symbols("kk", positive=True)
 so_k = solve([4 * kk * pi * rc + 2 * pi * hc_ - lc * 2 * pi * rc * hc_, 2 * pi * rc - lc * pi * rc**2], [hc_, lc], dict=True)[0]
-D["w08-p3-c"] = solve(so_k[hc_] / (2 * rc) - Q(1152, 660), kk)[0]
+known["w08-p3-c"] = solve(so_k[hc_] / (2 * rc) - Q(1152, 660), kk)[0]
+# -- steps, week 8
+D["w08-p1-s1"] = [60*12*12, Q(216, 10)**3]; assert 60 + 48 == 108 and 5*Q(216, 10) == 108
+box = solve([Wb*Hb - lm, Lb*Hb - 2*lm, Lb*Wb - 2*lm, Lb + 2*Wb + 2*Hb - 108], [Lb, Wb, Hb, lm], dict=True)[0]
+D["w08-p1-s2a"] = [box[Hb]/box[Wb], box[Lb]/box[Wb]]; D["w08-p1-s2b"] = 1
+D["w08-p1-s3"] = [box[Lb], box[Wb], known["w08-p1-a"]]; assert np_ok([1.16], [D["w08-p1-s3"][2]/(Q(216, 10)**3)], 0.005)
+c8 = symbols("c", positive=True); D["w08-p1-s4"] = [Mc.subs(cc, c8), known["w08-p1-b"]]
+tube = solve([pi/2*dt_*Lt - lt*pi, pi/4*dt_**2 - lt, Lt + pi*dt_ - 108], [dt_, Lt, lt], dict=True)[0]
+D["w08-p1-s5a"] = [tube[Lt], known["w08-p1-c"]]; D["w08-p1-s5b"] = 1; assert simplify(pi*tube[dt_] - 2*tube[Lt]) == 0
+D["w08-p2-s1"] = [Q("8.849") - Q("6.268"), a_e - b_e]
+D["w08-p2-s2"] = 1
+at8 = lambda ph: [N(_best[v_].subs({cph: cos(ph*deg), sph: sin(ph*deg)}), 20) for v_ in (xs, zs)]
+D["w08-p2-s3"] = at8(Q("1.464")); assert np_ok([5636.60, 2974.84], at8(Q("27.983")), 0.006)
+top8 = [N(summit(Q("1.464"), Q("6.268")), 20), N(summit(Q("27.983"), Q("8.849")), 20)]
+D["w08-p2-s4"] = [*top8, top8[0] - top8[1]]; assert top8[0] - top8[1] > 2.072
+sea8 = [N(summit(Q("1.464"), 0)), N(summit(Q("27.983"), 0))]; assert np_ok([6378.12, 6373.46], sea8, 0.006)
+D["w08-p2-s5a"] = [Q("6378.12") - Q("6373.46")]; D["w08-p2-s5b"] = 1
+r8 = symbols("r", positive=True); h8 = 330/(pi*r8**2); A8 = 2*pi*r8**2 + 2*pi*r8*h8
+D["w08-p3-s1"] = [h8, A8.subs(r8, Q(33, 10))]
+can = solve([4*pi*rc + 2*pi*hc_ - lc*2*pi*rc*hc_, 2*pi*rc - lc*pi*rc**2, pi*rc**2*hc_ - 330], [rc, hc_, lc], dict=True)[0]
+D["w08-p3-s2"] = [simplify(can[hc_]/can[rc])]
+D["w08-p3-s3"] = [known["w08-p3-a"], known["w08-p3-b"]]; assert np_ok([268.4, 264.4], [N(A8.subs(r8, Q(33, 10))), N(known["w08-p3-b"])], 0.05)
+D["w08-p3-s4a"] = [100*(Q(2684, 2644) - 1)]; D["w08-p3-s4b"] = 1
+D["w08-p3-s5a"] = [known["w08-p3-c"]]; D["w08-p3-s5b"] = 1
+# -- end steps
 
 # ---------------------------------------------------------------- Week 9
 rho = 3800 + 120 * x + 96 * y * (5 - y)

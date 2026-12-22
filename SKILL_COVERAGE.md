@@ -60,10 +60,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Set up a constrained optimization problem: an objective $f$ and a constraint $g=c$ | p1, p2, p3 setups |
-| Solve $\nabla f=\lambda\nabla g$ together with $g=c$, and compare the candidate points | p1 (a)(c), p2 (a)(b), p3 (a)(b) |
-| Interpret the Lagrange multiplier $\lambda$ as the rate of change of the optimal value with respect to $c$ | p1 (b) |
-| Use the geometry of Lagrange’s condition: at the optimum the level curve of $f$ is tangent to the constraint | p2 checklist and solution; p3 figure |
+| State a constrained problem: a quantity $f$ to optimize, and a constraint $g=c$ | p1 step 1; p2 step 2; p3 step 1 |
+| Solve $\nabla f=\lambda\nabla g$ together with $g=c$, and compare the candidates | p1 steps 2, 3, and 5; p2 steps 3 and 4; p3 steps 2 and 3 |
+| Interpret $\lambda$ as the worth of relaxing the constraint | p1 step 4; p3 step 2 |
+| Explain why level curves of $f$ touch the constraint at the optimum | p1 step 2; p2 step 2; p3 step 4 |
 
 ## Week 9: Forests, deltas, and a crater lake
 
