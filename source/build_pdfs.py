@@ -41,7 +41,7 @@ def tex(s):
             out.append(r"\Formula{" + plain(SPEECH[part[1:-1]]) + "}{" + part + "}")
         else:
             assert part.count("*") % 2 == 0, f"emphasis around a formula cannot be tagged: {s}"
-            out.append(re.sub(r"\*([^*]+)\*", r"\\emph{\1}", plain(part)))
+            out.append(re.sub(r"\*([^*]+)\*", r"\\textit{\1}", plain(part)))
     return "".join(out)
 
 def bookmark(level, s):
@@ -60,10 +60,12 @@ def group(tag, body):
     return r"\tagstructbegin{tag=" + tag + "}" + body + r"\tagstructend " + "\n"
 
 def item_list(bodies, label=r"\textbullet", said=""):
-    """A list of tagged items. `said` is read instead of a label that is only a drawing."""
+    """A list of tagged items, laid out with a hanging indent. `said` is read instead of a label that is only a drawing."""
     keys = f"actualtext={{{said}}}" if said else ""
-    return group("L", r"\begin{itemize}" + "".join(
-        r"\item[{\tagstructbegin{tag=LI}\Open[" + keys + "]{Lbl}" + label + r"\Close}]\Open{LBody}" + tex(b) + r"\Close\tagstructend" + "\n" for b in bodies) + r"\end{itemize}")
+    items = "".join(
+        r"\par\noindent\hangindent=1.4em\hangafter=1 \makebox[1.4em][l]{\tagstructbegin{tag=LI}\Open[" + keys + "]{Lbl}" + label + r"\Close}"
+        + r"\Open{LBody}" + tex(b) + r"\Close\tagstructend" + "\n" for b in bodies)
+    return group("L", r"\par\begingroup\setlength{\parskip}{1pt}" + items + r"\par\endgroup")
 
 def panel(kind, level, title, body):
     """A box whose title is a tagged heading. The title is set first, because the box itself is drawn after its contents."""
@@ -87,6 +89,14 @@ PRE = r"""\DocumentMetadata{lang=en-US,pdfversion=1.7,testphase=phase-I}
 \usepackage[most]{tcolorbox}
 \usepackage{xurl}\usepackage[hidelinks,pdfdisplaydoctitle,bookmarksopenlevel=0,bookmarksopen,pdftitle={PDFTITLE}]{hyperref}
 \tagpdfsetup{interwordspace=true,newattribute={column}{/O /Table /Scope /Column},newattribute={row}{/O /Table /Scope /Row}}
+\tagpdfsetup{para/tagging=false,table/tagging=false}
+\ExplSyntaxOn
+\socket_if_exist:nT { tagsupport/math/inline/begin }
+ {
+   \clist_map_inline:nn { inline/begin, inline/end, inline/formula/begin, inline/formula/end, display/begin, display/end, display/formula/begin, display/formula/end, display/tag/begin, display/tag/end }
+     { \AssignTaggingSocketPlug {math/#1}{noop} }
+ }
+\ExplSyntaxOff
 \newcommand\Open[2][]{\tagstructbegin{tag=#2,#1}\tagmcbegin{tag=#2}}
 \newcommand\Close{\tagmcend\tagstructend}
 \newcommand\Formula[2]{\tagmcend\Open[alt={#1}]{Formula}#2\Close\tagmcbegin{tag=Span}}
@@ -141,8 +151,8 @@ def blank(q):
 
 def picture(p):
     f = p["figure"]
-    return (r"\begin{center}\Open[alt={" + plain(f["alt"]) + r"}]{Figure}\includegraphics[width=0.86\linewidth,height=6.3cm,keepaspectratio]{" + f["file"] + r".png}\Close\\[-2pt]"
-            + r"{\footnotesize\itshape\Open{P}" + tex(f["caption"]) + r"\Close}\end{center}" + "\n")
+    return (r"\par\begingroup\centering\Open[alt={" + plain(f["alt"]) + r"}]{Figure}\includegraphics[tagging-setup={off},width=0.86\linewidth,height=6.3cm,keepaspectratio]{" + f["file"] + r".png}\Close\\[-2pt]"
+            + r"{\footnotesize\itshape\Open{P}" + tex(f["caption"]) + r"\Close}\par\endgroup" + "\n")
 
 def step_tex(p, s):
     if not s["algebra"]:
