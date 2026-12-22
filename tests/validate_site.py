@@ -32,7 +32,7 @@ def unshown(p, s, alone=False):
     if any('_{' in t for t in [text(s), *earlier]): shown |= {1.0, 2.0}  # atoms per molecule, read from a formula such as CO2
     formulas = [e for q in checks if q['kind'] in ('number', 'fields') for e in ([q['expected']] if q['kind'] == 'number' else [f['expected'] for f in q['fields']])]
     formulas += [e for q in checks if q['kind'] == 'matrix' for row in q['expected'] for e in row]
-    formulas = [re.sub(r'\d+\.\d{10,}|\^\(?-?\d+', '', e) for e in formulas]  # exponents, and full-precision values: computed results, checked in validate_math.py
+    formulas = [re.sub(r'\d+\.\d{10,}|\^\(?-?[\d.]+', '', e) for e in formulas]  # exponents, and full-precision values: computed results, checked in validate_math.py
     return {x for e in formulas if re.search(r'\d\S*[-+*/]', e) and not re.fullmatch(r'-?\d+/\d+', e) for x in numbers(e) - shown}
 problems = [p for w in data['weeks'] for p in w['problems']]
 questions = [q for p in problems for q in p['questions']]

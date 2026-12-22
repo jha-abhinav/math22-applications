@@ -109,28 +109,49 @@ D["w03-p3-s5b"] = 2
 T, V = symbols("T V", positive=True)
 WC = Q(1312, 100) + Q(6215, 10000) * T - Q(1137, 100) * V**Q(16, 100) + Q(3965, 10000) * T * V**Q(16, 100)
 st = {T: -20, V: 30}
-D["w04-p1-a"] = diff(WC, T).subs(st)
-D["w04-p1-b"] = diff(WC, V).subs(st)
+known["w04-p1-a"] = diff(WC, T).subs(st)
+known["w04-p1-b"] = diff(WC, V).subs(st)
 chart = {20: -30, 30: -33, 40: -34}
 for vv, val in chart.items():
     assert round(N(WC.subs({T: -20, V: vv}))) == val, (vv, val)  # formula reproduces the published chart
-D["w04-p1-c"] = Q(chart[40] - chart[20], 20)
+known["w04-p1-c"] = Q(chart[40] - chart[20], 20)
 Tm, Sm, Dm = symbols("T S D")
 c = (Q(144896, 100) + Q(4591, 1000) * Tm - Q(5304, 10**5) * Tm**2 + Q(2374, 10**7) * Tm**3 + Q(134, 100) * (Sm - 35)
      + Q(163, 10**4) * Dm + Q(1675, 10**10) * Dm**2 - Q(1025, 10**5) * Tm * (Sm - 35) - Q(7139, 10**16) * Tm * Dm**3)
 st = {Tm: 10, Sm: 35, Dm: 1000}
-D["w04-p2-a"] = diff(c, Tm).subs(st); D["w04-p2-b"] = diff(c, Dm).subs(st); D["w04-p2-c"] = diff(c, Tm, 2).subs(st)
+known["w04-p2-a"] = diff(c, Tm).subs(st); known["w04-p2-b"] = diff(c, Dm).subs(st); known["w04-p2-c"] = diff(c, Tm, 2).subs(st)
 assert diff(c, Tm, Sm) == diff(c, Sm, Tm)
 Rg = Q(8314462618, 10**9) / Q(101325, 1000); a_ = Q(3592, 1000); b_ = Q(4267, 100000)
 Vv, Tv = symbols("Vv Tv", positive=True)
 Pv = Rg * Tv / (Vv - b_) - a_ / Vv**2
 st = {Vv: Q(2, 10), Tv: Q(34315, 100)}
-D["w04-p3-a"] = diff(Pv, Tv).subs(st); D["w04-p3-b"] = diff(Pv, Vv).subs(st)
+known["w04-p3-a"] = diff(Pv, Tv).subs(st); known["w04-p3-b"] = diff(Pv, Vv).subs(st)
 cs = solve([diff(Pv, Vv), diff(Pv, Vv, 2)], [Vv, Tv], dict=True)
 cs = [q for q in cs if N(q[Vv]) > N(b_)]
-D["w04-p3-c"] = cs[0][Tv]
-assert abs(N(cs[0][Vv] - 3 * b_)) < 1e-12 and abs(N(D["w04-p3-c"]) - 304.18) < 1  # vs NIST 304.18 K
+known["w04-p3-c"] = cs[0][Tv]
+assert abs(N(cs[0][Vv] - 3 * b_)) < 1e-12 and abs(N(known["w04-p3-c"]) - 304.18) < 1  # vs NIST 304.18 K
 assert simplify(diff(Pv, Tv, Vv) - diff(Pv, Vv, Tv)) == 0
+# -- steps, week 4
+tl, vl = symbols("t v", positive=True); WCl = WC.subs({T: tl, V: vl}); p4 = {tl: -20, vl: 30}
+D["w04-p1-s1"] = [WCl.subs(p4)]
+D["w04-p1-s2"] = [diff(WCl, tl), known["w04-p1-a"]]
+D["w04-p1-s3"] = [known["w04-p1-b"]]
+D["w04-p1-s4a"] = [known["w04-p1-c"]]; D["w04-p1-s4b"] = 1
+assert np_ok([-0.183], [N((WCl.subs({tl: -20, vl: 40}) - WCl.subs({tl: -20, vl: 20}))/20)], 5e-4)
+D["w04-p1-s5a"] = [-known["w04-p1-a"]/known["w04-p1-b"]]; D["w04-p1-s5b"] = 2; assert N(diff(WCl, vl, 2).subs(p4)) > 0
+pc = {Tm: 10, Sm: 35, Dm: 1000}; cT, cD = diff(c, Tm).subs(pc), diff(c, Dm).subs(pc)
+D["w04-p2-s1"] = [c.subs(pc)]; D["w04-p2-s2"] = [cT]; D["w04-p2-s3"] = [cD, cT/cD]
+D["w04-p2-s4a"] = [known["w04-p2-c"]]; D["w04-p2-s4b"] = 1
+D["w04-p2-s5a"] = [-cT + 100*cD, 100*cD]; D["w04-p2-s5b"] = 1; assert -cT + 100*cD < 0 < cD
+R4 = Q("0.0820574"); assert abs(N(R4 - Rg)) < 1e-7
+P4 = R4*tl/(vl - b_) - a_/vl**2; p4 = {vl: Q(2, 10), tl: Q(34315, 100)}
+D["w04-p3-s1"] = [P4.subs(p4)]
+D["w04-p3-s2"] = [diff(P4, tl), diff(P4, tl).subs(p4)]
+D["w04-p3-s3a"] = [diff(P4, vl).subs(p4)]; D["w04-p3-s3b"] = 1
+D["w04-p3-s4"] = [diff(P4, tl, vl).subs(p4), diff(P4, vl, tl).subs(p4)]
+crit4 = [q for q in solve([diff(P4, vl), diff(P4, vl, 2)], [vl, tl], dict=True) if q[vl] > b_]
+D["w04-p3-s5"] = [crit4[0][vl], crit4[0][tl]]; assert abs(crit4[0][tl] - Q(30418, 100)) < 1 and crit4[0][vl] == 3*b_
+# -- end steps
 
 # ---------------------------------------------------------------- Week 5
 dd, hh = symbols("d h", positive=True); V0 = Q(14866, 10); d0, h0 = Q(111, 10), Q(838, 10)

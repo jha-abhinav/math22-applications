@@ -24,10 +24,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Compute first partial derivatives with the rules of single-variable calculus, holding the other variables fixed | p1 (a)(b), p2 (a)(b), p3 (a)(b) |
-| Interpret a partial derivative as a rate of change with units and sign, and use it to compare sensitivities | p1, p2, p3 solutions and checklists (units, comparisons) |
-| Estimate partial derivatives from a table of values with difference quotients | p1 (c) |
-| Compute second partial derivatives, interpret their signs, and check that mixed partials agree (Clairaut’s theorem) | p2 (c); p2 and p3 checklists (Clairaut) |
+| Compute partial derivatives by treating the other variables as constants | p1 steps 2 and 3; p2 steps 2 and 3; p3 steps 2 and 3 |
+| Interpret a partial derivative through its sign and its units, and compare sensitivities | p1 step 5; p2 steps 3 and 5; p3 steps 2 and 3 |
+| Estimate a partial derivative from a table | p1 step 4 |
+| Compute second partial derivatives, interpret them, and check that the mixed ones agree | p1 step 5; p2 step 4; p3 steps 4 and 5 |
 
 ## Week 5: Trees, pendulums, and weather balloons
 
