@@ -42,10 +42,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Compute the gradient of a function of two variables and interpret its direction and length | p1 (a), p2 (a), p3 (a) |
-| Find the directional derivative in the direction of a unit vector, with units | p1 (b), p2 (b), p3 (b) |
-| Find the direction of steepest increase, the maximum rate, and directions of zero change (along a level curve) | p1 (c), p2 (c), p3 (c); checklists (level directions) |
-| Find the rate of change felt by a moving observer, $\dfrac{d}{dt}f(\mathbf r(t))=\nabla f\cdot\mathbf r'(t)$ | p3 (b)(c) |
+| Compute a gradient, and interpret its direction and its length | p1 step 1; p2 step 1; p3 step 1 |
+| Find the rate of change in a given direction | p1 steps 3 and 5; p2 step 2 |
+| Find the direction of fastest increase, and the directions of no change | p1 steps 2 and 4; p2 step 3; p3 steps 3 and 4 |
+| Find the rate that a moving observer feels | p2 step 2; p3 steps 2 to 5 |
 
 ## Week 7: Trends, passes, and canals
 

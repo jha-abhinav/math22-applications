@@ -199,21 +199,40 @@ D["w05-p3-s4a"] = [T11, p11, Q(3, 2)*((T11 + Q(2731, 10))/Q("288.14")*Q("101.40"
 # ---------------------------------------------------------------- Week 6
 hT = 400 + 2118 * exp(-(x**2 + y**2) / 8)
 gT = [diff(hT, x).subs({x: 1, y: 2}), diff(hT, y).subs({x: 1, y: 2})]
-D["w06-p1-a"] = gT
-D["w06-p1-b"] = Matrix(gT).dot(Matrix([-1, 0]))
-D["w06-p1-c"] = atan(Matrix(gT).norm() / 1000) / deg
+known["w06-p1-a"] = gT
+known["w06-p1-b"] = Matrix(gT).dot(Matrix([-1, 0]))
+known["w06-p1-c"] = atan(Matrix(gT).norm() / 1000) / deg
 pT = 1010 - 140 * exp(-(x**2 + y**2) / 2500)
 gp = [diff(pT, x).subs({x: 40, y: 30}), diff(pT, y).subs({x: 40, y: 30})]
-D["w06-p2-a"] = gp; D["w06-p2-b"] = Matrix(gp).dot(Matrix([-1, 0]))
-D["w06-p2-c"] = Matrix(gp).norm() * Q(1, 10) / Q(115, 100)  # hPa/km -> Pa/m, then / rho
+known["w06-p2-a"] = gp; known["w06-p2-b"] = Matrix(gp).dot(Matrix([-1, 0]))
+known["w06-p2-c"] = Matrix(gp).norm() * Q(1, 10) / Q(115, 100)  # hPa/km -> Pa/m, then / rho
 assert pT.subs({x: 0, y: 0}) == 870  # published central pressure
 Tc_ = 27 + 2 * x + Q(3, 10) * y**2
 gE = [diff(Tc_, x).subs({x: Q(3, 2), y: 1}), diff(Tc_, y).subs({x: Q(3, 2), y: 1})]
-D["w06-p3-a"] = gE
+known["w06-p3-a"] = gE
 vel = Q(3, 100) * Matrix([cos(pi / 3), sin(pi / 3)])
-D["w06-p3-b"] = Matrix(gE).dot(vel)
-D["w06-p3-c"] = Q(3, 100) * Matrix(gE).norm()
-assert abs(N(D["w06-p3-c"]) - 0.06) < 0.005  # published "at most 0.06 C/s"
+known["w06-p3-b"] = Matrix(gE).dot(vel)
+known["w06-p3-c"] = Q(3, 100) * Matrix(gE).norm()
+assert abs(N(known["w06-p3-c"]) - 0.06) < 0.005  # published "at most 0.06 C/s"
+# -- steps, week 6
+gM6 = Matrix(gT); D["w06-p1-s1"] = gM6.T
+D["w06-p1-s2"] = [gM6.norm(), known["w06-p1-c"]]
+D["w06-p1-s3"] = [known["w06-p1-b"]]
+a6 = symbols("a6"); D["w06-p1-s4a"] = [solve(gM6.dot(Matrix([a6, -1])), a6)[0]]; D["w06-p1-s4b"] = 1
+D["w06-p1-s5"] = [acos(300/gM6.norm())/deg]
+assert np_ok([2518, 1534], [N(hT.subs({x: 0, y: 0})), N(hT.subs({x: 1, y: 2}))], 0.6)
+gP6 = Matrix(gp); D["w06-p2-s1"] = gP6.T
+D["w06-p2-s2"] = [known["w06-p2-b"], 20*known["w06-p2-b"]]
+D["w06-p2-s3a"] = (-gP6/gP6.norm()).applyfunc(simplify).T; D["w06-p2-s3b"] = [-gP6.norm()]
+D["w06-p2-s4a"] = [known["w06-p2-c"]]; D["w06-p2-s4b"] = 1
+D["w06-p2-s5a"] = [sqrt(50000*known["w06-p2-c"])]; D["w06-p2-s5b"] = 1
+D["w06-p3-s1"] = Matrix(gE).T
+D["w06-p3-s2"] = [known["w06-p3-b"]]
+th6 = atan(gE[1]/gE[0]); D["w06-p3-s3"] = [known["w06-p3-c"], th6/deg]
+D["w06-p3-s4"] = [90 + th6/deg]
+assert abs(N(Matrix(gE).dot(Matrix([cos(pi/2 + th6), sin(pi/2 + th6)])))) < 1e-12
+D["w06-p3-s5"] = 1
+# -- end steps
 
 # ---------------------------------------------------------------- Week 7
 ts = [0, 5, 10, 15, 20]; Cs = [Q(36896, 100), Q(37898, 100), Q(38876, 100), Q(39965, 100), Q(41244, 100)]
