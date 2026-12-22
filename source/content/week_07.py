@@ -112,7 +112,7 @@ P(
    r"Could a point be the highest along the $x$-axis and along the $y$-axis, and still not be a summit?",
    r"Look at $g(x,y)=-x^2-y^2+4xy$ at the origin. Along both axes it has a maximum there. Now include $g_{xy}=4$.",
    fields(r"Find $D$ for $g$ at the origin, as in Step 3, and the value of $g$ at $(1,1)$.", [field("D", "(-2)*(-2)-4^2", "", "$D=$"), field("the value", "-1-1+4", "", "$g(1,1)=$")], [r"$g_{xx}=g_{yy}=-2$."]),
-   worked=r"$D=4-16=-12<0$, a saddle, and $g(1,1)=2$ is above $g(0,0)=0$. Along the diagonal $y=x$ the land rises. The mixed derivative is what sees the diagonals.", space=1.8),
+   worked=r"$D=4-16=-12<0$, a saddle, and $g(1,1)=2$ is above $g(0,0)=0$. Along the diagonal $y=x$ the land rises. The mixed partial derivative is what sees the diagonals.", space=1.8),
  ],
  closing=r"Level ground has three faces: peak, hollow, and pass. The test does not depend on the details of this model. Any smooth pass between two mountains has $D\le0$.",
  sources=["usgs_kea", "usgs_loa", "wiki_saddle"],

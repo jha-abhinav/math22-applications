@@ -106,7 +106,7 @@ def numeric(expr):
              "sin": sin, "cos": cos, "tan": tan, "asin": asin, "acos": acos, "atan": atan}), 15))
 
 # ----------------------------------------------------------------- math in words, for the names of answer boxes
-WORDS = {"cdot": "dot", "times": "times", "partial": "partial", "nabla": "gradient of", "det": "determinant of", "dim": "dimension of", "ker": "kernel of", "tr": "trace of", "rank": "rank of",
+WORDS = {"cdot": "dot", "times": "times", "partial": "partial", "nabla": "gradient of", "det": "determinant of", "dim": "dimension of", "Nul": "null space of", "Col": "column space of", "tr": "trace of", "rank": "rank of",
          "cos": "cosine of", "sin": "sine of", "tan": "tangent of", "int": "integral", "varphi": "phi", "ge": "is at least", "le": "is at most", "neq": "is not"}
 PLAIN = {"μ": "mu", "λ": "lambda", "θ": "theta", "φ": "phi", "Ω": "Omega", "ρ": "rho", "α": "alpha"}
 
