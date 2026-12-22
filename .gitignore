@@ -5,3 +5,5 @@ Thumbs.db
 *.log
 source/pdf_build_error.log
 dist/browser-qa*.html
+source/node_modules
+source/package-lock.json
