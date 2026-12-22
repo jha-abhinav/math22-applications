@@ -1,4 +1,5 @@
-from common import P, OPENSTAX, field, fields, points, choice, step
+from common import P, field, fields, points, choice, step
+from course import OPENSTAX
 
 WEEK = {
  "week": 10,
@@ -69,7 +70,6 @@ P(
    worked=r"$252{,}900/4500\approx56$ m². Each panel is about as large as a small apartment.", space=1.0),
  ],
  closing=r"The factor $\sqrt{1+f_x^2+f_y^2}$ is the price of a tilt. It is nothing at the bottom of the dish and 81% at the rim, and the integral takes the fair average.",
- model="The radius of curvature, the apertures, and the panel count are published; treating the whole reflector as an exact piece of the sphere is the model.",
  sources=["fast_li"],
  figure={"file": "w10-p1", "alt": "Cross-section of the FAST reflector: an arc of the circle of radius 300 m from horizontal radius -250 to 250 m, 134 m deep, with the central 300 m-wide part highlighted and the sphere's center marked 300 m above the bottom; the flat disk it covers is shown as a horizontal line.",
          "caption": r"The dish from the side. The part in use, 300 m across, is much flatter than the rim."},
@@ -121,7 +121,6 @@ P(
    worked=r"About 4%. Over land the air starts higher, so the densest layer is missing there. Averaged over the globe, the pressure at the ground is lower than at sea level.", space=1.6),
  ],
  closing=r"Two numbers at the ground were enough to weigh the whole atmosphere to within 4%. The integral over the angles gave the size of the globe, and the integral over the height gave the air.",
- model="The surface density, scale height, radius, total mass, and surface pressure are published by NASA; an exponential density over a smooth sphere is the model.",
  sources=["nasa_earth"],
  figure={"file": "w10-p2", "alt": "Left: density against height from 0 to 40 km, an exponential decay from 1.217 kilograms per cubic meter, with 8.5 km marked where it has fallen by a factor e, and the region below 11 km shaded. Right: a wedge of a thin spherical shell with a small spherical box of sides d rho, rho d phi, and rho sin phi d theta.",
          "caption": r"Left: the density of the air against height. Right: a small box in the thin shell of air around Earth."},
@@ -158,7 +157,7 @@ P(
    r"The seats fill the ring between the outer wall and the arena.",
    r"Integrals over regions that do not overlap add up. So take the outer ellipse and subtract the arena.",
    fields(r"Use the lengths in the assumptions, as in Step 2, to find the area for seating, and the space for each spectator.", [field("the seating area", "pi*(94.5*78-43.5*27.5)", "m²", "Seating:", decimals=-1), field("the space per person", "pi*(94.5*78-43.5*27.5)/50000", "m²", "Per person:")], [r"The arena has the area $\pi(43.5)(27.5)$."]),
-   worked=r"$\pi(7371-1196.25)\approx19{,}400$ m², or 0.39 m² for each person, stairs and corridors included. That is about what a modern stadium gives.", picture=True, space=2.0),
+   worked=r"$\pi(7371-1196.25)\approx19{,}400$ m², or 0.39 m² for each person, stairs and corridors included. That is a square with sides of 62 cm.", picture=True, space=2.0),
   step("Why not one map for the ring?",
    r"The outer wall is 1.21 times as long as it is wide, and the arena 1.58 times.",
    r"The map from Step 1 turns each circle $r=$ constant into an ellipse with the proportions $a:b$.",
@@ -171,7 +170,6 @@ P(
    worked=r"$\sqrt{(8.692\times10^7-2.49\times10^6)/19{,}400}\approx66$ m from the center, and only 20 to 40 m from the edge of the arena. No one was very far from the action.", space=2.6),
  ],
  closing=r"One determinant turned an awkward oval into a disk. The integral found the room for each spectator, and it also explains the shape: an oval brings a large crowd closer to a long arena.",
- model="The outer size, the capacity, the ground area, and the arena size are published; treating the outline and the arena as exact ellipses and spreading spectators evenly are the model.",
  sources=["brit_colosseum", "turismo_colosseo", "structurae_colosseum"],
  figure={"file": "w10-p3", "alt": "Left: the unit disk in the (r, theta) description with a small polar box. Right: the outer ellipse, 189 by 156 m, and the inner arena ellipse, 87 by 55 m, with the seating ring between them shaded and the image of the small box drawn as a stretched curved box.",
          "caption": r"The map stretches a disk into the outline of the Colosseum, and each small piece grows by the same factor."},

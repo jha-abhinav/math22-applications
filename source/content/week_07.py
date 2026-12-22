@@ -1,4 +1,5 @@
-from common import P, OPENSTAX, matrix, field, fields, choice, step
+from common import P, matrix, field, fields, choice, step
+from course import OPENSTAX
 
 WEEK = {
  "week": 7,
@@ -65,7 +66,6 @@ P(
    worked=r"$368.23+2.1526(23)\approx417.7$ ppm, and the measured value is 1.6 ppm higher. The record climbs faster and faster, so a straight line falls behind.", space=2.0),
  ],
  closing=r"Fitting a line turned out to be a search for the lowest point of a surface over the plane of all lines. The best line is still a line, and the record is not.",
- model="The five annual means are published by NOAA; describing them with a straight line is the model.",
  sources=["noaa_co2gl"],
  figure={"file": "w07-p1", "alt": "Left: the five global CO2 values from 2000 to 2020 with the least-squares line, its vertical misses drawn as short segments, and the 2023 value above the extended line. Right: level curves of the squared error E(m, b), nested ellipses around the minimum at m = 2.15, b = 368.2.",
          "caption": r"Left: the least-squares line, and the year 2023 that was kept aside. Right: level curves of $E(m,b)$ around its lowest point."},
@@ -115,7 +115,6 @@ P(
    worked=r"$D=4-16=-12<0$, a saddle, and $g(1,1)=2$ is above $g(0,0)=0$. Along the diagonal $y=x$ the land rises. The mixed derivative is what sees the diagonals.", space=1.8),
  ],
  closing=r"Level ground has three faces: peak, hollow, and pass. The test does not depend on the details of this model. Any smooth pass between two mountains has $D\le0$.",
- model="The summit and crest elevations are published; the symmetric two-peaked surface and its horizontal scale are a model.",
  sources=["usgs_kea", "usgs_loa", "wiki_saddle"],
  figure={"file": "w07-p2", "alt": "Contour map of the model land: two peaks at (-1, 0) and (1, 0) with closed contours, a saddle at the origin where figure-eight contours cross, the road crossing the saddle vertically, and the ridge line y = 0 with the steepest points at x = plus and minus 0.577 marked.",
          "caption": r"Contours of the model land. The road climbs to the saddle, and the ridge comes down to it from both summits."},
@@ -165,7 +164,6 @@ P(
    worked=r"190 ft and about 183.7 ft. So the largest wetted perimeter is 190 ft, for a shallow channel with flat sides: 10% more than the best design.", space=1.8),
  ],
  closing=r"Without limits the answer was at a critical point. With limits it moved to the boundary, as close to the ideal shape as the ground allows. Most real designs end up on a boundary.",
- model="The typical width and depth and the side-slope guidance are published; the fixed flow area, the side slope of the typical section, and the design region are assumptions.",
  sources=["brit_aqueduct", "usbr_slopes"],
  figure={"file": "w07-p3", "alt": "Left: the trapezoidal channel with the bottom width w, the depth y, and slanted sides of length y times the square root of 1 plus m squared. Right: level curves of the wetted perimeter for depths from 25 to 35 feet and slopes from 2 to 2.4, with the smallest value, 172.24, on the lower edge at depth 34.8, the largest, 190, at the corner with depth 25 and slope 2.4, and the typical section at depth 30 and slope 2.",
          "caption": r"Left: the cross-section of the channel. Right: level curves of $P$ over the allowed designs. The smallest value lies on the lower edge."},

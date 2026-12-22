@@ -1,4 +1,5 @@
-from common import P, OPENSTAX, field, fields, points, choice, step
+from common import P, field, fields, points, choice, step
+from course import OPENSTAX
 
 WEEK = {
  "week": 3,
@@ -68,7 +69,6 @@ P(
    worked=r"They are the same point of the plane, so they have the same BMI. Any function of two variables is blind to a third. That is why BMI is used to screen and not to diagnose.", space=1.2),
  ],
  closing=r"The lines on the chart are level curves, and their spacing says how the index responds to a change. What the index leaves out does not appear on the chart at all.",
- model="The formula and the category boundaries are published by the CDC; the example heights and weights are chosen for the problem.",
  sources=["cdc_bmi"],
  figure={"file": "w03-p1", "alt": "The (height, weight) plane from 1.4 to 2.0 meters with three parabolas through the origin for BMI 18.5, 25, and 30; the healthy band between 18.5 and 25 is shaded, a dot marks the person at 1.75 m and 70 kg, and vertical brackets show the band is wider at 1.90 m than at 1.60 m.",
          "caption": r"The level curves $B=18.5$, $25$, and $30$. The healthy band is wider at 1.90 m than at 1.60 m."},
@@ -117,7 +117,6 @@ P(
    worked=r"At the crossing, $f$ would have to be both 2,000 and 3,000, but a function has one value at each point. On real maps contours do touch at a vertical cliff, where the ground is not the graph of a function.", space=1.2),
  ],
  closing=r"The contour map and the profile show the same function from above and from the side. Hikers read the first and feel the second.",
- model="The summit height and the trailhead elevations and trail lengths are published; the circular, exponential shape is a model.",
  sources=["unesco_fuji", "fuji_trails"],
  figure={"file": "w03-p2", "alt": "Left: a contour map of the model mountain, concentric circles at 1,000, 2,000, and 3,000 meters with the 2,305 m Yoshida contour dashed; the circles crowd near the summit and spread out lower down. Right: the trace y = 0, a peaked profile that is steep near the top and gentler lower down.",
          "caption": r"The same mountain from above and from the side. Where the contours crowd together, the profile is steep."},
@@ -168,7 +167,6 @@ P(
    worked=r"The channel drops from 0.33 to 0, while the reeds change only from 0.80 to 0.78. This is the missing limit at work: near $(0,0)$ the index can take almost any value.", space=2.4),
  ],
  closing=r"The level curves explain both the strength and the weakness of the index. Rays from the origin ignore shade, and at the origin itself they leave no value at all.",
- model="The NDVI formula and its typical range are published; the pixel reflectances are illustrative model inputs, not measurements.",
  sources=["unesco_okavango", "usgs_ndvi", "nasa_ndvi"],
  figure={"file": "w03-p3", "alt": "The first quadrant of the (R, N) plane with straight rays from the origin labeled NDVI = -0.5, 0, 0.6, and 0.8, an open circle at the excluded origin, a dot for the reed-bed pixel at (0.05, 0.45) on the 0.8 ray, and a shaded wedge below the diagonal for water.",
          "caption": r"Level curves of NDVI are rays. All of them meet at the origin, which does not belong to the domain."},

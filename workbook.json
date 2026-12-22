@@ -1319,7 +1319,6 @@
       }
      ],
      "closing": "The same weight gave two numbers: a pull, by a dot product with a direction, and a work, by a dot product with a displacement. In practice a second car comes down as the first goes up, and its weight does most of the lifting.",
-     "model": "The length, climb, steepest gradient, and capacity are published; treating the ride as one straight displacement and the passengers’ average mass are modeling choices.",
      "sources": [
       "stoos_st",
       "stoos_lu"
@@ -1337,15 +1336,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Neue_Stoosbahn.jpg"
      },
-     "extension": false,
      "id": "w02-p1",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find the distance across and the average angle of the ride.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "By the Pythagorean theorem, $\\text{across}^2+744^2=1740^2$."
        ],
@@ -1369,6 +1365,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Enter the unit vector $\\mathbf u$ that points up the steepest part.",
        "expected": [
         [
@@ -1376,9 +1373,6 @@
          "1.1/sqrt(1+1.1^2)"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "$|\\langle1,1.1\\rangle|=\\sqrt{1+1.1^2}$."
        ],
@@ -1394,11 +1388,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\mathbf u$ from Step 2 and the [[data]] to find the weight of the passengers and its pull down the steepest part.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$mg=136(75)(9.81)$ newtons, and 1 kN is 1000 N."
        ],
@@ -1422,11 +1414,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why must $\\mathbf u$ have length 1 here?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What would $\\mathbf W\\cdot(-\\langle1,1.1\\rangle)$ give instead?"
        ],
@@ -1440,11 +1430,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\mathbf W$ from Step 3 and $\\mathbf d$ from Step 1 to find the work of gravity on the way up.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Newtons times meters give joules, and 1 MJ is 1,000,000 J. Watch the sign."
        ],
@@ -1461,11 +1449,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "A longer track with the same climb would be less steep. Why would gravity do the same work?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which entry of $\\mathbf d$ changes, and what does it multiply?"
        ],
@@ -1577,7 +1563,6 @@
       }
      ],
      "closing": "The cross product turned three corners into one vector that carries both the size of the panel and the way it faces. After that, a single dot product answered the question for any position of the Sun.",
-     "model": "The latitude, Earth’s tilt, and the reference irradiance are published; the panel’s corners and a perfectly clear sky are modeling choices.",
      "sources": [
       "noaa_sc",
       "nasa_earth",
@@ -1596,10 +1581,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:527_N_Gramercy_Solar_panels_on_roof.jpg"
      },
-     "extension": false,
      "id": "w02-p2",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the corners in the assumptions to enter both edges, in meters.",
        "expected": [
         [
@@ -1613,9 +1598,6 @@
          "-0.4"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Subtract $P=(0,0,2)$ from each corner."
        ],
@@ -1635,6 +1617,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Use the edges from Step 1 to enter $\\mathbf N$.",
        "expected": [
         [
@@ -1643,9 +1626,6 @@
          "1.44"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The middle entry is $(-0.4)(1.6)-(0)(0)$."
        ],
@@ -1662,11 +1642,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why take $\\overrightarrow{PR}\\times\\overrightarrow{PQ}$ and not $\\overrightarrow{PQ}\\times\\overrightarrow{PR}$?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What happens to a cross product when its factors trade places?"
        ],
@@ -1680,11 +1658,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find the elevation $\\alpha$ at noon on the June solstice.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$90^\\circ-36.9583^\\circ+23.44^\\circ$."
        ],
@@ -1701,6 +1677,7 @@
        "label": "a"
       },
       {
+       "kind": "matrix",
        "prompt": "Enter $\\mathbf s$.",
        "expected": [
         [
@@ -1709,9 +1686,6 @@
          "sin((90-36.9583+23.44)*pi/180)"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "South is the negative $y$-direction."
        ],
@@ -1728,11 +1702,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\mathbf N$ from Step 2 and $\\mathbf s$ from Step 3 to find $\\theta$ and the power of the light on the panel.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\cos\\theta=\\dfrac{\\mathbf N\\cdot\\mathbf s}{|\\mathbf N|}$.",
         "The power is 1000 times $\\mathbf N\\cdot\\mathbf s$."
@@ -1757,11 +1729,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find the elevation at noon in December, and the tilt that would face the Sun squarely.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Replace $+23.44^\\circ$ by $-23.44^\\circ$ in Step 3."
        ],
@@ -1869,7 +1839,6 @@
       }
      ],
      "closing": "A path around the whole planet came down to one vector, $\\mathbf n$. The sign of $\\mathbf p\\cdot\\mathbf n$ tells on which side of the orbital plane a place lies, and a launch window opens when it is 0.",
-     "model": "The inclination, altitude range, Baikonur’s latitude, and Earth’s radius are published; a spherical Earth and a perfectly fixed orbital plane are modeling choices.",
      "sources": [
       "esa_iss",
       "esa_baikonur",
@@ -1889,10 +1858,10 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:Soyuz_TMA-03M_rollout_in_Baikonur_03.jpg"
      },
-     "extension": false,
      "id": "w02-p3",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the inclination in the [[data]] to enter $\\mathbf n=\\langle1,0,0\\rangle\\times\\langle0,\\cos i,\\sin i\\rangle$.",
        "expected": [
         [
@@ -1901,9 +1870,6 @@
          "cos(51.6*pi/180)"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "You should find $\\mathbf n=\\langle0,-\\sin i,\\cos i\\rangle$."
        ],
@@ -1920,11 +1886,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\mathbf n$ from Step 1 and the [[data]] to find Baikonur’s distance to the plane at $\\lambda=0$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "At $\\lambda=0$ only the $z$-entries contribute: $R\\sin\\varphi\\cos i$."
        ],
@@ -1941,11 +1905,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does $\\mathbf p\\cdot\\mathbf n$ give the distance to the plane?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "$\\mathbf n$ has length 1. What does a dot product with a unit vector measure?"
        ],
@@ -1959,11 +1921,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find the first $\\lambda$ between $0^\\circ$ and $90^\\circ$ at which this happens.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Solve for $\\sin\\lambda$. You should find $\\sin\\lambda=\\dfrac{\\tan\\varphi}{\\tan i}$."
        ],
@@ -1980,11 +1940,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find the smallest distance between a city at $60^\\circ$ north and the plane.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$R\\sin(60^\\circ-51.6^\\circ)$."
        ],
@@ -2001,11 +1959,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does the equation in Step 3 have no solution when $\\varphi$ is larger than $i$?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Compare $\\tan60^\\circ$ with $\\tan51.6^\\circ$."
        ],
@@ -2153,7 +2109,6 @@
       }
      ],
      "closing": "The lines on the chart are level curves, and their spacing says how the index responds to a change. What the index leaves out does not appear on the chart at all.",
-     "model": "The formula and the category boundaries are published by the CDC; the example heights and weights are chosen for the problem.",
      "sources": [
       "cdc_bmi"
      ],
@@ -2170,15 +2125,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:BMI_chart.png"
      },
-     "extension": false,
      "id": "w03-p1",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Find $B(1.75,70)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$1.75^2=3.0625$."
        ],
@@ -2195,11 +2147,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find $w$ on this curve as a formula in $h$, and then the weight for a height of 1.80 m.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Solve $\\dfrac{w}{h^2}=25$ for $w$."
        ],
@@ -2235,11 +2185,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find the BMI of both adults.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide 70 by $1.60^2$ and by $1.80^2$."
        ],
@@ -2263,11 +2211,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the equation of a level curve from Step 2 to find the width of the band at 1.60 m and at 1.90 m, in kilograms.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "At height $h$ the curves lie at $18.5h^2$ and $25h^2$."
        ],
@@ -2291,11 +2237,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "The two BMI limits are the same for everyone. Why is the band wider for tall people?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Subtract the two level curves and look at the formula."
        ],
@@ -2309,11 +2253,9 @@
        "label": "b"
       },
       {
+       "kind": "choice",
        "prompt": "What does the chart from Step 4 say about these two adults?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which point $(h,w)$ stands for each of them?"
        ],
@@ -2411,7 +2353,6 @@
       }
      ],
      "closing": "The contour map and the profile show the same function from above and from the side. Hikers read the first and feel the second.",
-     "model": "The summit height and the trailhead elevations and trail lengths are published; the circular, exponential shape is a model.",
      "sources": [
       "unesco_fuji",
       "fuji_trails"
@@ -2429,15 +2370,12 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg"
      },
-     "extension": false,
      "id": "w03-p2",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Find the radius of the contour of elevation $c$ as a formula in $c$, and then the radius of the contour through the Fujinomiya trailhead in the [[data]].",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide by 3776 and take logarithms: $-\\tfrac r7=\\ln\\tfrac{c}{3776}$. Type log for the natural logarithm."
        ],
@@ -2473,11 +2411,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use your formula from Step 1 to find the two gaps.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Subtract the radii. The logarithms combine to $7\\ln\\tfrac{3000}{2000}$."
        ],
@@ -2499,11 +2435,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "What do the two gaps say about the mountain?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Where do you climb 1,000 m within a shorter distance?"
        ],
@@ -2517,11 +2451,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use Step 1 and the [[data]] to find the average rise from the Yoshida trailhead to the summit, in meters per kilometer of map.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The climb is $3776-2305$ m. The distance is the radius of the contour of 2,305 m."
        ],
@@ -2538,11 +2470,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "The real Yoshida trail gains only about 216 m per kilometer walked. Why so much less?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Compare the 6.8 km of trail with your map distance."
        ],
@@ -2556,11 +2486,9 @@
        "label": "b"
       },
       {
+       "kind": "choice",
        "prompt": "Why is this impossible for the graph of a function?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "How many values does $f$ have at one point $(x,y)$?"
        ],
@@ -2671,7 +2599,6 @@
       }
      ],
      "closing": "The level curves explain both the strength and the weakness of the index. Rays from the origin ignore shade, and at the origin itself they leave no value at all.",
-     "model": "The NDVI formula and its typical range are published; the pixel reflectances are illustrative model inputs, not measurements.",
      "sources": [
       "unesco_okavango",
       "usgs_ndvi",
@@ -2690,15 +2617,12 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:ISS-48_Okavango_Delta,_Botswana.jpg"
      },
-     "extension": false,
      "id": "w03-p3",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Find the NDVI of the bed of reeds.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\dfrac{0.45-0.05}{0.45+0.05}$."
        ],
@@ -2714,11 +2638,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the formula in the [[data]] to find the slope $k$ for $\\text{NDVI}=0.6$ and for $\\text{NDVI}=0$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$N-R=c(N+R)$ gives $N(1-c)=R(1+c)$."
        ],
@@ -2740,11 +2662,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find the value of NDVI along each of these paths to $(0,0)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Put $N=4R$ into the formula. The $R$ cancels."
        ],
@@ -2772,11 +2692,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "What do these paths say about $\\displaystyle\\lim_{(R,N)\\to(0,0)}\\text{NDVI}$?",
        "expected": "3",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "A limit has to be the same along every path."
        ],
@@ -2790,11 +2708,9 @@
        "label": "b"
       },
       {
+       "kind": "choice",
        "prompt": "Why is NDVI continuous at every other point of its domain?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "When is a quotient of continuous functions continuous?"
        ],
@@ -2808,11 +2724,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find the true NDVI of the dark channel, and the NDVI that the sensor reports for the channel and for the reeds.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The sensor reads $R=0.015$ and $N=0.015$ for the channel."
        ],
@@ -2840,11 +2754,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does the same error hurt the channel so much more?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Where do the rays of Step 2 come together?"
        ],
@@ -2990,7 +2902,6 @@
       }
      ],
      "closing": "Two partial derivatives answered the question that the chart cannot: not how cold it feels, but what makes it feel colder, and by how much.",
-     "model": "The formula and the chart values are published; reading partial derivatives at one weather state is the problem’s choice.",
      "sources": [
       "wct_nelson",
       "eccc_wc"
@@ -3008,15 +2919,12 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Snowstorm_in_Quebec_City_on_February_13,_2025.jpg"
      },
-     "extension": false,
      "id": "w04-p1",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the formula in the [[data]] to find $W(-20,30)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$30^{0.16}\\approx1.723$."
        ],
@@ -3033,11 +2941,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the formula in the [[data]] to find $W_T$ in terms of $V$, and its value at 30 km/h.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Two terms contain $T$. The derivative of $0.3965\\,T\\,V^{0.16}$ is $0.3965\\,V^{0.16}$."
        ],
@@ -3073,11 +2979,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the formula in the [[data]] to find $W_V(-20,30)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$W_V=0.16\\,V^{-0.84}(-11.37+0.3965\\,T)$, and $30^{-0.84}\\approx0.0574$."
        ],
@@ -3093,11 +2997,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the chart in the [[data]] to estimate $W_V(-20,30)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The entries at 20 and 40 km/h are $-30$ and $-34$."
        ],
@@ -3113,11 +3015,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does the estimate differ from your answer in Step 3?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "How far could each entry be from the exact value?"
        ],
@@ -3131,11 +3031,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use Step 2 and Step 3 to find how much more wind feels as cold as one degree less.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide the size of $W_T$ by the size of $W_V$."
        ],
@@ -3152,11 +3050,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "What does $W_{VV}>0$ mean on a windy day?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "$W_V$ is negative and rising. What happens to its size?"
        ],
@@ -3266,7 +3162,6 @@
       }
      ],
      "closing": "One formula with three inputs became three simple rates. Comparing two of them explained a layer of the ocean in which whales and hydrophones hear across thousands of kilometers.",
-     "model": "The Mackenzie equation and its range of validity are published; the water state at which it is evaluated is a chosen example, not a measurement.",
      "sources": [
       "npl_mackenzie"
      ],
@@ -3283,15 +3178,12 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_Underwater_(37209287981).jpg"
      },
-     "extension": false,
      "id": "w04-p2",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the formula in the [[data]] to find $c(10,35,1000)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The largest contributions are 1448.96, 45.91 from the temperature, and 16.30 from the depth."
        ],
@@ -3308,11 +3200,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the formula in the [[data]] to find $c_T(10,35,1000)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$c_T=4.591-2(5.304\\times10^{-2})T+3(2.374\\times10^{-4})T^2-7.139\\times10^{-13}D^3$ at $S=35$."
        ],
@@ -3328,11 +3218,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the formula in the [[data]] to find $c_D(10,35,1000)$, and use Step 2 to find the depth that is worth one degree.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Three terms contain $D$. The first gives $1.630\\times10^{-2}$."
        ],
@@ -3356,11 +3244,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Differentiate your formula from Step 2 once more to find $c_{TT}(10,35,1000)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$c_{TT}=-2(5.304\\times10^{-2})+6(2.374\\times10^{-4})T$."
        ],
@@ -3377,11 +3263,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "What does the sign of $c_{TT}$ say?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "$c_T$ is positive. Is it growing or shrinking?"
        ],
@@ -3395,11 +3279,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use $c_T$ from Step 2 and $c_D$ from Step 3 to estimate how the speed changes over 100 m of depth, above and below 1000 m.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Above 1000 m, $\\Delta T=-1$ and $\\Delta D=100$. Below it, $\\Delta T=0$."
        ],
@@ -3423,11 +3305,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why is sound slowest near 1000 m?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Follow the speed as you dive. Where does its change switch sign?"
        ],
@@ -3537,7 +3417,6 @@
       }
      ],
      "closing": "Each partial derivative told the engineer what one valve or one heater does. Where two of them vanish together, the law itself predicts a new state of matter.",
-     "model": "The van der Waals constants for CO₂, the gas constant, and the measured critical point are published; the van der Waals equation itself and the chosen state are the model.",
      "sources": [
       "mpg_decaf",
       "kofo_scco2",
@@ -3558,15 +3437,12 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg"
      },
-     "extension": false,
      "id": "w04-p3",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find the pressure in the tank.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$RT\\approx28.158$ and $V-b=0.15733$."
        ],
@@ -3583,11 +3459,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find $\\dfrac{\\partial P}{\\partial T}$ as a formula in $V$, using the numbers in the [[data]], and its value at $V=0.2$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The term $a/V^2$ does not contain $T$."
        ],
@@ -3623,11 +3497,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find $\\dfrac{\\partial P}{\\partial V}$ in the tank.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\dfrac{\\partial P}{\\partial V}=-\\dfrac{RT}{(V-b)^2}+\\dfrac{2a}{V^3}$."
        ],
@@ -3644,11 +3516,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why is the rate negative, although squeezing raises the pressure?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "The derivative describes what happens when $V$ increases."
        ],
@@ -3662,11 +3532,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Differentiate your formula from Step 2 with respect to $V$, at $V=0.2$. Then differentiate the formula for $\\partial P/\\partial V$ from Step 3 with respect to $T$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The derivative of $\\dfrac{R}{V-b}$ in $V$ is $-\\dfrac{R}{(V-b)^2}$."
        ],
@@ -3688,11 +3556,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $V=3b$, the first equation, and the [[data]] to find the critical volume and temperature.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$T=\\dfrac{2a(V-b)^2}{RV^3}$, which becomes $\\dfrac{8a}{27Rb}$ at $V=3b$."
        ],
@@ -3850,7 +3716,6 @@
       }
      ],
      "closing": "One tangent plane answered three different questions: the volume of a neighbor, the doubt in a measurement, and the growth of a year. In each case a small change in volume was a sum of small changes in width and height.",
-     "model": "The height, base diameter, trunk volume, and growth comparison are published by the NPS; the form-factor formula fitted to them is the model.",
      "sources": [
       "nps_sherman"
      ],
@@ -3867,15 +3732,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "page": "https://commons.wikimedia.org/wiki/File:The_General_Sherman_tree_-_Sequoia_National_Park_(33241877800).jpg"
      },
-     "extension": false,
      "id": "w05-p1",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find the volume of the cylinder and $F$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The cylinder has the volume $\\tfrac{\\pi}{4}(11.1)^2(83.8)$."
        ],
@@ -3899,11 +3761,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find both partial derivatives at General Sherman.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$V_d=2(1486.6)/11.1$."
        ],
@@ -3927,11 +3787,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $V_d$ and $V_h$ from Step 2 to estimate the volume.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\Delta d=-0.1$ m and $\\Delta h=1.2$ m."
        ],
@@ -3962,11 +3820,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use this and the volume in the [[data]] to find the largest error in $V$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Add 2 times 1% and 1%."
        ],
@@ -3989,11 +3845,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does an error in the diameter count twice?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Compare $(1.01)^2$ with $1.01$."
        ],
@@ -4007,11 +3861,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the oak in the [[data]] and $V_d$ from Step 2 to find the volume of the oak and the growth of the diameter.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "In cubic feet, the oak holds $\\tfrac{\\pi}{4}(3)^2(60)\\approx424$. Multiply by $0.3048^3$."
        ],
@@ -4064,7 +3916,7 @@
        "scene": "A longer wire swings more slowly, and stronger gravity makes it swing faster.",
        "algebra": "Solve $T=2\\pi\\sqrt{L/g}$ for $g$. This makes $g$ a function of the two measurements, $g(L,T)=\\dfrac{4\\pi^2L}{T^2}$.",
        "worked": [
-        "$g\\approx2645.0/272.25\\approx9.72$ m/s². That is close to the mean value, but 1% below it."
+        "$g\\approx2645.1/272.25\\approx9.72$ m/s². That is close to the mean value, but 1% below it."
        ],
        "picture": false,
        "space": 1.8,
@@ -4133,7 +3985,6 @@
       }
      ],
      "closing": "The differential did more than estimate an error. It told which measurement was worth improving, and when to stop.",
-     "model": "The wire length and the period are published; the simple-pendulum formula (small swings, a point mass, no air resistance) is the model.",
      "sources": [
       "brit_foucault",
       "lemonde_foucault",
@@ -4152,17 +4003,14 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Foucault_pendulum_at_Panth%C3%A9on_de_Paris_(26126608674).jpg"
      },
-     "extension": false,
      "id": "w05-p2",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find $g$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
-        "$4\\pi^2(67)\\approx2645.0$."
+        "$4\\pi^2(67)\\approx2645.1$."
        ],
        "fields": [
         {
@@ -4176,11 +4024,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $g$ from Step 1 to find $g_T$, and estimate the new value of $g$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\Delta T=16.42-16.5=-0.08$ s."
        ],
@@ -4202,11 +4048,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] and the rounding errors to find each part and the total, in percent.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The length contributes $0.5/67$ and the period $2(0.05)/16.5$."
        ],
@@ -4234,11 +4078,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "By how many percent is $g$ from Step 1 below the mean value in the [[data]]?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide $9.820-9.716$ by 9.820."
        ],
@@ -4255,11 +4097,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why is this no contradiction?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which is larger, the difference or the total in Step 3?"
        ],
@@ -4273,11 +4113,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the formula from Step 3 to find the new total uncertainty of $g$, with the length as before.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Replace 0.05 by 0.005."
        ],
@@ -4293,11 +4131,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "What should they improve next?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which of the two parts is now by far the larger?"
        ],
@@ -4395,7 +4231,6 @@
       }
      ],
      "closing": "The chain rule followed one cause, the climb, along every path to one effect, the size. Each path gave a term, and comparing the terms explained why the balloon grows.",
-     "model": "The ascent rate, balloon sizes, and NASA’s atmosphere formulas are published; the ideal-gas balloon is a model.",
      "sources": [
       "nws_radiosonde",
       "nasa_atmos"
@@ -4413,15 +4248,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:2024-07-02_Weather_Balloon_Launch_019.jpg"
      },
-     "extension": false,
      "id": "w05-p3",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find how fast the temperature around the balloon changes.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$dT/dh=-0.00649$ °C per meter."
        ],
@@ -4437,11 +4269,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the formula for $p$ in the [[data]] and $dT/dt$ from Step 1 to find both rates at release.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The bracket is $288.14/288.08\\approx1.0002$, so its powers are nearly 1."
        ],
@@ -4464,11 +4294,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the rates from Step 1 and Step 2 to find each term at release, where $p\\approx101.40$ kPa, and their sum.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The first term is $\\dfrac{1.767}{288.14}(-1.947)$."
        ],
@@ -4499,11 +4327,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does the balloon grow although its gas gets colder?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Compare the sizes of the two terms."
        ],
@@ -4517,11 +4343,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the formulas in the [[data]] to find $T$ and $p$ at 11,000 m, and the diameter of the balloon there.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$T=15.04-71.39$, and then $T+273.1=216.75$.",
         "The volume has grown by the factor $\\dfrac{216.75}{288.14}\\cdot\\dfrac{101.40}{p}$."
@@ -4553,11 +4377,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Balloons are 6 to 8 m across when they burst. Where does that happen?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "How does your diameter compare with 6 m?"
        ],
@@ -4699,7 +4521,6 @@
       }
      ],
      "closing": "One vector at the lodge gave the slope in every direction: steepest along it, level across it, and anything you like in between. A good track is a choice of angle.",
-     "model": "The elevations, track length, and reserve radius are published by the Department of Conservation; the smooth bell-shaped mountain and the lodge’s position in it are a model.",
      "sources": [
       "doc_taranaki",
       "doc_reserve"
@@ -4717,10 +4538,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Taranaki_Maunga_partially_covered_by_clouds.jpg"
      },
-     "extension": false,
      "id": "w06-p1",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the bell in the assumptions to enter $\\nabla h(1,2)$, in m/km.",
        "expected": [
         [
@@ -4728,9 +4549,6 @@
          "-2118/4*2*exp(-5/8)"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "$h_x=2118\\,e^{-(x^2+y^2)/8}\\cdot\\big(-\\tfrac{x}{4}\\big)$. At the lodge the exponent is $-\\tfrac58$."
        ],
@@ -4747,11 +4565,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\nabla h$ from Step 1 to find the steepest slope, and its angle with the horizontal.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$|\\nabla h|=\\sqrt{283.4^2+566.8^2}$.",
         "A slope of 1000 m per km would be $45^\\circ$."
@@ -4776,11 +4592,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\nabla h$ from Step 1 to find the slope toward the west.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Only the first entry of $\\nabla h$ meets a nonzero entry of $\\mathbf u$."
        ],
@@ -4797,11 +4611,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\nabla h$ from Step 1 to find $a$ so that the heading $\\langle a,-1\\rangle$ is level.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\langle-1,-2\\rangle\\cdot\\langle a,-1\\rangle$ must be 0."
        ],
@@ -4817,11 +4629,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why is the gradient always perpendicular to the contour?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What is $\\nabla h\\cdot\\mathbf u$ when $\\mathbf u$ runs along the contour?"
        ],
@@ -4835,11 +4645,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the steepest slope from Step 2 to find the angle $\\theta$ at which the slope is 300 m/km.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\cos\\theta=\\dfrac{300}{634}$."
        ],
@@ -4867,7 +4675,7 @@
       "On the ship",
       "In the calculus"
      ],
-     "context": "On 12 October 1979 the pressure in the eye of Typhoon Tip fell to 870 hPa, the lowest ever measured at sea level. Before satellites, a captain had only a *barometer*, which shows the air pressure, to tell whether the ship was sailing into such a storm. A falling barometer meant danger. How fast does it fall, and in which direction is the air itself pushed?",
+     "context": "On October 12, 1979, the pressure in the eye of Typhoon Tip fell to 870 hPa, the lowest ever measured at sea level. Before satellites, a captain had only a *barometer*, which shows the air pressure, to tell whether the ship was sailing into such a storm. A falling barometer meant danger. How fast does it fall, and in which direction is the air itself pushed?",
      "modelSpec": {
       "data": [
        "Pressure in the eye of Typhoon Tip: 870 hPa"
@@ -4953,7 +4761,6 @@
       }
      ],
      "closing": "One gradient answered the captain and the meteorologist. Its dot product with the ship’s heading gives the barometer, and its opposite gives the push on the air.",
-     "model": "The central pressure and the location are published by the WMO; the surrounding pressure, the bowl’s width, and the air density are assumptions.",
      "sources": [
       "wmo_records"
      ],
@@ -4964,16 +4771,16 @@
      },
      "photo": {
       "file": "w06-p2.jpg",
-      "alt": "Satellite image of Typhoon Tip nearing its record peak intensity on 12 October 1979",
+      "alt": "Satellite image of Typhoon Tip nearing its record peak intensity on October 12, 1979",
       "credit": "NOAA",
       "license": "Public domain",
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:Tip_1979-10-12_0000Z.png"
      },
-     "extension": false,
      "id": "w06-p2",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use $p$ in the assumptions to enter $\\nabla p(40,30)$, in hPa per km.",
        "expected": [
         [
@@ -4981,9 +4788,6 @@
          "140*2/2500*30*exp(-1)"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "$p_x=140\\cdot\\tfrac{2x}{2500}\\,e^{-(x^2+y^2)/2500}$."
        ],
@@ -4999,11 +4803,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\nabla p$ from Step 1 to find the change per kilometer and per hour.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\langle1.65,1.24\\rangle\\cdot\\langle-1,0\\rangle$."
        ],
@@ -5026,6 +4828,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Use $\\nabla p$ from Step 1 to enter this unit vector.",
        "expected": [
         [
@@ -5033,9 +4836,6 @@
          "-3/5"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "$\\nabla p$ is a multiple of $\\langle40,30\\rangle$, which has length 50."
        ],
@@ -5051,11 +4851,9 @@
        "label": "a"
       },
       {
+       "kind": "fields",
        "prompt": "How fast does the pressure change in that direction?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$|\\nabla p|=0.112\\,e^{-1}(50)$."
        ],
@@ -5071,11 +4869,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use $|\\nabla p|$ from Step 3 to find the acceleration of the air at the ship.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$2.06$ hPa per km is $0.206$ Pa per m. Divide by 1.15."
        ],
@@ -5091,11 +4887,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "In which direction is the air pushed?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "$\\nabla p$ points toward higher pressure. Where does the air go?"
        ],
@@ -5109,11 +4903,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the acceleration from Step 4 to find the speed of the wind 50 km from the eye.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$v=\\sqrt{r\\cdot0.179}$ with $r=50{,}000$ m."
        ],
@@ -5130,11 +4922,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does the push not make this air faster?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "The wind blows along a contour. What angle does it make with the gradient?"
        ],
@@ -5243,7 +5033,6 @@
       }
      ],
      "closing": "The gradient belongs to the chamber, and the velocity belongs to the cell. What the cell feels is their dot product, one direction at a time.",
-     "model": "The swimming speed and the largest felt rate are published; the temperature field in the chamber is a model.",
      "sources": [
       "bionum_ecoli"
      ],
@@ -5260,10 +5049,10 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:E._coli_Bacteria_(7316101966).jpg"
      },
-     "extension": false,
      "id": "w06-p3",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use $T$ in the assumptions to enter $\\nabla T(1.5,1)$, in °C per mm.",
        "expected": [
         [
@@ -5271,9 +5060,6 @@
          "0.3*2*1"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "$T_y=0.6y$."
        ],
@@ -5289,11 +5075,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\nabla T$ from Step 1 to find the rate that the cell feels.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$0.03(2\\cos60^\\circ+0.6\\sin60^\\circ)$."
        ],
@@ -5310,11 +5094,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\nabla T$ from Step 1 to find the largest rate, and the angle of that direction with the $x$-axis.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$|\\nabla T|=\\sqrt{2^2+0.6^2}$."
        ],
@@ -5338,11 +5120,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the angle from Step 3 to find the direction between $90^\\circ$ and $180^\\circ$ in which the cell feels no change.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The isotherm is perpendicular to the gradient."
        ],
@@ -5359,11 +5139,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Why does the cell need runs in different directions?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "How many unknowns are there, and how many equations does one run give?"
        ],
@@ -5508,7 +5286,6 @@
       }
      ],
      "closing": "Fitting a line turned out to be a search for the lowest point of a surface over the plane of all lines. The best line is still a line, and the record is not.",
-     "model": "The five annual means are published by NOAA; describing them with a straight line is the model.",
      "sources": [
       "noaa_co2gl"
      ],
@@ -5525,15 +5302,12 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:NOAA_Mauna_Loa_Observatory.png"
      },
-     "extension": false,
      "id": "w07-p1",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find the miss of the guess $m=2$, $b=370$ in 2020, and $E(2,370)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "In 2020, $t=20$ and the guess gives 410."
        ],
@@ -5555,6 +5329,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] to enter the two equations for $m$ and $b$.",
        "expected": [
         [
@@ -5568,9 +5343,6 @@
          "1948.79"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "$\\sum t_i=0+5+10+15+20$, and $\\sum t_i^2=0+25+100+225+400$."
        ],
@@ -5590,11 +5362,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Solve the equations from Step 2.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$250m=538.15$."
        ],
@@ -5616,11 +5386,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the sums from Step 2 to find $D$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$E_{mm}=1500$, $E_{bb}=10$, $E_{mb}=100$."
        ],
@@ -5636,11 +5404,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does this line have the smallest $E$ of all?",
        "expected": "0",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "How many solutions did the two equations have?"
        ],
@@ -5654,11 +5420,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the line from Step 3 to predict 2023, and compare with the measured value in the [[data]].",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "In 2023, $t=23$."
        ],
@@ -5682,11 +5446,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "The line lies above the record in 2005, 2010, and 2015, and below it in 2000 and 2020. What does this say?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Sketch a curve that lies below its chord in the middle and above it at the ends."
        ],
@@ -5796,7 +5558,6 @@
       }
      ],
      "closing": "Level ground has three faces: peak, hollow, and pass. The test does not depend on the details of this model. Any smooth pass between two mountains has $D\\le0$.",
-     "model": "The summit and crest elevations are published; the symmetric two-peaked surface and its horizontal scale are a model.",
      "sources": [
       "usgs_kea",
       "usgs_loa",
@@ -5815,15 +5576,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:2021-10-09_08_49_42_View_of_Mauna_Kea_from_Hawaii_State_Route_200_(Saddle_Road)_just_west_of_Mauna_Kea_State_Recreation_Area_in_Hamakua_District,_Hawaii_County,_Hawaii.jpg"
      },
-     "extension": false,
      "id": "w07-p2",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Find the critical point with $x>0$, and the elevation there. Check it against the [[data]].",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$4x-4x^3=4x(1-x^2)$."
        ],
@@ -5852,11 +5610,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Differentiate $f_x$ and $f_y$ from Step 1 to find both second derivatives at $(0,0)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$f_{xx}=2.186(4-12x^2)$."
        ],
@@ -5878,11 +5634,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $f_{xx}=2.186(4-12x^2)$ and $f_{yy}=-3$ to find $D$ at both critical points from Step 1.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "At the summit $x=1$, so $f_{xx}=2.186(-8)$."
        ],
@@ -5906,11 +5660,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does $D<0$ mean a saddle?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "With $f_{xy}=0$, $D$ is the product of two numbers."
        ],
@@ -5924,11 +5676,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use $f_{xx}$ from Step 3 to find this $x$ between 0 and 1, and the slope there in meters per kilometer.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$4-12x^2=0$.",
         "$f_x$ is in km per unit. One unit is 20 km."
@@ -5952,11 +5702,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find $D$ for $g$ at the origin, as in Step 3, and the value of $g$ at $(1,1)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$g_{xx}=g_{yy}=-2$."
        ],
@@ -6074,7 +5822,6 @@
       }
      ],
      "closing": "Without limits the answer was at a critical point. With limits it moved to the boundary, as close to the ideal shape as the ground allows. Most real designs end up on a boundary.",
-     "model": "The typical width and depth and the side-slope guidance are published; the fixed flow area, the side slope of the typical section, and the design region are assumptions.",
      "sources": [
       "brit_aqueduct",
       "usbr_slopes"
@@ -6092,15 +5839,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Kluft-Photo-Aerial-I205-California-Aqueduct-Img_0038.jpg"
      },
-     "extension": false,
      "id": "w07-p3",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use $P$ in the assumptions to find the bottom width and the wetted perimeter of the typical section, $(y,m)=(30,2)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\dfrac{3000}{30}-60$, and then two sides of length $30\\sqrt5$."
        ],
@@ -6123,11 +5867,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find $m$, and use $P$ in the assumptions to find the wetted perimeter at this critical point.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$2m=\\sqrt{1+m^2}$. Square both sides.",
         "At this $m$, $P=\\dfrac{3000}{y}+\\sqrt3\\,y$."
@@ -6151,11 +5893,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Why must the smallest $P$ lie on the edge $m=2$?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What does $P_m>0$ say when you move from $m=2$ to $m=2.4$?"
        ],
@@ -6169,11 +5909,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find the best depth on the edge from Step 3, and the wetted perimeter there.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$-\\dfrac{3000}{y^2}+2.472=0$."
        ],
@@ -6197,11 +5935,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find $P$ at both ends.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$3000/25=120$."
        ],
@@ -6356,7 +6092,6 @@
       }
      ],
      "closing": "In both problems the best length is a third of the limit, and the shape of the cross-section decides only how much that length holds. The multiplier turned an equation of geometry into the price of an inch.",
-     "model": "The size limits and the definitions of length and girth are published; perfectly rectangular boxes and perfectly round tubes are the model.",
      "sources": [
       "usps_size"
      ],
@@ -6373,15 +6108,12 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:USPS-Mail-Truck.jpg"
      },
-     "extension": false,
      "id": "w08-p1",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Check that both boxes meet the constraint, and find their volumes.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "For the cube, $L+2W+2H=5(21.6)$."
        ],
@@ -6405,11 +6137,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the three equations to find how $H$ and $L$ compare with $W$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide the second equation by the third, and the second by the first."
        ],
@@ -6431,11 +6161,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why must the two gradients be parallel at the best box?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "A direction along the constraint is perpendicular to $\\nabla g$. What is $\\nabla V$ dotted with it?"
        ],
@@ -6449,11 +6177,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Find the dimensions and the volume of the best box.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$2W+2W+2W=108$."
        ],
@@ -6482,11 +6208,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find $M(c)$ as a formula in $c$, and use Step 3 to find $\\lambda=WH$ at the best box.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$M=\\tfrac c3\\cdot\\tfrac c6\\cdot\\tfrac c6$."
        ],
@@ -6522,11 +6246,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find the length and the volume of the best tube.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$L+2L=108$, so $d=\\tfrac{72}{\\pi}$."
        ],
@@ -6549,11 +6271,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "The tube has the same length and the same girth as the box in Step 3. Why does it hold more?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Compare the cross-sections: a square of side 18 in and a circle with the same perimeter."
        ],
@@ -6664,7 +6384,6 @@
       }
      ],
      "closing": "The question was about mountains, and the answer was about sea level. Lagrange’s condition did the hard part: it found the point of a curve from the direction of its normal.",
-     "model": "Earth’s radii, the latitudes, and the summit elevations are published; the ellipse model of sea level is standard; adding the elevation along the local vertical is the model’s simplification.",
      "sources": [
       "noaa_chimborazo",
       "gvp_chimborazo",
@@ -6684,15 +6403,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Chimborazo_04.jpg"
      },
-     "extension": false,
      "id": "w08-p2",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find by how much Everest is higher, and by how much sea level at the equator is farther out than at the poles.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Subtract the two summits, and the two radii."
        ],
@@ -6715,11 +6431,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Why is $f$ largest at exactly that point?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What does Lagrange’s condition say about $\\nabla f$ and $\\nabla g$?"
        ],
@@ -6733,11 +6447,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find $x$ and $z$ for sea level under Chimborazo.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$2\\lambda\\approx6378.12$ km."
        ],
@@ -6761,11 +6473,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the heights in the [[data]] to find how far each summit is from the center.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "For Chimborazo, the length of $(x,z)+6.268(\\cos1.464^\\circ,\\sin1.464^\\circ)$."
        ],
@@ -6796,11 +6506,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "How much farther from the center is sea level under Chimborazo?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Subtract the two distances."
        ],
@@ -6817,11 +6525,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "On a planet that is a perfect sphere, which summit would be farther from the center?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "On a sphere, sea level is equally far from the center everywhere."
        ],
@@ -6890,7 +6596,7 @@
        "scene": "The proportions are settled, and the volume sets the size.",
        "algebra": "With $h=2r$ from Step 2, the constraint becomes $2\\pi r^3=330$.",
        "worked": [
-        "The best can is about 7.49 cm wide and equally tall, with an area of 264.4 cm². It would look like a tin of tuna next to the real one."
+        "The best can is about 7.49 cm wide and equally tall, with an area of 264.4 cm². It would look squat next to the real one."
        ],
        "picture": true,
        "space": 2.2,
@@ -6931,7 +6637,6 @@
       }
      ],
      "closing": "The simple model said that cans should be squat, and it was off for a reason. Working out which cost would make the real shape best taught us more than the best shape itself.",
-     "model": "The can’s volume and dimensions are published by its manufacturer; treating it as a plain cylinder with uniform walls is the model.",
      "sources": [
       "crown_can"
      ],
@@ -6948,15 +6653,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Chang_Classic_Beer_330_ml_can.jpg"
      },
-     "extension": false,
      "id": "w08-p3",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Find $h$ as a formula in $r$. Then find the area of a can as wide as the real one, $r=3.3$ cm.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The wall has the area $2\\pi rh=\\dfrac{2\\cdot330}{r}$."
        ],
@@ -6993,11 +6695,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Put this $\\lambda$ into the first equation to find how $h$ compares with $r$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The right side becomes $4\\pi h$."
        ],
@@ -7013,11 +6713,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find the width of this can and its area.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$r=\\left(\\dfrac{330}{2\\pi}\\right)^{1/3}\\approx3.745$. The width is $2r$."
        ],
@@ -7040,11 +6738,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "How much more metal does the can of width 6.6 cm need, in percent?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$268.4/264.4$."
        ],
@@ -7061,11 +6757,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "The width is 12% off. Why is the loss so small?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What does a graph look like close to its lowest point?"
        ],
@@ -7079,11 +6773,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the real can in the [[data]] to find the $k$ for which its shape is the best.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide the height by the width."
        ],
@@ -7099,11 +6791,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why do costly ends make the best can taller?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which part of the can shrinks when the can gets narrower?"
        ],
@@ -7252,7 +6942,6 @@
       }
      ],
      "closing": "A density is a promise about small areas, and the double integral collects on it. The two samples were honest, and the way they were placed was not.",
-     "model": "The plot’s size and the first census total are published; the smooth density pattern is a model, not census data.",
      "sources": [
       "forestgeo_bci"
      ],
@@ -7269,15 +6958,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "page": "https://commons.wikimedia.org/wiki/File:BCI_Forest_-_Flickr_-_treegrow.jpg"
      },
-     "extension": false,
      "id": "w09-p1",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use $\\rho$ in the assumptions to find the density at both centers, and the estimate for the whole plot.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$96(2.5)(2.5)=600$."
        ],
@@ -7306,11 +6992,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\rho$ from Step 1 to find this integral as a formula in $x$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The first two terms of $\\rho$ do not depend on $y$, and $96\\cdot\\tfrac{125}{6}=2000$."
        ],
@@ -7340,11 +7024,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use Step 2 to find the number of stems in the model, and its average density over the 50 hectares.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide the total by the area to get the average."
        ],
@@ -7368,11 +7050,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Why does this make the estimate too high?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Compare the value of $96y(5-y)$ at $y=2.5$ with its average, $2000/5$."
        ],
@@ -7386,11 +7066,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the strips from Step 2 to find the average density of the eastern half.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The eastern half has an area of 25 hectares."
        ],
@@ -7491,7 +7169,6 @@
       }
      ],
      "closing": "Two ways of slicing gave the same area, but one needed a split and the other did not. Choosing the direction of the slices is half of the work in a double integral.",
-     "model": "The length, coastline, and area are published; the triangular shape and measuring distance to the sea straight north are the model.",
      "sources": [
       "brit_nile"
      ],
@@ -7508,15 +7185,12 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:Egypt%27s_Nile_Delta_region_(iss072e905240).jpg"
      },
-     "extension": false,
      "id": "w09-p2",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Add the slices from $y=0$ to $y=160$ to find the area of the model delta.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\int_0^{160}\\tfrac32y\\,dy$."
        ],
@@ -7533,11 +7207,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the slices of Step 1 to find the area of the strip and its share of the delta.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\int_{140}^{160}\\tfrac32y\\,dy$."
        ],
@@ -7561,11 +7233,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why is the share much more than one eighth?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Compare the width of a slice at $y=20$ with the width at $y=150$."
        ],
@@ -7579,11 +7249,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the triangle from Step 1 to find the $x>0$ at which the two lines meet, and the length of the vertical slice at $x=110$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\tfrac43x=140$.",
         "At $x=110$ the slice starts at $\\tfrac43(110)$ and ends at 160."
@@ -7607,11 +7275,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the area from Step 1 to find the average distance to the sea.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The integral is $1{,}024{,}000$ km³."
        ],
@@ -7628,11 +7294,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why is it less than 80 km?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which half of the delta has more area, the one near Cairo or the one near the sea?"
        ],
@@ -7730,7 +7394,6 @@
       }
      ],
      "closing": "The integral turned a shape into a volume, and the published volume then chose between two shapes. That is how geologists often work: they compute what each idea predicts, and keep the one that fits.",
-     "model": "The depth, area, average depth, width, and volume are published by the NPS; the circular outline and the two bowl profiles are models.",
      "sources": [
       "nps_crla",
       "nps_crla_vol"
@@ -7748,15 +7411,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Crater_Lake_October_2019_005.jpg"
      },
-     "extension": false,
      "id": "w09-p3",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the area in the [[data]] to find $R$. Then compare the areas of two thin rings of equal width, at $r=R$ and at $r=\\tfrac12R$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\pi R^2=54$."
        ],
@@ -7778,11 +7438,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why is there a factor $r$ in $r\\,dr\\,d\\theta$?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "How far do you walk along a circle of radius $r$ when the angle grows by $d\\theta$?"
        ],
@@ -7796,11 +7454,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find the volume of the round bowl and its average depth.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$V=2\\pi D\\cdot\\dfrac{R^2}{4}=\\tfrac12(\\pi R^2)D$, and $\\pi R^2=54$."
        ],
@@ -7824,11 +7480,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find $\\int_0^R\\left(1-\\dfrac{r^3}{R^3}\\right)r\\,dr$ as a multiple of $R^2$, and then the volume of this shape, as in Step 2.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The first part is $\\int_0^R r\\,dr=\\tfrac12R^2$."
        ],
@@ -7851,11 +7505,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "By how many percent does each shape miss the volume in the [[data]]? Use a minus sign if it is too small.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide each volume by 18.6 and subtract 1."
        ],
@@ -7879,11 +7531,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "What do these numbers say about the floor of the lake?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which shape comes closer?"
        ],
@@ -8035,7 +7685,6 @@
       }
      ],
      "closing": "The factor $\\sqrt{1+f_x^2+f_y^2}$ is the price of a tilt. It is nothing at the bottom of the dish and 81% at the rim, and the integral takes the fair average.",
-     "model": "The radius of curvature, the apertures, and the panel count are published; treating the whole reflector as an exact piece of the sphere is the model.",
      "sources": [
       "fast_li"
      ],
@@ -8052,15 +7701,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:202508_FAST_(Five-hundred-meter_Aperture_Spherical_radio_Telescope).jpg"
      },
-     "extension": false,
      "id": "w10-p1",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Find this factor at the bottom, $r=0$, and at the rim, $r=250$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\sqrt{300^2-250^2}\\approx165.8$."
        ],
@@ -8082,11 +7728,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Evaluate this integral as a formula in $c$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\int_0^c\\dfrac{r}{\\sqrt{300^2-r^2}}\\,dr=300-\\sqrt{300^2-c^2}$."
        ],
@@ -8116,11 +7760,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use your formula from Step 2 to find the area of the dish, and compare it with the flat floor.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$c=250$, and $\\pi(250)^2\\approx196{,}350$ m²."
        ],
@@ -8144,11 +7786,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use Step 2 to find the area of this part, and compare it with a flat disk of the same width.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The flat disk has the area $\\pi(150)^2\\approx70{,}690$ m²."
        ],
@@ -8172,11 +7812,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why is the extra so much smaller here than for the whole dish?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "How large is the factor at $r=150$?"
        ],
@@ -8190,11 +7828,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Share the area from Step 3 among the panels in the [[data]].",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide by 4,500."
        ],
@@ -8309,7 +7945,6 @@
       }
      ],
      "closing": "Two numbers at the ground were enough to weigh the whole atmosphere to within 4%. The integral over the angles gave the size of the globe, and the integral over the height gave the air.",
-     "model": "The surface density, scale height, radius, total mass, and surface pressure are published by NASA; an exponential density over a smooth sphere is the model.",
      "sources": [
       "nasa_earth"
      ],
@@ -8326,15 +7961,12 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:ISS-51_Moon,_Earth%27s_limb_and_the_thin_blue_atmosphere.jpg"
      },
-     "extension": false,
      "id": "w10-p2",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find the mass of the column, and the pressure of its weight.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\int_0^\\infty e^{-s/H}\\,ds=H$.",
         "Multiply by gravity to get pascals. 1 hPa is 100 Pa."
@@ -8359,11 +7991,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Why does the last side contain $\\sin\\varphi$?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "How far is a point at the angle $\\varphi$ from Earth’s axis?"
        ],
@@ -8377,11 +8007,9 @@
        "label": "a"
       },
       {
+       "kind": "fields",
        "prompt": "The density does not depend on the angles. Find the part of the integral that belongs to them, $\\int_0^{2\\pi}\\int_0^{\\pi}\\sin\\varphi\\,d\\varphi\\,d\\theta$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\int_0^\\pi\\sin\\varphi\\,d\\varphi=2$."
        ],
@@ -8397,11 +8025,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Find this mass, and the simpler value $4\\pi R^2$ times the column from Step 1, both in units of $10^{18}$ kg.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$R^2\\approx4.0590\\times10^{13}$, and $2RH\\approx1.083\\times10^{11}$."
        ],
@@ -8423,11 +8049,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the scale height in the [[data]] to find the fraction below 11 km, and the height below which half of the air lies.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$1-e^{-11/8.5}$.",
         "Solve $e^{-s/H}=\\tfrac12$."
@@ -8451,11 +8075,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "By how many percent does the mass from Step 3 exceed the value in the [[data]]?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide 5.29 by 5.1."
        ],
@@ -8472,11 +8094,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Which simplification makes the model too heavy?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What is really in the lowest few hundred meters of the model over a continent?"
        ],
@@ -8547,7 +8167,7 @@
        "scene": "The seats fill the ring between the outer wall and the arena.",
        "algebra": "Integrals over regions that do not overlap add up. So take the outer ellipse and subtract the arena.",
        "worked": [
-        "$\\pi(7371-1196.25)\\approx19{,}400$ m², or 0.39 m² for each person, stairs and corridors included. That is about what a modern stadium gives."
+        "$\\pi(7371-1196.25)\\approx19{,}400$ m², or 0.39 m² for each person, stairs and corridors included. That is a square with sides of 62 cm."
        ],
        "picture": true,
        "space": 2.0,
@@ -8586,7 +8206,6 @@
       }
      ],
      "closing": "One determinant turned an awkward oval into a disk. The integral found the room for each spectator, and it also explains the shape: an oval brings a large crowd closer to a long arena.",
-     "model": "The outer size, the capacity, the ground area, and the arena size are published; treating the outline and the arena as exact ellipses and spreading spectators evenly are the model.",
      "sources": [
       "brit_colosseum",
       "turismo_colosseo",
@@ -8605,15 +8224,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
       "page": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg"
      },
-     "extension": false,
      "id": "w10-p3",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Find the Jacobian for the outer ellipse, $a=94.5$ and $b=78$, as a formula in $r$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$x_r=a\\cos\\theta$, $x_\\theta=-ar\\sin\\theta$, $y_r=b\\sin\\theta$, $y_\\theta=br\\cos\\theta$."
        ],
@@ -8643,11 +8259,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the Jacobian from Step 1 to find the area of the outer ellipse, and compare it with the ground area in the [[data]].",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The integral is $\\pi ab$."
        ],
@@ -8671,11 +8285,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the lengths in the assumptions, as in Step 2, to find the area for seating, and the space for each spectator.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The arena has the area $\\pi(43.5)(27.5)$."
        ],
@@ -8698,11 +8310,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Why can this map not describe the ring of seats as $r_1\\le r\\le1$?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What are the proportions of the ellipse with $r=\\tfrac12$?"
        ],
@@ -8716,11 +8326,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use this for both ellipses, and the seating area from Step 3, to find the distance.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The two integrals are about $8.692\\times10^7$ and $2.49\\times10^6$. Subtract, divide by the area, and take the root."
        ],

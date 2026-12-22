@@ -1,4 +1,5 @@
-from common import P, OPENSTAX, matrix, field, fields, choice, step
+from common import P, matrix, field, fields, choice, step
+from course import OPENSTAX
 
 WEEK = {
  "week": 2,
@@ -67,7 +68,6 @@ P(
    worked=r"$\mathbf W\cdot\mathbf d=0(1573)+(-100{,}062)(744)\approx-74.4$ million joules, or $-74.4$ MJ. It is negative because gravity works against the climb. A gentler track pulls less but for longer.", space=2.0),
  ],
  closing=r"The same weight gave two numbers: a pull, by a dot product with a direction, and a work, by a dot product with a displacement. In practice a second car comes down as the first goes up, and its weight does most of the lifting.",
- model="The length, climb, steepest gradient, and capacity are published; treating the ride as one straight displacement and the passengers’ average mass are modeling choices.",
  sources=["stoos_st", "stoos_lu"],
  figure={"file": "w02-p1", "alt": "Side view of the ride: a straight chord from the valley station at the origin to the mountain station 1,573 m across and 744 m up, at an angle theta to the horizontal; an inset of the steepest section shows the unit vector u at 47.7 degrees and the weight W split into a part along the track and a part perpendicular to it.",
          "caption": r"Left: the whole ride as one displacement. Right: on the steepest part, the weight splits into a pull along the track and a push across it."},
@@ -121,7 +121,6 @@ P(
    worked=r"$\alpha\approx29.6^\circ$, so the best tilt is $60.4^\circ$. In June it is $13.5^\circ$, and this roof has $24^\circ$. A fixed panel has to compromise between the seasons.", space=1.8),
  ],
  closing=r"The cross product turned three corners into one vector that carries both the size of the panel and the way it faces. After that, a single dot product answered the question for any position of the Sun.",
- model="The latitude, Earth’s tilt, and the reference irradiance are published; the panel’s corners and a perfectly clear sky are modeling choices.",
  sources=["noaa_sc", "nasa_earth", "astm_e1036"],
  figure={"file": "w02-p2", "alt": "A 3D sketch of the tilted rectangular panel with corners P, Q, and R, the edge vectors PQ along the top and PR down the slope toward the south, the upward normal N, and the unit vector s pointing toward the noon sun high in the southern sky, with the angle of incidence theta between N and s.",
          "caption": r"The panel with its normal $\mathbf N$ and the direction of the noon Sun. The angle between them is small in June."},
@@ -170,7 +169,6 @@ P(
    worked=r"$6371\sin8.4^\circ\approx931$ km, about twice the altitude of the station. So the orbit reaches only latitudes up to its inclination. For the same reason, a rocket from Baikonur cannot fly straight into an orbit with an inclination below $45.6^\circ$.", space=2.2),
  ],
  closing=r"A path around the whole planet came down to one vector, $\mathbf n$. The sign of $\mathbf p\cdot\mathbf n$ tells on which side of the orbital plane a place lies, and a launch window opens when it is 0.",
- model="The inclination, altitude range, Baikonur’s latitude, and Earth’s radius are published; a spherical Earth and a perfectly fixed orbital plane are modeling choices.",
  sources=["esa_iss", "esa_baikonur", "nasa_soyuz", "nasa_earth"],
  figure={"file": "w02-p3", "alt": "Earth as a circle seen edge-on with the equatorial plane as a horizontal line and the orbital plane as a line through the center tilted 51.6 degrees, its unit normal n perpendicular to it, and Baikonur on the surface at latitude 45.6 degrees with a dashed segment showing its distance to the orbital plane.",
          "caption": r"Earth seen from the side. The orbital plane is the slanted line, $\mathbf n$ is perpendicular to it, and the distance of a place is measured along $\mathbf n$. Not to scale."},

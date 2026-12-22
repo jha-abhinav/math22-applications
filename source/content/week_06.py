@@ -1,4 +1,5 @@
-from common import P, OPENSTAX, matrix, field, fields, choice, step
+from common import P, matrix, field, fields, choice, step
+from course import OPENSTAX
 
 WEEK = {
  "week": 6,
@@ -64,7 +65,6 @@ P(
    worked=r"$\theta\approx62^\circ$ to either side of straight uphill. A track that switches between the two headings gains the same height with half the steepness and about twice the distance.", space=1.6),
  ],
  closing=r"One vector at the lodge gave the slope in every direction: steepest along it, level across it, and anything you like in between. A good track is a choice of angle.",
- model="The elevations, track length, and reserve radius are published by the Department of Conservation; the smooth bell-shaped mountain and the lodge’s position in it are a model.",
  sources=["doc_taranaki", "doc_reserve"],
  figure={"file": "w06-p1", "alt": "Contour map of the model mountain: circles at 600, 1,000, 1,500, and 2,000 meters around the summit, with the lodge 1 km east and 2 km north, the gradient arrow pointing from the lodge toward the summit, an arrow heading west, and a dashed level line through the lodge.",
          "caption": r"At the lodge, $\nabla h$ points to the summit and is perpendicular to the contour. A walker who heads west still climbs."},
@@ -74,7 +74,7 @@ P(
  title="The deepest low ever measured: Typhoon Tip",
  region="Asia", place="Western Pacific (Typhoon Tip)", lat=16.73, lon=137.77,
  views=("On the ship", "In the calculus"),
- context="On 12 October 1979 the pressure in the eye of Typhoon Tip fell to 870 hPa, the lowest ever measured at sea level. Before satellites, a captain had only a *barometer*, which shows the air pressure, to tell whether the ship was sailing into such a storm. A falling barometer meant danger. How fast does it fall, and in which direction is the air itself pushed?",
+ context="On October 12, 1979, the pressure in the eye of Typhoon Tip fell to 870 hPa, the lowest ever measured at sea level. Before satellites, a captain had only a *barometer*, which shows the air pressure, to tell whether the ship was sailing into such a storm. A falling barometer meant danger. How fast does it fall, and in which direction is the air itself pushed?",
  modelSpec={
   "data": [
    "Pressure in the eye of Typhoon Tip: 870 hPa",
@@ -115,11 +115,10 @@ P(
    worked=r"$v\approx\sqrt{50{,}000(0.179)}\approx95$ m/s, about 340 km per hour. Friction with the sea slows the real wind, but this is why a deep low is a violent storm.", space=2.0),
  ],
  closing=r"One gradient answered the captain and the meteorologist. Its dot product with the ship’s heading gives the barometer, and its opposite gives the push on the air.",
- model="The central pressure and the location are published by the WMO; the surrounding pressure, the bowl’s width, and the air density are assumptions.",
  sources=["wmo_records"],
  figure={"file": "w06-p2", "alt": "Left: circular contours of pressure from 880 to 1000 hPa around the eye at the origin, the ship at 40 km east and 30 km north, the gradient arrow pointing away from the eye, and an arrow heading west. Right: pressure against distance from the eye, rising from 870 hPa to about 1010 hPa, with the tangent at 50 km.",
          "caption": r"Left: $\nabla p$ at the ship points away from the eye. Right: the pressure along a line through the eye, with its slope at 50 km."},
- photo={"file": "w06-p2.jpg", "alt": "Satellite image of Typhoon Tip nearing its record peak intensity on 12 October 1979", "credit": "NOAA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Tip_1979-10-12_0000Z.png"},
+ photo={"file": "w06-p2.jpg", "alt": "Satellite image of Typhoon Tip nearing its record peak intensity on October 12, 1979", "credit": "NOAA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Tip_1979-10-12_0000Z.png"},
 ),
 P(
  title="How a swimming bacterium feels a temperature gradient",
@@ -164,7 +163,6 @@ P(
    worked=r"One dot product cannot determine two components. The cell does not solve for them, though. It just makes the runs longer when things improve, and that is enough to drift up the gradient.", space=1.2),
  ],
  closing=r"The gradient belongs to the chamber, and the velocity belongs to the cell. What the cell feels is their dot product, one direction at a time.",
- model="The swimming speed and the largest felt rate are published; the temperature field in the chamber is a model.",
  sources=["bionum_ecoli"],
  figure={"file": "w06-p3", "alt": "The chamber near the cell: isotherm curves at 29, 30, and 31 degrees opening to the left, the cell at (1.5, 1) mm, the gradient arrow (2, 0.6), the velocity arrow at 60 degrees, and a dashed segment along the isotherm through the cell where the felt change is zero.",
          "caption": r"What the cell feels depends on the angle between its velocity $\mathbf v$ and the gradient. Along the dashed line it feels nothing."},

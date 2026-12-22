@@ -1,4 +1,5 @@
-from common import P, OPENSTAX, field, fields, points, choice, step
+from common import P, field, fields, points, choice, step
+from course import OPENSTAX
 
 WEEK = {
  "week": 9,
@@ -67,7 +68,6 @@ P(
    worked=r"$\int_5^{10}(21{,}000+600x)\,dx=127{,}500$ stems on 25 hectares, or 5100 per hectare. That is above the average of the whole plot, as the pattern suggests.", space=1.8),
  ],
  closing=r"A density is a promise about small areas, and the double integral collects on it. The two samples were honest, and the way they were placed was not.",
- model="The plot’s size and the first census total are published; the smooth density pattern is a model, not census data.",
  sources=["forestgeo_bci"],
  figure={"file": "w09-p1", "alt": "The plot, 1000 by 500 meters, shaded by the model density, from about 3,800 stems per hectare at the west edge to 5,600 in the middle of the east edge, with contour lines, a vertical line between the two halves, and dots at the two sample points on the middle line.",
          "caption": r"The density of stems in the model. Both sample points lie on the middle line, where it is highest."},
@@ -114,7 +114,6 @@ P(
    worked=r"$1{,}024{,}000/19{,}200\approx53$ km, exactly a third of 160. Each slice counts according to its width, and the wide slices are near the coast.", space=2.4),
  ],
  closing=r"Two ways of slicing gave the same area, but one needed a split and the other did not. Choosing the direction of the slices is half of the work in a double integral.",
- model="The length, coastline, and area are published; the triangular shape and measuring distance to the sea straight north are the model.",
  sources=["brit_nile"],
  figure={"file": "w09-p2", "alt": "The triangular model delta with its apex at Cairo at the origin and the coastline at y = 160 from x = -120 to 120; the strip from y = 140 to 160 is shaded, a horizontal slice of width 3y/2 is drawn, and dashed vertical lines at x = plus and minus 105 show where the type I description must be split.",
          "caption": r"The model delta. A vertical slice of the coastal strip changes its lower end at $|x|=105$."},
@@ -161,7 +160,6 @@ P(
    worked=r"$-14\%$ and $+3\%$. The steep walls fit much better. Three published numbers, the area, the depth, and the volume, are enough to tell a pot from a bowl.", space=1.8),
  ],
  closing=r"The integral turned a shape into a volume, and the published volume then chose between two shapes. That is how geologists often work: they compute what each idea predicts, and keep the one that fits.",
- model="The depth, area, average depth, width, and volume are published by the NPS; the circular outline and the two bowl profiles are models.",
  sources=["nps_crla", "nps_crla_vol"],
  figure={"file": "w09-p3", "alt": "Cross-sections of the two model bowls against distance from the center out to 4.15 km: the paraboloid curve from 592 m depth at the center rising gradually to 0 at the shore, and the steeper-walled cubic curve that stays deep longer and rises sharply near the shore; a thin polar box is sketched in an inset.",
          "caption": r"The two shapes in cross-section. The steeper walls leave room for more water."},

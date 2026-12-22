@@ -1,4 +1,5 @@
-from common import P, OPENSTAX, field, fields, points, choice, step
+from common import P, field, fields, points, choice, step
+from course import OPENSTAX
 
 WEEK = {
  "week": 8,
@@ -65,7 +66,6 @@ P(
    worked=r"$L=36$ in, $d\approx22.9$ in, and $V=\tfrac{46{,}656}{\pi}\approx14{,}851$ cubic inches, 27% more than the box.", space=2.4),
  ],
  closing=r"In both problems the best length is a third of the limit, and the shape of the cross-section decides only how much that length holds. The multiplier turned an equation of geometry into the price of an inch.",
- model="The size limits and the definitions of length and girth are published; perfectly rectangular boxes and perfectly round tubes are the model.",
  sources=["usps_size"],
  figure={"file": "w08-p1", "alt": "Left: the best box, 36 by 18 by 18 inches, with a dashed loop around it labeled girth, 72 inches. Right: in the plane of width and length, the constraint line L + 4W = 108 and level curves of the volume L times W squared; the curve for 11,664 touches the line at width 18 and length 36.",
          "caption": r"Left: the best box. Right: with $H=W$, the level curve of $V$ through the best box just touches the constraint."},
@@ -117,7 +117,6 @@ P(
    worked=r"4.7 km. That is more than the 2.6 km by which Everest is higher, so Chimborazo wins on the real Earth. On a sphere only the height would count.", space=1.4),
  ],
  closing=r"The question was about mountains, and the answer was about sea level. Lagrange’s condition did the hard part: it found the point of a curve from the direction of its normal.",
- model="Earth’s radii, the latitudes, and the summit elevations are published; the ellipse model of sea level is standard; adding the elevation along the local vertical is the model’s simplification.",
  sources=["noaa_chimborazo", "gvp_chimborazo", "brit_everest", "nasa_earth"],
  figure={"file": "w08-p2", "alt": "A meridian cross-section of an exaggerated flattened ellipse with points at latitudes 8 degrees and 40 degrees, each with its outward normal arrow and a dotted radius to the center; dashed lines tangent to the ellipse at those points are level lines of f = x cos phi + z sin phi.",
          "caption": r"The flattening is exaggerated. The normal at a place does not point back to the center of Earth."},
@@ -152,7 +151,7 @@ P(
    r"The proportions are settled, and the volume sets the size.",
    r"With $h=2r$ from Step 2, the constraint becomes $2\pi r^3=330$.",
    fields(r"Find the width of this can and its area.", [field("the width", "2*(330/(2*pi))^(1/3)", "cm", "Width:"), field("the area", "2*pi*(330/(2*pi))^(2/3)+2*330/(330/(2*pi))^(1/3)", "cm²", "Area:", decimals=1)], [r"$r=\left(\dfrac{330}{2\pi}\right)^{1/3}\approx3.745$. The width is $2r$."]),
-   worked=r"The best can is about 7.49 cm wide and equally tall, with an area of 264.4 cm². It would look like a tin of tuna next to the real one.", picture=True, space=2.2),
+   worked=r"The best can is about 7.49 cm wide and equally tall, with an area of 264.4 cm². It would look squat next to the real one.", picture=True, space=2.2),
   step("How much metal is wasted?",
    r"The real can is 6.6 cm wide, a good way from 7.49.",
    r"Compare the areas from Step 1 and Step 3.",
@@ -167,7 +166,6 @@ P(
    worked=r"$k\approx1.75$. If the ends cost about 75% more per cm² than the wall, the real shape uses the least money for metal.", space=1.6),
  ],
  closing=r"The simple model said that cans should be squat, and it was off for a reason. Working out which cost would make the real shape best taught us more than the best shape itself.",
- model="The can’s volume and dimensions are published by its manufacturer; treating it as a plain cylinder with uniform walls is the model.",
  sources=["crown_can"],
  figure={"file": "w08-p3", "alt": "Left: the constraint curve h = 330 over pi r squared in the (r, h) plane with level curves of the area 2 pi r squared plus 2 pi r h, touching at r = 3.75, h = 7.49, and the real can's point at r = 3.3. Right: the area of a 330 cubic-centimeter cylinder against its diameter, a flat-bottomed curve with its minimum at 7.49 cm and the 6.6 cm point only slightly higher.",
          "caption": r"Left: the constraint touches a level curve of the area at $h=2r$. Right: the area hardly changes near its minimum."},

@@ -1,18 +1,14 @@
 """Small helpers so each week module reads like the worksheet it produces."""
 
-OPENSTAX = "https://openstax.org/books/calculus-volume-3/pages/"
 
-
-def Q(prompt, expected, units, hints, kind="number", **extra):
-    q = {"prompt": prompt, "expected": expected, "units": units, "kind": kind, "tolerance": 1e-05, "hints": list(hints)}
-    q.update(extra)
-    return q
+def question(kind, prompt, expected, hints, **extra):
+    return {"kind": kind, "prompt": prompt, "expected": expected, "hints": list(hints)} | extra
 
 
 def matrix(prompt, expected, hints, cols=None, rows=None, bar=None, compare="entries", note="", **extra):
     """A matrix entered box by box. compare="rows" accepts any nonzero multiple of a row (the same equation);
     bar=k draws the augmentation bar after column k. note is one short line below the boxes, only if needed."""
-    return Q(prompt, expected, "", hints, "matrix", cols=cols, rows=rows, bar=bar, compare=compare, note=note, **extra)
+    return question("matrix", prompt, expected, hints, cols=cols, rows=rows, bar=bar, compare=compare, note=note, **extra)
 
 
 def field(name, expected, units="", lead=None, **extra):
@@ -28,31 +24,28 @@ def points(**values):
 
 def fields(prompt, boxes, hints, **extra):
     """Several named boxes checked together."""
-    return Q(prompt, None, "", hints, "fields", fields=list(boxes), **extra)
+    return question("fields", prompt, None, hints, fields=list(boxes), **extra)
 
 
 def choice(prompt, options, expected, hints):
-    return Q(prompt, str(expected), "", hints, "choice", options=list(options))
+    return question("choice", prompt, str(expected), hints, options=list(options))
 
 
 def step(title, scene, algebra, *questions, worked, picture=False, space=3.0):
     """One step of a problem. Say each thing once:
-    scene gives the idea in the language of the field, and algebra says what it looks like in the calculus (leave
-    it "" where the calculus plays no part). The page labels the two with the problem's views. The question gives the task and says where its data is, either
-    [[data]] (a link to the published values at the top of the problem) or "Step n"; worked gives the decisive steps.
-    Values from the top of the problem are not repeated in a step. picture=True offers the model figure for comparison here;
+    scene gives the idea in the language of the field, and algebra says what it is in the mathematics of the course (leave
+    it "" where that adds nothing). The page labels the two with the problem's views. The question gives the task and
+    says where its data is: [[data]] (a link to the published values at the top of the problem) or "Step n". worked gives
+    the decisive steps. Values from the top of the problem are not repeated in a step. picture=True offers the model figure for comparison here;
     space is the working room in cm left on the printed worksheet."""
     return {"title": title, "scene": scene, "algebra": algebra, "questions": list(questions),
             "worked": [worked] if isinstance(worked, str) else list(worked), "picture": picture, "space": space}
 
 
 def numbered(problem, pid):
-    """Copy of a problem with question ids. A problem in steps gets ids such as w02-p1-s3 (w02-p1-s3a, -s3b when the
+    """Copy of a problem with question ids. The ids are like w02-p1-s3 (w02-p1-s3a, -s3b when the
     step has several checks) and a flat "questions" list; its steps then refer to the questions by id."""
     p = dict(problem, id=pid)
-    if "steps" not in p:
-        p["questions"] = [dict(q, id=f"{pid}-{label}", label=label) for label, q in zip("abc", p["questions"])]
-        return p
     steps, flat = [], []
     for i, s in enumerate(p["steps"], 1):
         several = len(s["questions"]) > 1
@@ -64,5 +57,5 @@ def numbered(problem, pid):
 
 
 def P(**kw):
-    kw.setdefault("extension", False)
+    """One problem, written with keyword arguments."""
     return kw

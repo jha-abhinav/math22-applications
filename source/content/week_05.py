@@ -1,4 +1,5 @@
-from common import P, OPENSTAX, field, fields, choice, step
+from common import P, field, fields, choice, step
+from course import OPENSTAX
 
 WEEK = {
  "week": 5,
@@ -67,7 +68,6 @@ P(
    worked=r"The oak holds about 12.0 m³, and $\Delta d\approx12.0/267.9\approx0.045$ m, or 4.5 cm. The largest tree on Earth hides a whole oak in a change that you would hardly notice.", space=2.4),
  ],
  closing=r"One tangent plane answered three different questions: the volume of a neighbor, the doubt in a measurement, and the growth of a year. In each case a small change in volume was a sum of small changes in width and height.",
- model="The height, base diameter, trunk volume, and growth comparison are published by the NPS; the form-factor formula fitted to them is the model.",
  sources=["nps_sherman"],
  figure={"file": "w05-p1", "alt": "Two panels. Left: a side view of a tapering trunk inside a dashed bounding cylinder of the same base diameter and height, showing why the form factor is less than 1. Right: level curves of the volume V(d, h) from 1400 to 1580 cubic meters in the (d, h) plane near the labeled base point (11.1, 83.8) and the point (11.0, 85.0).",
          "caption": r"Left: the trunk fills less than a fifth of its cylinder. Right: near General Sherman the level curves of $V$ are almost straight and evenly spaced, as on a plane."},
@@ -93,8 +93,8 @@ P(
   step("Gravity from a swing",
    r"A longer wire swings more slowly, and stronger gravity makes it swing faster.",
    r"Solve $T=2\pi\sqrt{L/g}$ for $g$. This makes $g$ a function of the two measurements, $g(L,T)=\dfrac{4\pi^2L}{T^2}$.",
-   fields(r"Use the [[data]] to find $g$.", [field("g", "4*pi^2*67/16.5^2", "m/s²", "$g=$")], [r"$4\pi^2(67)\approx2645.0$."]),
-   worked=r"$g\approx2645.0/272.25\approx9.72$ m/s². That is close to the mean value, but 1% below it.", space=1.8),
+   fields(r"Use the [[data]] to find $g$.", [field("g", "4*pi^2*67/16.5^2", "m/s²", "$g=$")], [r"$4\pi^2(67)\approx2645.1$."]),
+   worked=r"$g\approx2645.1/272.25\approx9.72$ m/s². That is close to the mean value, but 1% below it.", space=1.8),
   step("What if the clock was a little off?",
    r"Suppose a more careful timing gives 16.42 s instead of 16.5 s. The wire is the same.",
    r"With $L$ fixed, only the partial derivative $g_T=-\dfrac{8\pi^2L}{T^3}=-\dfrac{2g}{T}$ matters, and $\Delta g\approx g_T\,\Delta T$.",
@@ -119,7 +119,6 @@ P(
    worked=r"$0.75\%+0.06\%\approx0.81\%$. Now nearly all of the uncertainty comes from the wire, and better timing would gain almost nothing.", space=1.8),
  ],
  closing=r"The differential did more than estimate an error. It told which measurement was worth improving, and when to stop.",
- model="The wire length and the period are published; the simple-pendulum formula (small swings, a point mass, no air resistance) is the model.",
  sources=["brit_foucault", "lemonde_foucault", "nasa_earth"],
  figure={"file": "w05-p2", "alt": "Level curves of g = 4 pi squared L over T squared in the (L, T) plane near L = 67 m and T = 16.5 s, labeled from 9.5 to 10.0 meters per second squared, with the published point, the point at T = 16.42 s, and a small rectangle of width 1 m and height 0.1 s around the published point showing the measurement uncertainty.",
          "caption": r"Level curves of $g(L,T)$. The box shows all lengths and periods that the rounding allows."},
@@ -166,7 +165,6 @@ P(
    worked=r"$T\approx-56$ °C and $p\approx22.7$ kPa. The volume has grown by a factor of $0.752(4.465)\approx3.4$, and the diameter to $1.5(3.36)^{1/3}\approx2.2$ m. The balloon still has most of its journey ahead.", space=3.0),
  ],
  closing=r"The chain rule followed one cause, the climb, along every path to one effect, the size. Each path gave a term, and comparing the terms explained why the balloon grows.",
- model="The ascent rate, balloon sizes, and NASA’s atmosphere formulas are published; the ideal-gas balloon is a model.",
  sources=["nws_radiosonde", "nasa_atmos"],
  figure={"file": "w05-p3", "alt": "Left: a tree diagram with V at the top branching to T and p, p also depending on T, T depending on h, and h on t, each edge labeled with its derivative. Right: the model balloon's volume relative to its release volume against altitude from 0 to 11 km, rising from 1 to about 3.4, with the slope at release marked.",
          "caption": r"Left: every path from $V$ down to $t$ gives one term of the chain rule. Right: the volume of the balloon, compared with its volume at release."},

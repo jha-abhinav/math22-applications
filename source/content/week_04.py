@@ -1,4 +1,5 @@
-from common import P, OPENSTAX, field, fields, points, choice, step
+from common import P, field, fields, points, choice, step
+from course import OPENSTAX
 
 WEEK = {
  "week": 4,
@@ -64,7 +65,6 @@ P(
    worked=r"$1.305/0.177\approx7$ km/h. So at this point, one degree counts as much as 7 km/h of wind. In stronger wind the warm layer is already gone, and more wind adds less.", space=2.0),
  ],
  closing=r"Two partial derivatives answered the question that the chart cannot: not how cold it feels, but what makes it feel colder, and by how much.",
- model="The formula and the chart values are published; reading partial derivatives at one weather state is the problem’s choice.",
  sources=["wct_nelson", "eccc_wc"],
  figure={"file": "w04-p1", "alt": "The trace T = -20: wind chill against wind speed from 5 to 60 km/h, a decreasing, concave-up curve from the formula, with the chart's rounded values at 20, 30, and 40 km/h as dots, the tangent line at 30 km/h with slope about -0.18, and the dashed secant through the 20 and 40 km/h chart values with slope -0.2.",
          "caption": r"Wind chill at $-20$ °C. The slope of the tangent is $W_V$; the dashed line through two chart values estimates it."},
@@ -114,7 +114,6 @@ P(
    worked=r"Above: $-3.60+1.66\approx-1.9$ m/s. Below: $+1.7$ m/s. So the speed has a minimum there. Sound bends toward slower water, so it stays trapped at this depth and can cross an ocean.", space=2.4),
  ],
  closing=r"One formula with three inputs became three simple rates. Comparing two of them explained a layer of the ocean in which whales and hydrophones hear across thousands of kilometers.",
- model="The Mackenzie equation and its range of validity are published; the water state at which it is evaluated is a chosen example, not a measurement.",
  sources=["npl_mackenzie"],
  figure={"file": "w04-p2", "alt": "Two panels. Left: sound speed against temperature at S = 35 and D = 1000 m, a rising, slightly concave-down curve with the tangent at 10 degrees of slope about 3.6. Right: sound speed against depth at T = 10 and S = 35, a nearly straight rising line with slope about 0.017 at 1,000 m.",
          "caption": r"Speed of sound against temperature and against depth. The slopes at the dots are $c_T$ and $c_D$."},
@@ -164,7 +163,6 @@ P(
    worked=r"$V\approx0.128$ L and $T\approx304$ K, or 31 °C. The measured temperature is 304.18 K. The tank at 70 °C is well above it, so its CO₂ is neither liquid nor gas. That state is what dissolves the caffeine.", picture=True, space=2.8),
  ],
  closing=r"Each partial derivative told the engineer what one valve or one heater does. Where two of them vanish together, the law itself predicts a new state of matter.",
- model="The van der Waals constants for CO₂, the gas constant, and the measured critical point are published; the van der Waals equation itself and the chosen state are the model.",
  sources=["mpg_decaf", "kofo_scco2", "purdue_vdw", "nist_r", "nist_co2"],
  figure={"file": "w04-p3", "alt": "Isotherms of the van der Waals model for CO2: pressure against molar volume from 0.06 to 0.5 liters per mole for 280, 304, and 343 kelvin. The 304 K curve has a horizontal inflection point at about 0.128 L/mol and 73 atm, marked as the critical point; the 343 K curve has a dot at the example state 0.2 L/mol and its tangent line.",
          "caption": r"Pressure against volume at three temperatures. At the critical temperature the curve is flat at one point."},
