@@ -78,7 +78,7 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Find the area of a surface $z=f(x,y)$ with $\displaystyle\iint_D\sqrt{1+f_x^2+f_y^2}\,dA$ | p1 (a)(b)(c) |
-| Set up and evaluate triple integrals for mass, choosing spherical coordinates for spherical shells | p2 (a)(b)(c) |
-| Use a change of variables with its Jacobian, $dA=\Big/\dfrac{\partial(x,y)}{\partial(u,v)}\Big/\,du\,dv$, to integrate over an elliptical region | p3 (a)(b)(c) |
-| Check a computed area, volume, or mass against a published value and explain the difference | every problem’s reality-check step |
+| Find the area of a curved surface | p1 steps 1 to 4 |
+| Set up a triple integral in spherical coordinates, and use it to find a mass | p2 steps 1 to 4 |
+| Change variables with a Jacobian to integrate over an ellipse | p3 steps 1 to 5 |
+| Compare a computed area or mass with a published value, and explain the difference | p1 step 4; p2 steps 1 and 5; p3 step 2 |

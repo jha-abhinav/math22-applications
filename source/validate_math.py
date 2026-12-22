@@ -383,23 +383,42 @@ pol = simplify(integrand.subs({x: r * cos(th), y: r * sin(th)}))
 for rv, tv in ((50, 0.3), (120, 1.7), (249, 4.0)):
     assert abs(N(pol.subs({r: rv, th: tv})) - N(Rs / sqrt(Rs**2 - rv**2))) < 1e-12
 cap = lambda c_: integrate(integrate(Rs / sqrt(Rs**2 - r**2) * r, (r, 0, c_)), (th, 0, 2 * pi))
-D["w10-p1-a"] = cap(250); D["w10-p1-b"] = cap(150); D["w10-p1-c"] = cap(250) / 4500
+known["w10-p1-a"] = cap(250); known["w10-p1-b"] = cap(150); known["w10-p1-c"] = cap(250) / 4500
 assert abs(N(pi * 150**2) - 7e4) / 7e4 < 0.02  # paper: illuminated area ~7e4 m^2
 d0a, Ha, Ra = Q(1217, 1000), 8500, 6371000
 rr, ph = symbols("rr ph", positive=True)
-D["w10-p2-a"] = integrate(d0a * exp(-s / Ha), (s, 0, oo))
-assert abs(N(D["w10-p2-a"] * Q(982, 100) / 100) - 1014) < 5  # column weight vs published surface pressure (hPa)
+known["w10-p2-a"] = integrate(d0a * exp(-s / Ha), (s, 0, oo))
+assert abs(N(known["w10-p2-a"] * Q(982, 100) / 100) - 1014) < 5  # column weight vs published surface pressure (hPa)
 Mtot = integrate(integrate(integrate(d0a * exp(-(rr - Ra) / Ha) * rr**2 * sin(ph), (rr, Ra, oo)), (ph, 0, pi)), (th, 0, 2 * pi))
-D["w10-p2-b"] = Mtot / 10**18
+known["w10-p2-b"] = Mtot / 10**18
 M11 = integrate(integrate(integrate(d0a * exp(-(rr - Ra) / Ha) * rr**2 * sin(ph), (rr, Ra, Ra + 11000)), (ph, 0, pi)), (th, 0, 2 * pi))
-D["w10-p2-c"] = M11 / Mtot
+known["w10-p2-c"] = M11 / Mtot
 ae, be, ai, bi = Q(189, 2), 78, Q(87, 2), Q(55, 2)
 def ell(a, b, f):
     J = Matrix([[a * cos(th), -a * r * sin(th)], [b * sin(th), b * r * cos(th)]]).det()
     return integrate(integrate(f(a * r * cos(th), b * r * sin(th)) * simplify(J), (r, 0, 1)), (th, 0, 2 * pi))
 Aout = ell(ae, be, lambda X, Y: 1); Ain = ell(ai, bi, lambda X, Y: 1)
-D["w10-p3-a"] = Aout; D["w10-p3-b"] = Aout - Ain
-D["w10-p3-c"] = sqrt((ell(ae, be, lambda X, Y: X**2 + Y**2) - ell(ai, bi, lambda X, Y: X**2 + Y**2)) / (Aout - Ain))
+known["w10-p3-a"] = Aout; known["w10-p3-b"] = Aout - Ain
+known["w10-p3-c"] = sqrt((ell(ae, be, lambda X, Y: X**2 + Y**2) - ell(ai, bi, lambda X, Y: X**2 + Y**2)) / (Aout - Ain))
+# -- steps, week 10
+D["w10-p1-s1"] = [pol.subs({r: 0, th: 1}), N(pol.subs({r: 250, th: 1}))]
+c10 = symbols("c", positive=True); cap10 = 2*pi*Rs*(Rs - sqrt(Rs**2 - c10**2)); assert all(abs(N(cap10.subs(c10, v_) - cap(v_))) < 1e-8 for v_ in (120, 150, 250))
+D["w10-p1-s2"] = [cap10]
+extra = lambda v_: 100*(cap(v_)/(pi*v_**2) - 1)
+D["w10-p1-s3"] = [cap(250), extra(250)]; D["w10-p1-s4a"] = [cap(150), extra(150)]; D["w10-p1-s4b"] = 1
+D["w10-p1-s5"] = [known["w10-p1-c"]]
+col = known["w10-p2-a"]; D["w10-p2-s1"] = [col, col*Q(982, 100)/100]
+D["w10-p2-s2a"] = 1; D["w10-p2-s2b"] = [integrate(sin(ph), (ph, 0, pi), (th, 0, 2*pi))]
+D["w10-p2-s3"] = [known["w10-p2-b"], 4*pi*Ra**2*col/10**18]
+D["w10-p2-s4"] = [1 - exp(-Q(110, 85)), Q(85, 10)*log(2)]; assert abs(N(D["w10-p2-s4"][0] - known["w10-p2-c"])) < 0.002
+D["w10-p2-s5a"] = [100*(known["w10-p2-b"]/Q(51, 10) - 1)]; D["w10-p2-s5b"] = 2
+Jr = simplify(Matrix([[ae*cos(th), -ae*r*sin(th)], [be*sin(th), be*r*cos(th)]]).det())
+D["w10-p3-s1"] = [Jr]
+D["w10-p3-s2"] = [Aout, 100*(1 - Aout/24000)]
+D["w10-p3-s3"] = [Aout - Ain, (Aout - Ain)/50000]
+D["w10-p3-s4"] = 1; assert np_ok([1.21, 1.58], [ae/be, ai/bi], 0.005)
+D["w10-p3-s5"] = [known["w10-p3-c"]]
+# -- end steps
 
 # ---------------------------------------------------------------- compare with the workbook
 def as_number(expr, point={}):
