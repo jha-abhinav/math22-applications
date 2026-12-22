@@ -4,6 +4,8 @@ Give this file to an AI assistant (or a person) who will build a website and wor
 
 Worked example to study: the Math 23B project this file sits in. Its website is https://jha-abhinav.github.io/math23b-applications/. Its source is in `Application Worksheets/source/` (week modules in `source/weeks/`). Its writing standard is `source/weeks/EXPOSITION_GUIDE.md` and its format rules are `source/weeks/AUTHORING_GUIDE.md`. The original collection was designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/); credit it if you reuse its code or structure (MIT License).
 
+**Changed in December 2026.** The Math 21 and Math 22 sites no longer use the whiteboard checklist, the three lettered parts, or the separate solution and discussion described in sections 3 and 4. A problem is now a line of steps: a short paragraph, then boxes that check exactly that work, then the step worked out. The rules are in [`source/WRITING_GUIDE.md`](source/WRITING_GUIDE.md), and the README says how to write one. The advice below on roles, research, sources, verification, and pitfalls still holds. Build for WCAG 2.1 AA from the start; the README's Accessibility section lists what that took here.
+
 ---
 
 ## 0. Roles and ground rules
@@ -69,7 +71,7 @@ build_all.py runs every step in order (slow steps in parallel) and stops at the 
 
 Per problem: `title`, `context` (story), `model` (one-line data-versus-model summary), `sources`, `work` (whiteboard checklist, a list of 3–6 steps), three `questions` (prompt, expected answer in calculator syntax, units, kind, two hints, a picture hint), `solution` steps with solution pictures, `reflection` (discussion prompt), discussion answer, a three-part model panel (`data` / `assume` / `model`), figure (alt + caption), photo (alt, credit, license, page), region.
 
-Website essentials: static pages; MathJax and a visual math input (MathLive) bundled locally; an answer checker that evaluates expressions numerically (so 3/2, 1.5, and 6/4 all pass; formulas are compared at sample points; decimals to the stated precision; LaTeX input accepted); hints revealed one at a time; full worked solutions behind a disclosure; progress in localStorage only; a sources page with every source card, image credits, and how the tools work; an Acknowledgements page; an instructor guide. PDFs: student worksheet and solutions per week, with source tables. Whiteboard kits: one 1920×1080 image of material per problem (figure, model equations, checklist, and the three parts; kept light, with no blank space and no crowding), for groups to paste or crop onto a shared whiteboard.
+Website essentials: static pages; MathJax and an accessible answer box for every result; an answer checker that evaluates expressions numerically (so 3/2, 1.5, and 6/4 all pass; formulas are compared at sample points; decimals to the stated precision; LaTeX input accepted); hints revealed one at a time; full worked solutions behind a disclosure; progress in localStorage only; a sources page with every source card, image credits, and how the tools work; an Acknowledgements page; an instructor guide. PDFs: student worksheet and solutions per week, with source tables. Whiteboard kits: one 1920×1080 image of material per problem (figure, model equations, checklist, and the three parts; kept light, with no blank space and no crowding), for groups to paste or crop onto a shared whiteboard.
 
 ## 4. The writing standard (summary; the full version is `EXPOSITION_GUIDE.md`)
 

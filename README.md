@@ -1,8 +1,8 @@
 # Around the World in Several Variables — Math 22 application worksheets website
 
-Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Available under the [MIT License](LICENSE); bundled MathJax and MathLive keep their own licenses (listed in `LICENSE`). A companion to [Around the World in 80 Integrals](https://jha-abhinav.github.io/math23b-applications/) (Math 23B), built with the same design and code by following its [`PLAYBOOK_FOR_A_NEW_COURSE.md`](PLAYBOOK_FOR_A_NEW_COURSE.md).
+Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Available under the [MIT License](LICENSE); bundled MathJax keeps its own license (listed in `LICENSE`). A companion to [Around the World in 80 Integrals](https://jha-abhinav.github.io/math23b-applications/) (Math 23B), built with the same design and code by following its [`PLAYBOOK_FOR_A_NEW_COURSE.md`](PLAYBOOK_FOR_A_NEW_COURSE.md).
 
-A self-contained practice website for UCSC Math 22, *Introduction to Calculus of Several Variables*, Weeks 2–10: 27 problems, 81 final-answer checks, two hints per part, complete solutions, discussion prompts, one model figure and one place photograph per problem, and worksheet and solution PDFs for every week. All pages, the bundled MathJax and MathLive, figures, photographs, CSV data, and PDFs are local files; there are no external fonts, scripts, API calls, accounts, or analytics.
+A self-contained practice website for UCSC Math 22, *Introduction to Calculus of Several Variables*, Weeks 2–10: 27 problems in steps, 169 answer checks, hints for every check, every step worked out, one model figure and one place photograph per problem, and worksheet and solution PDFs for every week. All pages, the bundled MathJax, figures, photographs, CSV data, and PDFs are local files; there are no external fonts, scripts, API calls, accounts, or analytics.
 
 | Week | Topic | Problems |
 |---|---|---|
@@ -28,9 +28,31 @@ Open [the website](dist/index.html) in a browser, or serve it so progress is sha
 python3 serve.py --open
 ```
 
+## How a problem is written
+
+A problem is one line of reasoning in four to six steps. Each step gives one idea, first as the field sees it and then in calculus. Boxes that check that same work follow at once, and then the step worked out. Nothing is asked for on paper that the page cannot check. Published values are stated once, at the top of the problem, and each question says where its data is: the published values or an earlier step. The model figure is offered for comparison only after the step that derives it. [`source/WRITING_GUIDE.md`](source/WRITING_GUIDE.md) gives the rules for the prose, and `tests/validate_site.py` enforces the ones a script can check.
+
+Write a problem with `step(...)` and three kinds of question from `source/content/common.py`; any week module is an example.
+
+- `matrix(...)` is a grid of boxes. `compare="rows"` accepts any nonzero multiple of a row, for steps that turn equations into a matrix; leave it out when the entries themselves matter, as after a row operation.
+- `fields(...)` is one or more boxes with units. `field(..., at=points(x=[1, 2], y=[0, 3]))` asks for a formula in those letters and compares it at those values.
+- `choice(...)` is for a “why” or a comparison.
+
+What belongs to this course alone (names, home page, readings, notes) is in `source/content/course.py`. The generators, scripts, styles, and tests are the same files in the Math 21 and Math 22 repositories: change them in one, then copy them to the other.
+
 ## Student tools
 
-The answer checker, hints, solutions, and local progress work exactly as in the Math 23B site. Progress is stored under its own key (`math22-several-variables-v1`), so the two sites do not overwrite each other on the same `github.io` origin. A few answers with large values are checked to the nearest whole number or ten; each such box says so.
+Progress is stored under its own key (`math22-several-variables-v1`), so the two sites do not overwrite each other on the same `github.io` origin. Some answers are checked to a stated precision; each such box says so. Multiple-choice questions are graded by the option chosen.
+
+## Accessibility
+
+The site is built to WCAG 2.1, Level AA, the standard in the rule on web accessibility under Title II of the ADA. The [Accessibility](dist/accessibility.html) page tells students what that means for them.
+
+- `tests/browser_check.py` opens every page in Chrome, reveals every hint and worked step, answers every question, and runs axe-core (WCAG 2.1 A and AA, and its best practices). It also requires MathML in every formula, a distinct spoken name for every answer box, and no sideways scrolling at 320 px or with the text spacing of WCAG 1.4.12.
+- `spoken()` in `source/build.py` turns the short formulas in headings, options, and labels into words. Add a word to its table if a new label uses a new symbol; the browser check fails on names that still contain TeX.
+- In a figure, keep the colors at the top of `source/make_figures.py`, which have at least 4.5:1 contrast on white, and give lines that differ in color different dashes or a label. Every figure and photograph needs `alt` text that says what it shows.
+- The PDFs have a title and a language but no tags, because XeLaTeX cannot write them. The web pages hold the same work and are the version to give a student who uses a screen reader.
+- A script cannot judge everything. Before a term starts, have someone use a page with a screen reader (NVDA or VoiceOver).
 
 ## Source and rebuild
 
@@ -43,16 +65,17 @@ python3 source/build_all.py   # math check, figures, map, pages, PDFs, and every
 or step by step:
 
 ```sh
-python3 source/validate_math.py     # every checked answer re-derived independently in SymPy
+python3 source/validate_math.py     # every checked answer re-derived independently in SymPy, plus numbers quoted in the prose
 python3 source/make_figures.py      # one model figure per problem (Matplotlib)
 python3 tests/check_figures.py      # render every figure in memory; check label size and overlaps
 python3 source/make_map.py          # home-page map (needs pyshp and the Natural Earth file bundled with geopandas 0.14)
 python3 source/build.py             # workbook.json, dist/ pages, CSVs, DATA_SOURCES.md, SKILL_COVERAGE.md
-python3 source/build_pdfs.py        # 18 PDFs with XeLaTeX
-python3 tests/validate_site.py && node tests/checker.test.cjs && python3 tests/browser_math_check.py
+python3 source/build_pdfs.py        # 18 PDFs with XeLaTeX (add week numbers to build only those)
+python3 tests/check_arithmetic.py    # recompute every chain of numbers printed in the problems
+python3 tests/validate_site.py && node tests/checker.test.cjs && python3 tests/browser_check.py
 ```
 
-Requirements for rebuilding: Python 3 with SymPy, NumPy, Matplotlib; XeLaTeX with fontspec, tcolorbox, enumitem, booktabs, xurl; DejaVu fonts; Node.js; Chrome or Chromium for the browser check. The finished site needs none of these.
+Requirements for rebuilding: Python 3 with SymPy, NumPy, Matplotlib, and pyshp; XeLaTeX with fontspec, tcolorbox, enumitem, booktabs, xurl; DejaVu fonts; Node.js; Chrome or Chromium for the browser check. The finished site needs none of these.
 
 ## Model figures
 
@@ -64,4 +87,4 @@ Each problem card carries one photograph of its place or subject above the probl
 
 ## Not included (compared with the Math 23B site)
 
-YouTube video cards, picture hints, and whiteboard-kit images were not made for this version. The code paths for videos are still in `app.js`, and the playbook explains how to add them.
+YouTube video cards, picture hints, and whiteboard-kit images were not made for this version. The playbook explains how to make them.
